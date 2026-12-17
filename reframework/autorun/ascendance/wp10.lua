@@ -15,7 +15,17 @@ local extract_hud = require("ascendance.wp10_extract_hud")
 local wp = {
     type = core.enum("app.WeaponDef.TYPE", "ROD"),
     rules = data.boost,
-    effects = { data.effects.kinsect.path, data.effects.rise.path },
+    effects = {
+        data.effects.kinsect.path,
+        data.effects.rise.path,
+        "Art/VFX/EffectEditor/Weapon/it11/11_it11_050.efx",
+        "Art/VFX/EffectEditor/Weapon/it10/11_it10_520.efx",
+        "Art/VFX/EffectEditor/Weapon/it10/11_it10_521.efx",
+        "Art/VFX/EffectEditor/Weapon/it10/11_it10_522.efx",
+        "Art/VFX/EffectEditor/Weapon/it10/11_it10_530.efx",
+        "Art/VFX/EffectEditor/Weapon/it10/11_it10_531.efx",
+        "Art/VFX/EffectEditor/Weapon/it10/11_it10_532.efx",
+    },
     sounds = {
         file = "11_TriggerInfoList/2_00_00/Weapon/HunterWp10_Effect_2_00_00TriggerInfoListData.user",
         trigger = 2521727347,
@@ -26,6 +36,15 @@ local wp = {
             trigger = 3768910015,
             media = "12_Bank/2_00_00/Weapon/Wp10/Wp10_Insect/Wp10_Insect_2_00_00_m_BankListData.user",
             bank = "Wp10_Insect_Cmn_2_00_00_m",
+        },
+        extra = {
+            {
+                file = "11_TriggerInfoList/Weapon/HunterWp11_Effect_TriggerInfoListData.user",
+                trigger = 2882888191,
+                media = "12_Bank/Weapon/Wp11/Wp11_m_BankListData.user",
+                bank = "Wp11_Cmn_m",
+                global = true,
+            },
         },
     },
 }

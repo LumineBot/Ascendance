@@ -1,7 +1,7 @@
 local core = require("ascendance.core")
 local hud = require("ascendance.data.common").hud
 
-local sound = { checked = nil }
+local sound = { checked = nil, loaded = {} }
 local _, gauge = next(hud and hud.sounds or {})
 
 local API = core.api {
@@ -238,6 +238,18 @@ local function known(container, wanted)
     return found
 end
 
+local function make_global(list_data, trigger_id)
+    local infos = list_data and API.triggers and list_data:call(API.triggers)
+    for j = 0, infos and infos:get_size() - 1 or -1 do
+        local info = infos:get_element(j)
+        if info and info:call(API.id) == trigger_id then
+            info:set_field("_OffsetJointHash", 0xffffffff)
+            info:set_field("_OffsetFollow", false)
+            info:set_field("_Global", true)
+        end
+    end
+end
+
 -- `weapon` is the weapon's own list, { file, trigger }, and the bank list with its wave data, { media, bank }. The
 -- weapons' effect banks hold events only, they are silent without the second bank.
 function sound.update(p, weapon)
@@ -263,9 +275,26 @@ function sound.update(p, weapon)
 
     sound.checked, sound.weapon = p.hunter, weapon
     local wanted, lists = {}, { { ROOT .. weapon.file, "soundlib.SoundTriggerInfoListData", weapon.trigger } }
+    local bank_entries = { weapon }
+    local global_ids = {}
 
     if weapon.insect then
         lists[#lists + 1] = { ROOT .. weapon.insect.file, "soundlib.SoundTriggerInfoListData", weapon.insect.trigger }
+        bank_entries[#bank_entries + 1] = weapon.insect
+    end
+
+    if weapon.extra then
+        for _, ex in ipairs(weapon.extra) do
+            if ex.file and ex.trigger then
+                lists[#lists + 1] = { ROOT .. ex.file, "soundlib.SoundTriggerInfoListData", ex.trigger, ex.global }
+                if ex.global then
+                    global_ids[ex.trigger] = true
+                end
+            end
+            if ex.media and ex.bank then
+                bank_entries[#bank_entries + 1] = ex
+            end
+        end
     end
 
     for _, list in ipairs(LISTS) do
@@ -278,24 +307,52 @@ function sound.update(p, weapon)
         end
     end
 
-    local found = known(container, wanted)
-
-    for _, list in ipairs(lists) do
-        if list[3] and not found[list[3]] then
-            local data = sdk.create_userdata(list[2], list[1])
-            if data then
-                container:call(API.load, data:add_ref())
+    if API.banks and API.bank_path then
+        for _, bank in ipairs(bank_entries) do
+            if not has_bank(container, bank.bank) then
+                local path = ROOT .. bank.media
+                local data = sound.loaded[path]
+                if not data then
+                    data = sdk.create_userdata("soundlib.SoundBankListData", path)
+                    if data then
+                        data = data:add_ref()
+                        sound.loaded[path] = data
+                    end
+                end
+                if data then
+                    container:call(API.load, data)
+                end
             end
         end
     end
 
-    if API.banks and API.bank_path then
-        for _, bank in ipairs({ weapon, weapon.insect }) do
-            if not has_bank(container, bank.bank) then
-                local data = sdk.create_userdata("soundlib.SoundBankListData", ROOT .. bank.media)
+    local found = known(container, wanted)
+
+    for _, list in ipairs(lists) do
+        if list[3] and not found[list[3]] then
+            local data = sound.loaded[list[1]]
+            if not data then
+                data = sdk.create_userdata(list[2], list[1])
                 if data then
-                    container:call(API.load, data:add_ref())
+                    data = data:add_ref()
+                    sound.loaded[list[1]] = data
                 end
+            end
+            if data then
+                if list[4] then
+                    make_global(data, list[3])
+                end
+                container:call(API.load, data)
+            end
+        end
+    end
+
+    if next(global_ids) then
+        local existing = container:call(API.lists)
+        for i = 0, existing and existing:call("get_Count") - 1 or -1 do
+            local list_data = existing:call("get_Item", i)
+            for id in pairs(global_ids) do
+                make_global(list_data, id)
             end
         end
     end

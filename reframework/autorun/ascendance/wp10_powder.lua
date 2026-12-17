@@ -1,9 +1,29 @@
 local core = require("ascendance.core")
+local fx = require("ascendance.fx")
 local shell = require("ascendance.shell")
 local sound = require("ascendance.sound")
 local data = require("ascendance.data.wp10")
 local param = data.param
 local powder = {}
+
+local DUST_STYLES = {
+    [0] = { group = "Group_3", color = 0xff004aff }, -- Blast
+    [1] = { group = "Group_2", color = 0xff4fff89 }, -- Heal
+    [2] = { group = "Group_1", color = 0xff55e3ff }, -- Paralysis
+    [3] = { group = "Group_0", color = 0xffd7435c }, -- Poison
+}
+
+local DUST_LOOP_EFX = {
+    [0] = "Art/VFX/EffectEditor/Weapon/it10/11_it10_520.efx",
+    [1] = "Art/VFX/EffectEditor/Weapon/it10/11_it10_521.efx",
+    [2] = "Art/VFX/EffectEditor/Weapon/it10/11_it10_522.efx",
+}
+
+local DUST_IGNITE_EFX = {
+    [0] = "Art/VFX/EffectEditor/Weapon/it10/11_it10_530.efx",
+    [1] = "Art/VFX/EffectEditor/Weapon/it10/11_it10_531.efx",
+    [2] = "Art/VFX/EffectEditor/Weapon/it10/11_it10_532.efx",
+}
 
 local API = core.api {
     hit = { "app.Wp10Insect", "evAttackPostProcess(app.HitInfo)" },
@@ -15,8 +35,16 @@ local API = core.api {
     poison = { "app.Wp10Insect", "getGrowParam_PoisonDust()" },
     value = { "app.mcShellPlWp10Dust", "setDustValue(System.Single)" },
     attach = { "app.mcShellMeshAttach", "setupManualMeshConst(app.HitInfo)" },
+    attach_update = { "app.mcShellMeshAttach", "update" },
+    attach_late = { "app.mcShellMeshAttach", "lateUpdate" },
+    attach_invisible = { "app.mcShellMeshAttachBase", "invisible" },
     pos = { "app.HitInfo", "get_Position()" },
     owner = { "app.HitInfo", "get_DamageOwner()" },
+    actual_owner = { "app.HitInfo", "getActualDamageOwner()" },
+    damage_obj = { "app.HitInfo", "get_DamageObj()" },
+    damage_joint_a = { "app.HitInfo", "get_DamageJointA()" },
+    obj_name = { "via.GameObject", "get_Name()" },
+    set_draw_self = { "via.GameObject", "set_DrawSelf(System.Boolean)" },
     marks = { "app.PlayerManager",
         "getConstShellInfos(app.mcConstShellManager.SHELL_TYPE, System.Nullable`1<System.Int32>, System.Nullable`1<System.Int32>)" },
     shell = { "app.cConstShellInfo", "get_Shell()" },
@@ -45,6 +73,10 @@ local API = core.api {
     weapon = { "app.cHunterAttackPower", "get_WeaponAttackPower()" },
     object = { "via.Component", "get_GameObject()" },
     rotation = { "via.Transform", "get_Rotation()" },
+    set_position = { "via.Transform", "set_Position(via.vec3)" },
+    joints = { "via.Transform", "get_Joints()" },
+    joint_pos = { "via.Joint", "get_Position()" },
+    joint_rot = { "via.Joint", "get_Rotation()" },
     valid = { "via.GameObject", "get_Valid()" },
     finish = { "app.mcShellCallEffect", "finishLoopCommonEffect(app.AppShellDef.COMMON_EFFECT_TYPE)" },
     stop = { "via.effect.script.CreatedEffectContainer", "finishAll()" },
@@ -65,6 +97,7 @@ local loop = core.enum("app.AppShellDef.COMMON_EFFECT_TYPE", "BODY_LOOP")
 local growth = { [0] = API.blast, API.heal, API.paralysis, API.poison }
 local attr = { [0] = "_BlastDamage", "_HealValue", "_ParalyseDamage", "_PoisonDamage" }
 local clouds, ignitions, centers = {}, {}, {}
+local mesh_clouds = {}
 local caught = {}
 
 local function transform(component)
@@ -79,6 +112,112 @@ local function position(cloud)
     return at and at:call(core.API.transform_position)
 end
 
+local function inv_turned(q, v)
+    return core.turned({ x = -q.x, y = -q.y, z = -q.z, w = q.w }, v)
+end
+
+local function nearest_joint(enemy, pos)
+    if not enemy or not API.joints or not API.joint_pos or not API.joint_rot then
+        return nil
+    end
+
+    local ok, valid = pcall(function() return enemy:call(API.valid) end)
+    if not ok or not valid then
+        return nil
+    end
+
+    local tf = enemy:call(core.API.object_transform)
+    local list = tf and tf:call(API.joints)
+    if not list then
+        return nil
+    end
+
+    local best, best_d
+    local count = (list.get_size and list:get_size()) or (list.call and list:call("get_Count")) or 0
+    for i = 0, count - 1 do
+        local j = (list.get_element and list:get_element(i)) or (list.call and list:call("get_Item", i))
+        local jp = j and j:call(API.joint_pos)
+        if jp then
+            local d = (jp - pos):length()
+            if not best_d or d < best_d then
+                best, best_d = j, d
+            end
+        end
+    end
+
+    return best
+end
+
+-- When Kinsect hits an EnemyScarCollider, HitInfo.DamageJointA is nil and mcShellMeshAttach's
+-- MeshIntersectionQuery either pulls the dust ~1m inside the monster mesh or leaves _IsSetupSuccessed=false
+-- so mcShellMeshAttachBase.invisible() hides the cloud every frame. Anchor directly to the nearest monster
+-- skeleton joint (with dmg_obj Transform fallback) and bypass mcShellMeshAttach update/invisible.
+local function make_scar_anchor(enemy, dmg_obj, pos)
+    local anchor = {}
+
+    local joint = nearest_joint(enemy, pos)
+    if joint then
+        local jp = joint:call(API.joint_pos)
+        local jr = joint:call(API.joint_rot)
+        if jp and jr then
+            anchor.joint = joint
+            anchor.joint_offset = inv_turned(jr, pos - jp)
+        end
+    end
+
+    if dmg_obj and dmg_obj:call(API.valid) then
+        local tf = dmg_obj:call(core.API.object_transform)
+        if tf then
+            local p0 = tf:call(core.API.transform_position)
+            local r0 = tf:call(API.rotation)
+            if p0 and r0 then
+                anchor.obj = dmg_obj
+                anchor.obj_offset = inv_turned(r0, pos - p0)
+            end
+        end
+    end
+
+    return (anchor.joint or anchor.obj) and anchor or nil
+end
+
+local function sync_anchor(cloud)
+    local anchor = cloud.anchor
+    if not anchor or not API.set_position then
+        return
+    end
+
+    local shell_tf = transform(cloud.shell)
+    if not shell_tf then
+        return
+    end
+
+    if anchor.joint then
+        local ok, jp = pcall(function() return anchor.joint:call(API.joint_pos) end)
+        local ok2, jr = pcall(function() return anchor.joint:call(API.joint_rot) end)
+        if ok and ok2 and jp and jr then
+            shell_tf:call(API.set_position, jp + core.turned(jr, anchor.joint_offset))
+            return
+        end
+    end
+
+    if anchor.obj then
+        local ok, valid = pcall(function() return anchor.obj:call(API.valid) end)
+        if ok and valid then
+            local tf = anchor.obj:call(core.API.object_transform)
+            if tf then
+                local p0 = tf:call(core.API.transform_position)
+                local r0 = tf:call(API.rotation)
+                if p0 and r0 then
+                    shell_tf:call(API.set_position, p0 + core.turned(r0, anchor.obj_offset))
+                    return
+                end
+            end
+        else
+            anchor.obj = nil
+        end
+    end
+end
+
 local function tier(level)
     if level >= param.DustFadeStartLv3 then
         return 2
@@ -90,6 +229,11 @@ local function tier(level)
 end
 
 local function end_loop(cloud)
+    if cloud.fx_loop then
+        fx.kill(cloud.fx_loop)
+        cloud.fx_loop = nil
+    end
+
     if cloud.loop then
         cloud.loop:call(API.stop)
         cloud.loop = nil
@@ -98,15 +242,37 @@ local function end_loop(cloud)
     end
 end
 
-local function extra(object, id, looping)
-    local effects = object:get_field("_CallEffectComponent")
-    local at = transform(object)
-    if effects and at then
-        return effects:call(API.extra, id, at:call(core.API.transform_position), at:call(API.rotation), nil, looping, 0)
+local function play_dust_fx(object, kind, path, looping)
+    local style = DUST_STYLES[kind]
+    local at = style and path and transform(object)
+    if not at then
+        return nil
     end
+
+    local externs = {
+        { name = "COLOR", type = 1, value = 1.0, bool = 1.0, color = style.color },
+    }
+    if looping then
+        externs[#externs + 1] = { name = "FadeRate", type = 2, value = 1.0, bool = 1.0, color = 0xffffffff }
+    end
+
+    local handle = fx.play {
+        path = path,
+        group = style.group,
+        parent = at,
+        detached = not looping,
+        kind = "weapon",
+        externs = externs,
+    }
+    if handle and looping then
+        handle.loop = true
+    end
+    return handle
 end
 
 -- mcShellPlWp10Dust.onStart (0x607ce81) and addLv (0x5f52cf0).
+-- Base game EffectParam/Wp10Dust*.user lacks EX_A/B/C entries, so callShellExEffect plays nothing for merged tiers;
+-- render the mod's 11_it10_520/521/522.efx directly via fx.play parented to the dust shell Transform.
 local function add_level(cloud)
     cloud.level = cloud.level + 1
     shell.set_time(cloud.shell, 0, param.DustLifeSec + 5)
@@ -114,7 +280,9 @@ local function add_level(cloud)
     if next ~= cloud.tier then
         end_loop(cloud)
         cloud.tier = next
-        cloud.loop = extra(cloud.shell, next, true)
+        cloud.fx_loop = play_dust_fx(cloud.shell, cloud.kind, DUST_LOOP_EFX[next], true)
+    elseif cloud.fx_loop then
+        fx.set_value(cloud.fx_loop, "FadeRate", 1.0)
     end
 end
 
@@ -136,7 +304,7 @@ end
 
 -- cHunterWp10Handling.createDustOrIncrementDustLv (0x5f52970).
 local function spawn(wp, p, info)
-    local enemy = info:call(API.owner)
+    local enemy = (API.actual_owner and info:call(API.actual_owner)) or info:call(API.owner)
     local insect = wp.insect
     local kind = insect:call(API.kind)
     local pos = info:call(API.pos)
@@ -155,14 +323,25 @@ local function spawn(wp, p, info)
 
         local value = insect:call(growth[kind])
         part:call(API.value, value)
+
+        local joint_a = API.damage_joint_a and info:call(API.damage_joint_a)
+        local dmg_obj = API.damage_obj and info:call(API.damage_obj)
+        local dmg_name = dmg_obj and API.obj_name and dmg_obj:call(API.obj_name)
+        local is_scar = not joint_a or (type(dmg_name) == "string" and dmg_name:find("Scar", 1, true) ~= nil)
+        local anchor = is_scar and make_scar_anchor(enemy, dmg_obj, pos) or nil
         local mesh = shell.component(object, "app.mcShellMeshAttach")
-        if mesh then
+
+        if not anchor and mesh then
             mesh:call(API.attach, info)
         end
 
+        local mesh_addr = mesh and mesh:get_address() or nil
         cloud = { part = part, shell = object, kind = kind, level = 0, value = value, enemy = enemy,
-            effects = object:get_field("_CallEffectComponent") }
+            effects = object:get_field("_CallEffectComponent"), anchor = anchor, mesh_addr = mesh_addr }
         clouds[part:get_address()] = cloud
+        if mesh_addr then
+            mesh_clouds[mesh_addr] = cloud
+        end
     end
 
     add_level(cloud)
@@ -341,11 +520,14 @@ local function detonate(cloud)
                 sound.parameter(cue.id, cue.value, cue.duration, cue.reset)
             end
 
-            extra(child, id, false)
+            play_dust_fx(child, cloud.kind, DUST_IGNITE_EFX[id], false)
         end
     end
 
     end_loop(cloud)
+    if cloud.mesh_addr then
+        mesh_clouds[cloud.mesh_addr] = nil
+    end
     shell.destroy(cloud.shell, consumed)
 end
 
@@ -403,12 +585,21 @@ end
 function powder.update()
     for id, cloud in pairs(clouds) do
         if not cloud.expired then
+            sync_anchor(cloud)
             if cloud.hit or reached(cloud) then
                 clouds[id] = nil
                 detonate(cloud)
-            elseif shell.timing(cloud.shell) >= param.DustLifeSec then
-                end_loop(cloud)
-                cloud.expired = true
+            else
+                local elapsed = shell.timing(cloud.shell)
+                if elapsed >= param.DustLifeSec then
+                    end_loop(cloud)
+                    cloud.expired = true
+                elseif cloud.fx_loop and param.DustFadeStartSec and param.DustFadeStartSec > 0 then
+                    local left = param.DustLifeSec - elapsed
+                    if left < param.DustFadeStartSec then
+                        fx.set_value(cloud.fx_loop, "FadeRate", math.max(0, left / param.DustFadeStartSec))
+                    end
+                end
             end
         end
     end
@@ -426,8 +617,64 @@ local function forget(owner, method, entries)
     end
 end
 
+local function install_mesh_attach_guards()
+    local function skip_anchored(owner, method)
+        if not method then
+            return
+        end
+
+        local td = sdk.find_type_definition(owner)
+        local m = td and td:get_method(method)
+        if not m then
+            return
+        end
+
+        sdk.hook(m, function(args)
+            local cloud = mesh_clouds[sdk.to_int64(args[2])]
+            if cloud and cloud.anchor then
+                return sdk.PreHookResult.SKIP_ORIGINAL
+            end
+        end)
+    end
+
+    skip_anchored("app.mcShellMeshAttach", API.attach_update)
+    skip_anchored("app.mcShellMeshAttach", API.attach_late)
+
+    if API.attach_invisible then
+        local td = sdk.find_type_definition("app.mcShellMeshAttachBase")
+        local m = td and td:get_method(API.attach_invisible)
+        if m then
+            sdk.hook(m, function(args)
+                local cloud = mesh_clouds[sdk.to_int64(args[2])]
+                if not cloud then
+                    return
+                end
+
+                if cloud.anchor then
+                    return sdk.PreHookResult.SKIP_ORIGINAL
+                end
+
+                local mesh = sdk.to_managed_object(args[2])
+                if mesh and (mesh:get_field("_MeshQueryFrameCount") or 0) >= 6 then
+                    local at = position(cloud)
+                    local rescued = at and make_scar_anchor(cloud.enemy, nil, at)
+                    if rescued then
+                        cloud.anchor = rescued
+                        local obj = cloud.shell and cloud.shell:call(API.object)
+                        if obj and API.set_draw_self then
+                            obj:call(API.set_draw_self, true)
+                        end
+                        return sdk.PreHookResult.SKIP_ORIGINAL
+                    end
+                end
+            end)
+        end
+    end
+end
+
 function powder.install(wp)
     install_hits(wp)
+    install_mesh_attach_guards()
     damage_hook(wp, API.pre, true)
     damage_hook(wp, API.process, false)
     ignite_hook(wp)
@@ -442,7 +689,19 @@ function powder.install(wp)
 
     -- mcShellPlWp10Marking.onStart resets the caught flag (beta 0x606369f). onDestroy is a shared ret.
     forget("app.mcShellPlWp10Marking", API.start_marking, caught)
-    forget("app.mcShellPlWp10Dust", API.destroy, clouds)
+    if API.destroy then
+        sdk.hook(sdk.find_type_definition("app.mcShellPlWp10Dust"):get_method(API.destroy), function(args)
+            local id = sdk.to_int64(args[2])
+            local cloud = clouds[id]
+            if cloud then
+                end_loop(cloud)
+                if cloud.mesh_addr then
+                    mesh_clouds[cloud.mesh_addr] = nil
+                end
+            end
+            clouds[id] = nil
+        end)
+    end
     forget("app.mcShellPlWp10DustIgnite", API.end_ignite, ignitions)
 end
 
@@ -453,8 +712,15 @@ function powder.leave()
 
     for id, cloud in pairs(clouds) do
         clouds[id] = nil
+        if cloud.mesh_addr then
+            mesh_clouds[cloud.mesh_addr] = nil
+        end
         end_loop(cloud)
         shell.destroy(cloud.shell)
+    end
+
+    for id in pairs(mesh_clouds) do
+        mesh_clouds[id] = nil
     end
 
     for id in pairs(ignitions) do
