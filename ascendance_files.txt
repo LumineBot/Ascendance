@@ -489,6 +489,15 @@
   reframework/autorun/ascendance/wp00_guard.lua
   reframework/autorun/ascendance/wp00_guide.lua
   reframework/autorun/ascendance/wp03.lua
+  reframework/autorun/ascendance/wp03_actions.lua
+  reframework/autorun/ascendance/wp03_base.lua
+  reframework/autorun/ascendance/wp03_boost_moves.lua
+  reframework/autorun/ascendance/wp03_charge.lua
+  reframework/autorun/ascendance/wp03_commands.lua
+  reframework/autorun/ascendance/wp03_followups.lua
+  reframework/autorun/ascendance/wp03_guide.lua
+  reframework/autorun/ascendance/wp03_hits.lua
+  reframework/autorun/ascendance/wp03_movement.lua
   reframework/autorun/ascendance/wp10.lua
   reframework/autorun/ascendance/wp10_actions.lua
   reframework/autorun/ascendance/wp10_aim.lua
