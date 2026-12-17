@@ -482,6 +482,12 @@
   reframework/autorun/ascendance/sound.lua
   reframework/autorun/ascendance/training.lua
   reframework/autorun/ascendance/wp00.lua
+  reframework/autorun/ascendance/wp00_actions.lua
+  reframework/autorun/ascendance/wp00_base.lua
+  reframework/autorun/ascendance/wp00_charge.lua
+  reframework/autorun/ascendance/wp00_commands.lua
+  reframework/autorun/ascendance/wp00_guard.lua
+  reframework/autorun/ascendance/wp00_guide.lua
   reframework/autorun/ascendance/wp03.lua
   reframework/autorun/ascendance/wp10.lua
   reframework/autorun/ascendance/wp10_actions.lua
