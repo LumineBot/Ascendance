@@ -272,6 +272,15 @@ local function arm_motion(wp, p, s)
         return guard.arm, true
     end
 
+    -- The item sub-action can take the arm before the Guard base action ends.
+    if wp.type == short_sword and category then
+        local idle = wp.data.actions.sub_cNothing
+        if category ~= idle[1] or index ~= idle[2] then
+            wp.arm = nil
+            return
+        end
+    end
+
     if not root then
         return
     end

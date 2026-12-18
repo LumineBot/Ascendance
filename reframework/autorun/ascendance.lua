@@ -13,9 +13,10 @@ local hints = require("ascendance.hints")
 local settings = require("ascendance.settings")
 local seikret = require("ascendance.seikret")
 local wp00 = require("ascendance.wp00")
+local wp01 = require("ascendance.wp01")
 local wp03 = require("ascendance.wp03")
 local wp10 = require("ascendance.wp10")
-local weapons = { wp00, wp03, wp10 }
+local weapons = { wp00, wp01, wp03, wp10 }
 local common = require("ascendance.data.common")
 
 local function weapon_of(p)
