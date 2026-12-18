@@ -324,6 +324,8 @@ return {
       ["6:31781"] = true,
       ["6:12530"] = false,
       ["6:446"] = false,
+      ["7:2157"] = false,
+      ["7:21439"] = true,
     },
     hold_key = {
       [3] = true,
@@ -333,6 +335,7 @@ return {
       [2] = false,
       [4] = false,
       [5] = false,
+      [6] = false,
     },
   },
   guide = {
@@ -363,6 +366,18 @@ return {
           keys = {4},
           input = 1,
         },
+        {
+          transition = 4716,
+          when = "boost",
+          keys = {5},
+          input = 0,
+        },
+        {
+          transition = 685614720,
+          when = "noboost",
+          keys = {5},
+          input = 0,
+        },
       },
       [728858944] = {
         {
@@ -390,6 +405,18 @@ return {
           when = "noboost",
           keys = {4},
           input = 1,
+        },
+        {
+          transition = 4716,
+          when = "boost",
+          keys = {5},
+          input = 0,
+        },
+        {
+          transition = 685614720,
+          when = "noboost",
+          keys = {5},
+          input = 0,
         },
       },
     },
@@ -516,6 +543,22 @@ return {
           [479] = true,
           [480] = true,
           [146] = true,
+          [202] = true,
+          [203] = true,
+          [204] = true,
+          [205] = true,
+          [436] = true,
+          [206] = true,
+          [207] = true,
+          [208] = true,
+          [209] = true,
+          [526] = true,
+          [527] = true,
+          [528] = true,
+          [529] = true,
+          [530] = true,
+          [531] = true,
+          [532] = true,
         },
         tabs = {
           [448] = true,
@@ -525,6 +568,7 @@ return {
           [519] = true,
           [467] = true,
           [476] = true,
+          [526] = true,
         },
         categories = {
         },
@@ -658,6 +702,18 @@ return {
       [119] = {
         index = 126,
         id = 118,
+      },
+      [120] = {
+        index = 127,
+        id = 119,
+      },
+      [121] = {
+        index = 128,
+        id = 120,
+      },
+      [122] = {
+        index = 129,
+        id = 121,
       },
     },
   },

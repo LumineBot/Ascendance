@@ -17,9 +17,10 @@ local wp01 = require("ascendance.wp01")
 local wp02 = require("ascendance.wp02")
 local wp04 = require("ascendance.wp04")
 local wp05 = require("ascendance.wp05")
+local wp06 = require("ascendance.wp06")
 local wp03 = require("ascendance.wp03")
 local wp10 = require("ascendance.wp10")
-local weapons = { wp00, wp01, wp02, wp04, wp05, wp03, wp10 }
+local weapons = { wp00, wp01, wp02, wp04, wp05, wp06, wp03, wp10 }
 local common = require("ascendance.data.common")
 
 local function weapon_of(p)
