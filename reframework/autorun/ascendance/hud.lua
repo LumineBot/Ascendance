@@ -74,6 +74,10 @@ local function hud_on()
         return false
     end
 
+    return hud.visible()
+end
+
+function hud.visible()
     if not API.hud_on then
         return true
     end
@@ -344,25 +348,41 @@ function hud.destroy()
     end
 end
 
-local function build()
-    local holder = core.resource("via.gui.GUIResource", spec.asset)
+function hud.create_screen(screen, asset, name)
+    local holder = core.resource("via.gui.GUIResource", asset)
     if not holder then
         return false
     end
 
     local create = sdk.find_type_definition("via.GameObject"):get_method(API.create)
-    local object = create:call(nil, "AscendanceBoostGauge")
+    local object = create:call(nil, name)
     if not object then
         return false
     end
 
-    hud.object = object:add_ref()
+    screen.object = object:add_ref()
     local gui = object:call(API.add, sdk.typeof("via.gui.GUI"))
     gui:call(API.set_output, 1) -- same settings as the beta's GUI025000 prefab and the base game's HUD prefabs
     gui:call(API.set_clear, true)
     gui:call(API.set_asset, holder)
-    hud.gui, hud.holder, hud.retry = gui, holder, 0
+    screen.gui, screen.holder, screen.retry = gui, holder, 0
     return true
+end
+
+-- The engine only builds the view if the resource was ready during set_Asset.
+function hud.view_ready(screen, dt)
+    if screen.gui:call(API.is_ready) == true then
+        return true
+    end
+
+    screen.waited = (screen.waited or 0) + dt
+    screen.retry = screen.retry + dt
+    if screen.retry >= 0.25 and screen.waited <= 20 then
+        screen.retry = 0
+        screen.gui:call(API.set_asset, screen.holder)
+    end
+
+    return false
 end
 
 local function variable(name)
@@ -517,13 +537,11 @@ local function starting()
 end
 
 -- The player's HUD size option (cGUIHudDisplayManager.applySetting, beta 0x1073460).
-local function resize()
-    local size = core.cfg.hud_size
-    if size == sized or not API.set_scale or not API.setting or not API.gui_data or not API.size_table then
+function hud.scale_panel(scaled, size)
+    if not API.set_scale or not API.setting or not API.gui_data or not API.size_table then
         return
     end
 
-    local scaled = find(hud.gui:call(API.view), "RootWindow/PNL_All/PNL_Scale")
     local manager = sdk.get_managed_singleton("app.VariousDataManager")
     local setting = scaled and manager and manager:call(API.setting)
     local sizes = setting and setting:call(API.gui_data):call(API.size_table)
@@ -531,7 +549,14 @@ local function resize()
     if sizes and size < sizes:get_size() then
         local scale = sizes:read_float(ELEMENTS + 4 * size)
         scaled:call(API.set_scale, Vector3f.new(scale, scale, 1.0))
-        sized = size
+        return size
+    end
+end
+
+local function resize()
+    local size = core.cfg.hud_size
+    if size ~= sized then
+        sized = hud.scale_panel(find(hud.gui:call(API.view), "RootWindow/PNL_All/PNL_Scale"), size)
     end
 end
 
@@ -842,7 +867,7 @@ function hud.update(dt, p)
     end
 
     if not hud.object then
-        local ok, built = pcall(build)
+        local ok, built = pcall(hud.create_screen, hud, spec.asset, "AscendanceBoostGauge")
         if not ok or not built then
             hud.failed = true
             core.fail("hud", ok and "gauge not available (the Loose File Loader may be off)" or built)
@@ -851,16 +876,7 @@ function hud.update(dt, p)
     end
 
     if not hud.ready then
-        -- The engine builds the view in set_Asset, and only if the asset is loaded. It never retries, so set the
-        -- asset again until there is a view.
-        if hud.gui:call(API.is_ready) ~= true then
-            hud.waited = (hud.waited or 0) + dt
-            hud.retry = hud.retry + dt
-            if hud.retry >= 0.25 and hud.waited <= 20 then
-                hud.retry = 0
-                hud.gui:call(API.set_asset, hud.holder)
-            end
-
+        if not hud.view_ready(hud, dt) then
             if hud.waited > 20 then
                 core.fail("hud", "gauge view was not built")
             end

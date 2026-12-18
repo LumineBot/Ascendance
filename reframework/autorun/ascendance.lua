@@ -11,6 +11,7 @@ local loading = require("ascendance.loading")
 local training = require("ascendance.training")
 local hints = require("ascendance.hints")
 local settings = require("ascendance.settings")
+local seikret = require("ascendance.seikret")
 local wp00 = require("ascendance.wp00")
 local wp03 = require("ascendance.wp03")
 local wp10 = require("ascendance.wp10")
@@ -32,6 +33,7 @@ boost.setup(weapons[1].rules) -- gauge levels and shared rules are the same for 
 core.guard("install", boost.install, function(p) return weapon_of(p) ~= nil end)
 
 core.guard("install", kit.install)
+core.guard("Seikret", seikret.install)
 
 for _, weapon in ipairs(weapons) do
     core.guard("install", weapon.install)
@@ -51,6 +53,7 @@ core.guard("install", hud.install)
 
 local function preload()
     local list = { { "via.gui.GUIResource", common.hud.asset } }
+    seikret.preload(list)
     local b = common.bracer
     if b.mesh then
         list[#list + 1] = { "via.render.MeshResource", b.mesh }
@@ -102,7 +105,13 @@ local function decide()
     end
 end
 
-kit.run = decide
+kit.run = function()
+    if pending and core.player then
+        core.guard("Seikret input", seikret.input, core.player)
+    end
+
+    decide()
+end
 
 local function take(weapon)
     if weapon == current then
@@ -123,6 +132,7 @@ end
 
 local function remove()
     local p = core.player
+    core.guard("Seikret reset", seikret.reset, p)
     core.guard("play guide controls", guide.restore_controls)
     take(nil)
     core.guard("key delays", kit.restore_lags)
@@ -149,6 +159,7 @@ re.on_pre_application_entry("UpdateBehavior", function()
         take(weapon)
 
         if not weapon then -- no hunter, or a weapon that is not supported yet
+            core.guard("Seikret reset", seikret.reset, p)
             core.guard("key delays", kit.restore_lags)
 
             if p then
@@ -206,6 +217,7 @@ re.on_pre_application_entry("LateUpdateBehavior", function()
     core.guard("effects", fx.update, late_dt)
     core.guard("gauge flash", boost.late)
     core.guard("gauge", hud.update, late_dt, p)
+    core.guard("Seikret switch", seikret.late, p)
 end)
 
 -- via.hid.GamePadButton bits, in rows of four
@@ -324,9 +336,12 @@ re.on_draw_ui(function()
     option("Enabled", "enabled")
     number("Boost Bracer level", "bracer_level", 1, #boost.rules.levels)
     choice("Boost Gauge", "hud_size", "Small", "Default", "Large", "Hidden")
+    choice("Floating Text", "floating_text_size", "Small", "Default", "Large", "Hidden")
     choice("Boost Gauge Display", "hud_display", "Fixed", "Dynamic")
     choice("Health & Stamina Gauge Display", "health_stamina_display", "Type 1", "Type 2")
     choice("Evasion Input Settings for Weapons", "evade_input", "Type 1", "Type 2")
+    choice("Seikret Weapon Switching", "seikret_weapon_switch", "Type 1", "Type 2", "Type 3", "Type 4")
+    choice("Weapon Switch Notification Type", "weapon_switch_notice", "Display as Floating Text", "Display in Chat", "Do Not Display")
     choice("Reload When Drawing Weapon", "reload_on_draw", "Reload", "Do Not Reload")
 
     if imgui.tree_node("Bindings") then

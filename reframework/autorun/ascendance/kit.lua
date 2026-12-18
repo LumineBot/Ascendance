@@ -295,6 +295,11 @@ local function base_action(p)
     return action and action:get_type_definition():is_a("app.cHunterBaseActionBase") and action or nil
 end
 
+function kit.keeps_sub_action(p)
+    local action = base_action(p)
+    return action and GOES_ON[action:call(API.influence)] == true
+end
+
 -- Sub actions by category * 1000 + index. The beta starts a drawn Boost gesture from the empty ones and from aiming.
 local SUB_EMPTY = { [0] = true, [1] = true, [1000] = true, [1001] = true } -- [1]: the one of the sheathes
 local SUB_AIM = { [1009] = true, [1010] = true, [1011] = true } -- cAimStart, cAimRoot, cAimEnd
@@ -311,6 +316,20 @@ local function global_param()
     local catalog = players and players:call(API.catalog)
     local global = catalog and catalog:call(API.global_param)
     return global and global:get_type_definition():is_a("app.user_data.PlayerGlobalParam") and global or nil, catalog
+end
+
+function kit.adjust_body(p, use_item)
+    local global = global_param()
+    local adjust = global and global:get_field("_UpperBodyAdjust")
+    local values = adjust and adjust:get_type_definition():is_a("app.user_data.UpperBodyAdjust")
+        and adjust:get_field("_Data")
+    if values and values:get_type_definition():is_a("app.user_data.UpperBodyAdjust.cData") and API.body_adjust then
+        if use_item then
+            p.hunter:call(API.body_adjust, values:get_field("_UseItem"))
+        else
+            p.hunter:call(API.body_adjust, values:get_field("_Gesture"))
+        end
+    end
 end
 
 function kit.window(cancel, name, frame)
@@ -997,20 +1016,9 @@ function kit.new(wp, data, spec)
         return sub and not (g == wp.host and SUB_AIM[sub])
     end
 
-    -- Keeps the torso out of the legs' sway, like the base game's own gestures. The game reads it once a frame.
-    local function adjust_body(p)
-        local global = global_param()
-        local adjust = global and global:get_field("_UpperBodyAdjust")
-        local values = adjust and adjust:get_type_definition():is_a("app.user_data.UpperBodyAdjust")
-            and adjust:get_field("_Data")
-        if values and values:get_type_definition():is_a("app.user_data.UpperBodyAdjust.cData") and API.body_adjust then
-            p.hunter:call(API.body_adjust, values:get_field("_Gesture"))
-        end
-    end
-
     -- The posture of the upper body while moving (beta 0xe57b1a, 0xe57b8b). The game reads both once a frame.
     local function posture(p)
-        adjust_body(p)
+        kit.adjust_body(p)
 
         local filter = p.hunter:get_field("_MiniComponents"):get_field("_MotFilterWorldBlend")
         if filter and API.world_blend and API.joint_list_new and API.joint_list_add and BLEND_SUB_0 then
@@ -1603,7 +1611,7 @@ function kit.new(wp, data, spec)
             sounded = set.sound == nil,
         }
 
-        adjust_body(p)
+        kit.adjust_body(p)
         return true
     end
 
@@ -1638,7 +1646,7 @@ function kit.new(wp, data, spec)
             end
         end
 
-        adjust_body(p)
+        kit.adjust_body(p)
 
         if s.ticks > 3 and s.over then
             end_sheathed(p, s)
@@ -1659,10 +1667,9 @@ function kit.new(wp, data, spec)
         s.sub = s.ticks > 0 and sub or s.sub
 
         if s.actions ~= kit.actions then
-            local action = base_action(p)
             s.actions = kit.actions
 
-            if not action or not GOES_ON[action:call(API.influence)] then
+            if not kit.keeps_sub_action(p) then
                 cut = true
 
                 -- started in the gesture's first frame, it makes the game refuse the beta's (changeActionRequest, beta
@@ -2380,6 +2387,20 @@ end
 local lock = { input = false, disabled = false, due = nil }
 local lock_operator, kept_target
 
+function kit.key_down(p, index)
+    local manager = sdk.get_managed_singleton("app.GameInputManager")
+    local style = manager and manager:get_field("_DeviceStyle")
+    local merged = style == MOUSE_STYLE or style == MONGOLIAN_STYLE
+    local commands = p.commands and p.commands:get_type_definition():is_a("app.cPlayerCommandController") and p.commands
+    local input = commands and commands:get_field(merged and "_MergedVirtualInput" or "_VirtualInput") or nil
+    local key = keys_of(input)(index)
+    if key and key:get_type_definition():is_a("ace.cKeyBase") then
+        return key:get_field("_On") == true, merged
+    end
+
+    return nil, merged
+end
+
 function kit.lock_on(operator, p)
     if lock.due then
         lock.due = lock.due - 1
@@ -2395,13 +2416,7 @@ function kit.lock_on(operator, p)
         return
     end
 
-    local manager = sdk.get_managed_singleton("app.GameInputManager")
-    local style = manager and manager:get_field("_DeviceStyle")
-    local merged = style == MOUSE_STYLE or style == MONGOLIAN_STYLE
-    local commands = p.commands and p.commands:get_type_definition():is_a("app.cPlayerCommandController") and p.commands
-    local input = commands and commands:get_field(merged and "_MergedVirtualInput" or "_VirtualInput") or nil
-    local key = keys_of(input)(KEY_CAMERA_LOCK)
-    local held = key ~= nil and key:get_type_definition():is_a("ace.cKeyBase") and key:get_field("_On") == true
+    local held, merged = kit.key_down(p, KEY_CAMERA_LOCK)
 
     -- BOOST_ONOFF_L: the first button of the Boost on chord, and with mouse and keyboard also the Boost on key
     local pad = core.cfg.pad_boost_toggle or 0

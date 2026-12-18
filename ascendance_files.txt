@@ -65,10 +65,14 @@
 * natives/STM/Art/VFX/EffectProvider/Weapon/it10/EPVR_it10_shell.pfb.18
   natives/STM/Art/VFX/Mesh/Common/PrimitiveMaterial/solidexp/11_solidexp_hahen_00_E.mdf2.45
   natives/STM/Ascendance/GUI/tex000201_2_IMLM4.tex.241106027
+  natives/STM/Ascendance/Player/Common/plcEX_BaseMove.motbank.4
+  natives/STM/Ascendance/Player/Common/plcEX_BaseMove.motlist.992
   natives/STM/Ascendance/Player/Common/plcEX_Gesture.motlist.992
   natives/STM/Ascendance/Player/Wp00/wp00_ascendance.motbank.4
   natives/STM/Ascendance/Player/Wp03/wp03_ascendance.motbank.4
   natives/STM/Ascendance/Player/Wp10/wp10_ascendance.motbank.4
+  natives/STM/Ascendance/Porter/pt00EX_Base.motbank.4
+  natives/STM/Ascendance/Porter/pt00EX_Base.motlist.992
 * natives/STM/GameDesign/Player/ActionData/Wp00/Collision/Collider/Wp00_Attack.rcol.38
 * natives/STM/GameDesign/Player/ActionData/Wp00/Collision/Collider/Wp00_PhysicalAttack.rcol.38
 * natives/STM/GameDesign/Player/ActionData/Wp00/action/wp00_actionparam.user.3
@@ -246,6 +250,41 @@
   natives/STM/Motion/Player/Weapon/Wp10/wpEX10_00/wpEX10_00.motlist.992
   natives/STM/Motion/Player/Weapon/Wp10/wpEX10_00/wpEX10_00_mct.user.3
   natives/STM/Motion/Player/Weapon/Wp10/wpEX10_00/wpEX10_00_mex.user.3
+* natives/STM/Motion/Player/WeaponGimmick/Wp00/Wp00Gimmick.motbank.4
+  natives/STM/Motion/Player/WeaponGimmick/Wp00/wpgEX00_00/wpgEX00_00.motlist.992
+* natives/STM/Motion/Player/WeaponGimmick/Wp00_01/Wp00_01Gimmick.motbank.4
+* natives/STM/Motion/Player/WeaponGimmick/Wp00_02/Wp00_02Gimmick.motbank.4
+* natives/STM/Motion/Player/WeaponGimmick/Wp00_04/Wp00_04Gimmick.motbank.4
+* natives/STM/Motion/Player/WeaponGimmick/Wp00_05/Wp00_05Gimmick.motbank.4
+* natives/STM/Motion/Player/WeaponGimmick/Wp00_06/Wp00_06Gimmick.motbank.4
+* natives/STM/Motion/Player/WeaponGimmick/Wp00_08/Wp00_08Gimmick.motbank.4
+* natives/STM/Motion/Player/WeaponGimmick/Wp06/Wp06Gimmick.motbank.4
+  natives/STM/Motion/Player/WeaponGimmick/Wp06/wpgEX06_00/wpgEX06_00.motlist.992
+* natives/STM/Motion/Player/WeaponGimmick/Wp06_01/Wp06_01Gimmick.motbank.4
+* natives/STM/Motion/Player/WeaponGimmick/Wp06_02/Wp06_02Gimmick.motbank.4
+* natives/STM/Motion/Player/WeaponGimmick/Wp06_04/Wp06_04Gimmick.motbank.4
+* natives/STM/Motion/Player/WeaponGimmick/Wp06_05/Wp06_05Gimmick.motbank.4
+* natives/STM/Motion/Player/WeaponGimmick/Wp06_08/Wp06_08Gimmick.motbank.4
+* natives/STM/Motion/Player/WeaponGimmick/Wp07/Wp07Gimmick.motbank.4
+  natives/STM/Motion/Player/WeaponGimmick/Wp07/wpgEX07_00/wpgEX07_00.motlist.992
+* natives/STM/Motion/Player/WeaponGimmick/Wp07_02/Wp07_02Gimmick.motbank.4
+* natives/STM/Motion/Player/WeaponGimmick/Wp07_03/Wp07_03Gimmick.motbank.4
+* natives/STM/Motion/Player/WeaponGimmick/Wp07_04/Wp07_04Gimmick.motbank.4
+* natives/STM/Motion/Player/WeaponGimmick/Wp07_05/Wp07_05Gimmick.motbank.4
+* natives/STM/Motion/Player/WeaponGimmick/Wp07_06/Wp07_06Gimmick.motbank.4
+* natives/STM/Motion/Player/WeaponGimmick/Wp08/Wp08Gimmick.motbank.4
+  natives/STM/Motion/Player/WeaponGimmick/Wp08/wpgEX08_00/wpgEX08_00.motlist.992
+* natives/STM/Motion/Player/WeaponGimmick/Wp08_01/Wp08_01Gimmick.motbank.4
+* natives/STM/Motion/Player/WeaponGimmick/Wp08_03/Wp08_03Gimmick.motbank.4
+* natives/STM/Motion/Player/WeaponGimmick/Wp08_04/Wp08_04Gimmick.motbank.4
+* natives/STM/Motion/Player/WeaponGimmick/Wp09/Wp09Gimmick.motbank.4
+  natives/STM/Motion/Player/WeaponGimmick/Wp09/wpgEX09_00/wpgEX09_00.motlist.992
+* natives/STM/Motion/Player/WeaponGimmick/Wp09_01/Wp09_01Gimmick.motbank.4
+* natives/STM/Motion/Player/WeaponGimmick/Wp09_03/Wp09_03Gimmick.motbank.4
+* natives/STM/Motion/Player/WeaponGimmick/Wp09_04/Wp09_04Gimmick.motbank.4
+* natives/STM/Motion/Player/WeaponGimmick/Wp09_05/Wp09_05Gimmick.motbank.4
+* natives/STM/Motion/Player/WeaponGimmick/Wp09_06/Wp09_06Gimmick.motbank.4
+  natives/STM/Motion/Player/WeaponGimmick/Wp09_06/wpgEX09_06/wpgEX09_06.motlist.992
 * natives/STM/Motion/Player/WeaponGimmick/Wp10/Wp10Gimmick.motbank.4
   natives/STM/Motion/Player/WeaponGimmick/Wp10/wpgEX10_00/wpgEX10_00.motlist.992
   natives/STM/Motion/Player/WeaponGimmick/Wp10ins_00/Wp10ins_00Gimmick_mcb.user.3
@@ -254,6 +293,17 @@
   natives/STM/Motion/Player/WeaponGimmick/Wp10ins_00/wpg10ins_00/wpg10ins_00_mct.user.3
   natives/STM/Motion/Player/WeaponGimmick/Wp10ins_00/wpg10ins_00/wpg10ins_00_mex.user.3
 * natives/STM/Motion/Player/WeaponGimmick/Wp10ins_01/wpg10ins_01/wpg10ins_01.motlist.992
+* natives/STM/Motion/Player/WeaponGimmick/Wp11/Wp11Gimmick.motbank.4
+  natives/STM/Motion/Player/WeaponGimmick/Wp11/wpgEX11_00/wpgEX11_00.motlist.992
+* natives/STM/Motion/Player/WeaponGimmick/Wp11_01/Wp11_01Gimmick.motbank.4
+* natives/STM/Motion/Player/WeaponGimmick/Wp11_03/Wp11_03Gimmick.motbank.4
+* natives/STM/Motion/Player/WeaponGimmick/Wp12/Wp12Gimmick.motbank.4
+  natives/STM/Motion/Player/WeaponGimmick/Wp12/wpgEX12_00/wpgEX12_00.motlist.992
+* natives/STM/Motion/Player/WeaponGimmick/Wp12_01/Wp12_01Gimmick.motbank.4
+* natives/STM/Motion/Player/WeaponGimmick/Wp12_02/Wp12_02Gimmick.motbank.4
+* natives/STM/Motion/Player/WeaponGimmick/Wp12_03/Wp12_03Gimmick.motbank.4
+* natives/STM/Motion/Player/WeaponGimmick/Wp12_04/Wp12_04Gimmick.motbank.4
+* natives/STM/Motion/Player/WeaponGimmick/Wp12_05/Wp12_05Gimmick.motbank.4
 * natives/STM/Sound/UserData/02_Container/Hunter/HunterWeapon_ContainerListData.user.3
 * natives/STM/Sound/UserData/02_Container/Hunter/Hunter_ContainerListData.user.3
 * natives/STM/Sound/UserData/02_Container/Weapon/Wp00Base_ContainerListData.user.3
@@ -424,6 +474,7 @@
 * natives/STM/gui/ui020000/ui020000/ui020023.gui.850041
 * natives/STM/gui/ui020000/ui020000/ui020027.gui.850041
   natives/STM/gui/ui020000/ui025000/ui025000.gui.850041
+  natives/STM/gui/ui020000/ui025000/ui025008.gui.850041
 * natives/STM/gui/ui030000/ui030100/ui030100.gui.850041
 * natives/STM/gui/ui600000/ui600100/ui600100.gui.850041
 * natives/STM/gui/ui600000/ui600100/ui600101.gui.850041
@@ -545,6 +596,7 @@
   reframework/autorun/ascendance/combo.lua
   reframework/autorun/ascendance/core.lua
   reframework/autorun/ascendance/data/common.lua
+  reframework/autorun/ascendance/data/seikret.lua
   reframework/autorun/ascendance/data/settings.lua
   reframework/autorun/ascendance/data/wp00.lua
   reframework/autorun/ascendance/data/wp03.lua
@@ -557,6 +609,9 @@
   reframework/autorun/ascendance/loading.lua
   reframework/autorun/ascendance/motions.lua
   reframework/autorun/ascendance/ranged_shells.lua
+  reframework/autorun/ascendance/seikret.lua
+  reframework/autorun/ascendance/seikret_motion.lua
+  reframework/autorun/ascendance/seikret_notice.lua
   reframework/autorun/ascendance/settings.lua
   reframework/autorun/ascendance/settings_effects.lua
   reframework/autorun/ascendance/shell.lua

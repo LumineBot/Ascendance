@@ -11,6 +11,9 @@ local DEFAULTS = {
     reload_on_draw = 0,
     aim_mode_switch = 0,
     gunner_gauge_display = 1,
+    seikret_weapon_switch = 1,
+    floating_text_size = 1,
+    weapon_switch_notice = 0,
     evade_input = 0, -- Evasion Input Settings for Weapons: type 1, type 2
     hint_stocks_shown = 0,
     hint_boosted_shown = 0,
@@ -643,9 +646,8 @@ function core.bank_lost(motion)
     return bank_slot ~= nil and motion:call(API.bank_count) <= bank_slot
 end
 
--- Adds a .motbank to a Motion component as an extra bank. Safe to call again. There is one such bank per hunter, so
--- another weapon's is replaced: it may use the same bank ids.
-function core.attach_bank(motion, resource_path)
+-- Weapon banks reuse ids. The common gestures must survive a weapon change.
+function core.attach_bank(motion, resource_path, shared)
     local count = motion:call(API.bank_count)
     local mine
 
@@ -653,7 +655,11 @@ function core.attach_bank(motion, resource_path)
         local bank = motion:call(API.get_bank, slot)
         local holder = bank and bank:call(API.bank_resource)
         local path = holder and holder:call("get_ResourcePath")
-        if path and path:lower():find("^ascendance/") then
+        if shared and path and path:lower() == resource_path:lower() then
+            return true
+        end
+
+        if not shared and path and path:lower():find("^ascendance/player/wp") then
             mine, bank_slot = bank, slot
 
             if path:lower() == resource_path:lower() then
@@ -678,7 +684,11 @@ function core.attach_bank(motion, resource_path)
     motion:call(API.set_bank_count, count + 1)
     motion:call(API.set_bank, count, bank)
     motion:call(API.setup_banks)
-    bank_slot = count
+
+    if not shared then
+        bank_slot = count
+    end
+
     return true
 end
 
