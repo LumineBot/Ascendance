@@ -473,6 +473,30 @@ return {
         },
       },
     },
+    options = {
+    },
+    gauges = {
+      [29] = {
+        index = 24,
+        id = 28,
+      },
+      [25] = {
+        index = 25,
+        id = 24,
+      },
+      [26] = {
+        index = 26,
+        id = 25,
+      },
+      [27] = {
+        index = 27,
+        id = 26,
+      },
+      [28] = {
+        index = 28,
+        id = 27,
+      },
+    },
     movies = {
       [132] = {
         index = 105,

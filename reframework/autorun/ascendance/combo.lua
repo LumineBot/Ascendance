@@ -16,14 +16,59 @@ local ID, NAME = "_ComboID", "_ComboName" -- same fields in every weapon's combo
 local shown = {} -- per weapon. true: Boost combos, false: the game's own, nil: not known yet
 local broken = {}
 
--- rules.rows[i] = { id, name, base_id, base_name }. Names are Guids as four dwords. Writes nothing unless every row
--- has one of its two known ids.
+local function select_rows(rules, data, values, boosted)
+    local count = values:get_size()
+    if count ~= #rules.original and count ~= #rules.rows then
+        return false
+    end
+
+    local want = boosted and rules.rows or rules.original
+    local row = values:get_element(0)
+    if not row or row:get_type_definition():get_full_name() ~= rules.variant then
+        return false
+    end
+
+    if not rules[count] then
+        rules[count] = values:add_ref()
+    end
+
+    if not rules[#want] then
+        local rows = sdk.create_managed_array("ace.user_data.ExcelUserData.cData", #want):add_ref()
+        local offset = row:get_type_definition():get_field(NAME):get_offset_from_base()
+
+        for i, entry in ipairs(want) do
+            local item = sdk.create_instance(rules.variant):add_ref()
+            item:set_field("_Index", i - 1)
+            item:set_field(ID, entry.id)
+
+            for k, word in ipairs(entry.name) do
+                item:write_dword(offset + 4 * (k - 1), word)
+            end
+
+            rows[i - 1] = item
+            item:release()
+        end
+
+        rules[#want] = rows
+    end
+
+    if values ~= rules[#want] then
+        data:set_field("_Values", rules[#want])
+    end
+
+    return true
+end
+
 local function point(rules, boosted)
     local manager = sdk.get_managed_singleton("app.VariousDataManager")
     local setting = manager and manager:call(API.setting)
     local guide = setting and setting:call(API.guide)
     local data = guide and guide:call(rules.table)
     local values = data and data:call(API.values)
+
+    if values and rules.variant then
+        return select_rows(rules, data, values, boosted)
+    end
 
     if not values or values:get_size() < #rules.rows then
         return false

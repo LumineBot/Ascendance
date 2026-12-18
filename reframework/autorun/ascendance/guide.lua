@@ -6,7 +6,10 @@ local guide = {}
 
 local API = core.api {
     update = { "app.cGUIActionGuideController", "update()" },
+    guide = { "app.user_data.VariousDataManagerSetting", "get_ActionGuideSetting()" },
     view = { "app.cGUIActionGuideController", "updateActionGuideViewParam()" },
+    training_refresh = { "app.GUI600100", "updateDispActionName()" },
+    hud_refresh = { "app.GUI020014", "updateDispActionName(app.ACTION_GUIDE_PL_PARAM)" },
     red = { "app.cActionGuideUniqueParam_Wp03", "get_IsRedAura()" },
     info = { "app.HunterCharacter", "get_CurrentActionInfo()" },
     sub_info = { "app.HunterCharacter", "get_CurrentSubActionInfo()" },
@@ -25,7 +28,16 @@ local API = core.api {
 }
 
 local PLAY = core.api {
+    setup = { "app.GUI600200", "setupList(app.user_data.WeaponTutorial)" },
+    close = { "app.GUI600200", "onClose()" },
+    entries = { "app.user_data.WeaponTutorial", "get_Values()" },
     caption = { "app.GUI600200PartsCaption", "setCaption(app.user_data.WeaponTutorial.cData)" },
+    set_gauge = { "app.user_data.WeaponTutorial.cData", "set_IconPicture(app.ActionGuidanceGaugeTexture.ID)" },
+    gauge_id = { "app.user_data.ActionGuidanceGaugeTextureData.cData", "set_Id(app.ActionGuidanceGaugeTexture.ID)" },
+    gauges = { "app.user_data.VariousDataManagerSetting", "get_ActionGuidanceGaugeTextureData()" },
+    set_picture = { "app.user_data.WeaponTutorial.cData", "set_CaptionPicture(app.ActionGuidanceTexture.ID)" },
+    picture_id = { "app.user_data.ActionGuidanceTextureData.cData", "set_Id(app.ActionGuidanceTexture.ID)" },
+    pictures = { "app.user_data.VariousDataManagerSetting", "get_ActionGuidanceTextureData()" },
     set_movie = { "app.user_data.WeaponTutorial.cData", "set_CaptionMovie(app.ActionGuidanceMovie.ID)" },
     movie_id = { "app.user_data.ActionGuidanceMovieData.cData", "set_Id(app.ActionGuidanceMovie.ID)" },
     settings = { "app.VariousDataManager", "get_Setting()" },
@@ -49,6 +61,8 @@ local WEAPON_PAGES = core.enum("app.GUI600200.MODE", "WEAPON")
 local USE_PREV = core.enum("app.HunterDef.CONTINUE_FLAG", "USE_PREV_ACTION_GUIDE_ID")
 local YELLOW = core.enum("app.cGUIDotTab.DotColorType", "YELLOW")
 local BLUE = core.enum("app.cGUIDotTab.DotColorType", "BLUE")
+local light = core.enum("app.WeaponDef.TYPE", "LIGHT_BOWGUN")
+local heavy = core.enum("app.WeaponDef.TYPE", "HEAVY_BOWGUN")
 
 -- The mouse and keyboard keys of the player's functions, and the game's list of all keys.
 local KEYS = core.api {
@@ -63,7 +77,6 @@ local GUID_SIZE = 16
 local ARRAY_DATA = 0x20 -- offset of the first element in a managed array
 
 local swapped -- address of the action whose guide id was replaced
-local covered -- the sub action's own guide id, put back afterwards
 local hunter_out -- the player's hunter while one of its actions ends
 
 -- Puts the player's Boost keys into the spare rows (core.KEY_ROW). Resetting the key settings empties them.
@@ -118,8 +131,82 @@ local function sheathed(controller, info, sub)
     end
 end
 
+local cache
+
+function guide.reset()
+    if not cache then
+        return
+    end
+
+    for id, lists in pairs(cache.actions) do
+        cache.dict:call("set_Item", id, lists.original)
+
+        for _, list in pairs(lists) do
+            list:release()
+        end
+    end
+
+    cache.dict:release()
+    cache = nil
+end
+
+-- getTransitionActions_TWIN_SWORD (base 0x5d02b0d) skips invalid stance actions before numbering views.
+local function select_rows(weapon)
+    local rules = weapon.guide_rules
+    if not rules or not rules.row_masks then
+        return
+    end
+
+    local bit = weapon.trigger_row and 4 or boost.active and 2 or 1
+    if cache and cache.rules == rules and cache.bit == bit then
+        return
+    end
+
+    if not cache or cache.rules ~= rules then
+        guide.reset()
+        local manager = sdk.get_managed_singleton("app.VariousDataManager")
+        local setting = manager and manager:call(PLAY.settings)
+        local owner = setting and setting:call(API.guide)
+        local data = owner and owner:call(rules.lookup)
+        local dict = data and data:get_field("ActionGuideIDToTransitionActionList")
+        if not dict or dict:call("get_Count") == 0 then
+            return
+        end
+
+        cache = { rules = rules, dict = dict:add_ref(), actions = {} }
+    end
+
+    for id, masks in pairs(rules.row_masks) do
+        local lists = cache.actions[id]
+        if not lists then
+            local original = cache.dict:call("get_Item", id)
+            assert(original and original:call("get_Count") == #masks, "action guide row count " .. id)
+            lists = { original = original:add_ref() }
+            cache.actions[id] = lists
+        end
+
+        if not lists[bit] then
+            local selected = lists.original:call("GetRange", 0, #masks):add_ref()
+
+            for i = #masks, 1, -1 do
+                if masks[i] & bit == 0 then
+                    selected:call("RemoveAt", i - 1)
+                end
+            end
+
+            lists[bit] = selected
+        end
+
+        cache.dict:call("set_Item", id, lists[bit])
+    end
+
+    cache.bit = bit
+end
+
 -- Read the live action. Even one frame of the carrier's id adds a training log entry.
 local function swap(controller, p, weapon)
+    core.guard("guide rows", select_rows, weapon)
+
     local hunter = p.hunter
     local info = hunter:call(API.info)
     local action = hunter:call(core.API.base_controller):call(API.action)
@@ -129,6 +216,8 @@ local function swap(controller, p, weapon)
 
     local sub = API.sub_info and API.sub_get and API.sub_set and hunter:call(API.sub_info)
     local want, call = weapon.guide_id(p, core.live_action(hunter))
+
+
     if want then
         info:call(API.set_id, want)
         local previous = API.prev_info and API.prev_set and hunter:call(API.prev_info)
@@ -136,8 +225,10 @@ local function swap(controller, p, weapon)
             previous:call(API.prev_set, weapon.guide_prev and weapon.guide_prev() or want)
         end
 
-        if sub and sub:call(API.sub_get) ~= -1 then
-            covered = sub:call(API.sub_get)
+        local sub_id = sub and sub:call(API.sub_get)
+        if sub_id and sub_id ~= -1 then
+            local saved = thread.get_hook_storage()
+            saved.sub, saved.id = sub, sub_id
             sub:call(API.sub_set, -1)
         end
 
@@ -153,13 +244,15 @@ local function swap(controller, p, weapon)
             info:call(API.set_id, action:call(API.own_id))
         end
 
-        if covered and sub and sub:call(API.sub_get) == -1 then
-            sub:call(API.sub_set, covered)
-        end
-
-        swapped, covered = nil, nil
+        swapped = nil
     else
         sheathed(controller, info, sub)
+    end
+end
+
+local function restore_sub(saved)
+    if saved.sub:call(API.sub_get) == -1 then
+        saved.sub:call(API.sub_set, saved.id)
     end
 end
 
@@ -208,7 +301,11 @@ function guide.visible(weapon, when)
 
     local boosted = boost.active and not weapon.trigger_row
 
-    if when == "noboost" then
+    if when == "normal" then
+        return not boosted and not weapon.trigger_row
+    elseif when == "notnormal" then
+        return boosted or weapon.trigger_row
+    elseif when == "noboost" then
         return not boosted
     end
 
@@ -238,7 +335,7 @@ local function hide(param, weapon, rules)
     for i = 0, views and views:get_size() - 1 or -1 do
         local view = views:get_element(i)
         for _, row in ipairs(view and rows or {}) do
-            if view:get_field("ActionGuideID") == row.transition and not guide.visible(weapon, row.when)
+            if (not row.index or row.index == i) and view:get_field("ActionGuideID") == row.transition and not guide.visible(weapon, row.when)
                 and matches_variant(param, view, row)
                 and (weapon.guide_by_id and weapon.guide_by_id[row.transition]
                     or same_keys(view:get_field("PadKeys"), row.keys, rules.pad_invalid))
@@ -277,6 +374,36 @@ local function toggle_keys(param)
     end
 end
 
+local function adjust_rows(controller, p, rules, param, program)
+    local adjusted = false
+    local views = param and param:get_field("TransitionActionParams")
+    for i = 0, views and views:get_size() - 1 or -1 do
+        local view = views:get_element(i)
+        if not view then
+            break
+        end
+
+        local adjust = rules[view:get_field("ActionGuideID")]
+        if adjust then
+            adjusted = true
+            local visibility, replacement, use_program = adjust(p, param:get_field("ActionGuideID"), controller, view)
+            if visibility then
+                view:set_field("ViewType", visibility)
+            end
+
+            if replacement then
+                view:set_field("ActionGuideID", replacement)
+            end
+
+            if program and use_program then
+                views:get_element(0):set_field("IsProgramCall", true)
+            end
+        end
+    end
+
+    return adjusted
+end
+
 function guide.install(weapon_of)
     local controller = sdk.find_type_definition("app.cGUIActionGuideController")
     local shapes = sdk.find_type_definition("app.ACTION_GUIDE_PL_PARAM")
@@ -286,17 +413,25 @@ function guide.install(weapon_of)
         return
     end
 
-    local function hook(method, fn)
+    local function hook(method, fn, post)
         sdk.hook(controller:get_method(method), function(args)
             local p = core.cfg.enabled and core.player
             local weapon = p and weapon_of(p)
             if weapon and weapon.guide_id then
                 core.guard("button guide", fn, sdk.to_managed_object(args[2]), p, weapon)
             end
-        end)
+        end, post)
     end
 
-    hook(API.update, swap)
+    hook(API.update, swap, function(retval)
+        local saved = thread.get_hook_storage()
+
+        if saved.sub then
+            core.guard("sub guide", restore_sub, saved)
+        end
+
+        return retval
+    end)
 
     -- The beta turns the use-previous-id flags off when an action ends, right after it becomes the previous action
     -- (doBaseActionExit, beta 0x8503e2 to 0x85041c). The base game keeps the flag to the end of the frame.
@@ -320,8 +455,41 @@ function guide.install(weapon_of)
     end
 
     if API.view and shapes then
-        hook(API.view, function(object, _, weapon)
-            toggle_keys(object:get_field("_CurrentProgramCallActionGuideParam"))
+        -- Unchanged bowgun rows get rebuilt from raw slots (0x72f77e5, 0x877efbe), bypassing the filtered program.
+        local preserve
+
+        local function refresh()
+            local p = core.cfg.enabled and core.player
+            if p and preserve and p.weapon == preserve then
+                return sdk.PreHookResult.SKIP_ORIGINAL
+            end
+        end
+
+        if API.training_refresh then
+            sdk.hook(sdk.find_type_definition("app.GUI600100"):get_method(API.training_refresh), refresh)
+        end
+
+        if API.hud_refresh then
+            sdk.hook(sdk.find_type_definition("app.GUI020014"):get_method(API.hud_refresh), refresh)
+        end
+
+        hook(API.view, function(object, p, weapon)
+            preserve = nil
+            local current = object:get_field("_CurrentActionGuideParam")
+            local program = object:get_field("_CurrentProgramCallActionGuideParam")
+            toggle_keys(program)
+
+            if weapon.guide_views then
+                local edited = adjust_rows(object, p, weapon.guide_views, current, false)
+                local called = adjust_rows(object, p, weapon.guide_views, program, true)
+
+                if (p.weapon == light or p.weapon == heavy) and current and current:get_field("IsWeaponOnAction")
+                    and (edited or called or program and program:get_field("ActionGuideID") ~= -1
+                        or weapon.guide_rules and weapon.guide_rules.conditional[current:get_field("ActionGuideID")]) then
+                    preserve = p.weapon
+                end
+            end
+
 
             if not weapon.guide_rules then
                 return
@@ -329,11 +497,15 @@ function guide.install(weapon_of)
 
             local function hide_rows(param)
                 local drawn = param and param:get_field("IsWeaponOnAction")
-                hide(param, weapon, drawn == false and common or weapon.guide_rules)
+                if drawn == false then
+                    hide(param, weapon, common)
+                elseif not weapon.guide_rules.row_masks then
+                    hide(param, weapon, weapon.guide_rules)
+                end
             end
 
-            hide_rows(object:get_field("_CurrentActionGuideParam"))
-            hide_rows(object:get_field("_CurrentProgramCallActionGuideParam"))
+            hide_rows(current)
+            hide_rows(program)
         end)
     end
 end
@@ -368,36 +540,107 @@ function guide.light_rows(weapon_of)
     end)
 end
 
--- getIDFromFixed returns -1 for the appended movies (base game 0x64286f0).
-function guide.caption_movies(movies)
-    if not (movies and PLAY.caption and PLAY.set_movie and PLAY.movie_id and PLAY.settings and PLAY.movies) then
+local selected_pages = {}
+
+local function set_text(page, field, words)
+    local guid = ValueType.new(sdk.find_type_definition("System.Guid"))
+
+    for k = 1, 4 do
+        guid:write_dword(4 * (k - 1), words[k])
+    end
+
+    page:set_field(field, guid)
+end
+
+function guide.restore_controls()
+    for i, entry in ipairs(selected_pages) do
+        set_text(entry.page, entry.field, entry.default)
+        selected_pages[i] = nil
+    end
+end
+
+-- The base game's fixed ID maps don't include appended Play Guide media.
+local function bind_media(page, entries, field, data_get, row_set, page_set, table_type, id_type)
+    if not (page and entries and PLAY.settings and data_get and row_set and page_set) then
+        return
+    end
+
+    local fixed = number(page:get_field(field))
+    local entry = entries[fixed]
+    if not entry then
+        return
+    end
+
+    local manager = sdk.get_managed_singleton("app.VariousDataManager")
+    local settings = manager and manager:call(PLAY.settings)
+    local data = settings and settings:call(data_get)
+    local list = data and data:get_type_definition():is_a(table_type) and data:get_field("_DataList")
+    local row = list and entry.index < list:get_size() and list:get_element(entry.index)
+    local id = row and row:get_field("_IDSerializable")
+    if id and id:get_type_definition():is_a(id_type) and number(id:get_field("_Value")) == fixed then
+        row:call(row_set, entry.id)
+        page:call(page_set, entry.id)
+    end
+end
+
+function guide.weapon_pages(play)
+    if not PLAY.setup or not PLAY.entries or not PLAY.close then
+        return
+    end
+
+    local function setup(view, tutorial)
+        guide.restore_controls()
+
+        if not core.cfg.enabled or view:call(PLAY.mode) ~= WEAPON_PAGES or not tutorial then
+            return
+        end
+
+        local values = tutorial:call(PLAY.entries)
+        for i = 0, values and values:get_size() - 1 or -1 do
+            local page = values:get_element(i)
+            bind_media(page, play.gauges, "_IconPicture", PLAY.gauges, PLAY.gauge_id, PLAY.set_gauge,
+                "app.user_data.ActionGuidanceGaugeTextureData", "app.ActionGuidanceGaugeTexture.ID_Serializable")
+
+            local fields = page and play.options[page:call(PLAY.id)]
+            if fields then
+                for field, option in pairs(fields) do
+                    local choice = core.cfg[option.key] or 0
+                    local words = option.guids[choice + 1]
+                    if words and choice ~= 0 then
+                        selected_pages[#selected_pages + 1] = { page = page, field = field, default = option.guids[1] }
+                        set_text(page, field, words)
+                    end
+                end
+            end
+        end
+    end
+
+    local view = sdk.find_type_definition("app.GUI600200")
+    sdk.hook(view:get_method(PLAY.setup), function(args)
+        core.guard("play guide controls", setup, sdk.to_managed_object(args[2]), sdk.to_managed_object(args[3]))
+    end)
+
+    sdk.hook(view:get_method(PLAY.close), function()
+        core.guard("play guide controls", guide.restore_controls)
+    end)
+end
+
+function guide.caption_media(play)
+    if not (PLAY.caption and PLAY.settings and (play.movies or play.pictures)) then
         return
     end
 
     local function caption(page)
-        local fixed = page and number(page:get_field("_CaptionMovie"))
-        local movie = movies[fixed]
-        if not movie then
-            return
-        end
+        bind_media(page, play.movies, "_CaptionMovie", PLAY.movies, PLAY.movie_id, PLAY.set_movie,
+            "app.user_data.ActionGuidanceMovieData", "app.ActionGuidanceMovie.ID_Serializable")
 
-        local manager = sdk.get_managed_singleton("app.VariousDataManager")
-        local settings = manager and manager:call(PLAY.settings)
-        local data = settings and settings:call(PLAY.movies)
-        local list = data and data:get_type_definition():is_a("app.user_data.ActionGuidanceMovieData")
-            and data:get_field("_DataList")
-        local row = list and movie.index < list:get_size() and list:get_element(movie.index)
-        local id = row and row:get_field("_IDSerializable")
-        if id and id:get_type_definition():is_a("app.ActionGuidanceMovie.ID_Serializable")
-            and number(id:get_field("_Value")) == fixed then
-            row:call(PLAY.movie_id, movie.id)
-            page:call(PLAY.set_movie, movie.id)
-        end
+        bind_media(page, play.pictures, "_CaptionPicture", PLAY.pictures, PLAY.picture_id, PLAY.set_picture,
+            "app.user_data.ActionGuidanceTextureData", "app.ActionGuidanceTexture.ID_Serializable")
     end
 
     sdk.hook(sdk.find_type_definition("app.GUI600200PartsCaption"):get_method(PLAY.caption), function(args)
         if core.cfg.enabled then
-            core.guard("play guide movie", caption, sdk.to_managed_object(args[3]))
+            core.guard("play guide caption", caption, sdk.to_managed_object(args[3]))
         end
     end)
 end

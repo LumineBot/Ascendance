@@ -124,6 +124,12 @@
 * natives/STM/GameDesign/common/player/actionguide/actionguidedatacommon.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidenamedatacommon.user.3
 * natives/STM/GameDesign/common/weapontutorial.user.3
+  natives/STM/GameDesign/gui/common/_prefab/actionguidancegaugetexture/actionguidancegaugetex0023.pfb.18
+  natives/STM/GameDesign/gui/common/_prefab/actionguidancegaugetexture/actionguidancegaugetex0024.pfb.18
+  natives/STM/GameDesign/gui/common/_prefab/actionguidancegaugetexture/actionguidancegaugetex0025.pfb.18
+  natives/STM/GameDesign/gui/common/_prefab/actionguidancegaugetexture/actionguidancegaugetex0026.pfb.18
+  natives/STM/GameDesign/gui/common/_prefab/actionguidancegaugetexture/actionguidancegaugetex0027.pfb.18
+  natives/STM/GameDesign/gui/common/_prefab/actionguidancegaugetexture/actionguidancegaugetex0028.pfb.18
   natives/STM/GameDesign/gui/common/_prefab/actionguidancemovie/actionguidancemovie0096.pfb.18
   natives/STM/GameDesign/gui/common/_prefab/actionguidancemovie/actionguidancemovie0097.pfb.18
   natives/STM/GameDesign/gui/common/_prefab/actionguidancemovie/actionguidancemovie0098.pfb.18
@@ -150,6 +156,7 @@
   natives/STM/GameDesign/gui/common/_prefab/actionguidancetexture/actionguidancetex0415.pfb.18
   natives/STM/GameDesign/gui/common/_prefab/actionguidancetexture/actionguidancetex0416.pfb.18
   natives/STM/GameDesign/gui/common/_prefab/actionguidancetexture/actionguidancetex0423.pfb.18
+* natives/STM/GameDesign/gui/common/_userdata/actionguidancegaugetexturedata.user.3
 * natives/STM/GameDesign/gui/common/_userdata/actionguidancemoviedata.user.3
 * natives/STM/GameDesign/gui/common/_userdata/actionguidancetexturedata.user.3
 * natives/STM/GameDesign/text/excel_action/actionguidedatanametext_wp00.msg.23
@@ -411,6 +418,13 @@
 * natives/STM/gui/ui_texture/tex020000/uvs020003.uvs.8
 * natives/STM/gui/ui_texture/tex020000/uvs020011.uvs.8
   natives/STM/gui/ui_texture/tex020000/uvs025000.uvs.8
+* natives/STM/gui/ui_texture/tex600000/tex_gauge/tex_gauge0018_imlm4.tex.241106027
+  natives/STM/gui/ui_texture/tex600000/tex_gauge/tex_gauge0023_imlm4.tex.241106027
+  natives/STM/gui/ui_texture/tex600000/tex_gauge/tex_gauge0024_imlm4.tex.241106027
+  natives/STM/gui/ui_texture/tex600000/tex_gauge/tex_gauge0025_imlm4.tex.241106027
+  natives/STM/gui/ui_texture/tex600000/tex_gauge/tex_gauge0026_imlm4.tex.241106027
+  natives/STM/gui/ui_texture/tex600000/tex_gauge/tex_gauge0027_imlm4.tex.241106027
+  natives/STM/gui/ui_texture/tex600000/tex_gauge/tex_gauge0028_imlm4.tex.241106027
   natives/STM/gui/ui_texture/tex600000/tex_guidance/ogui0337_iml4.tex.241106027
   natives/STM/gui/ui_texture/tex600000/tex_guidance/ogui0352_iml4.tex.241106027
   natives/STM/gui/ui_texture/tex600000/tex_guidance/ogui0353_iml4.tex.241106027

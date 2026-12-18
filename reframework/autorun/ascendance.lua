@@ -37,7 +37,8 @@ end
 core.guard("install", guide.install, weapon_of)
 core.guard("install", guide.light_rows, weapon_of)
 core.guard("install", guide.label_tabs, common.play_guide.tabs)
-core.guard("install", guide.caption_movies, common.play_guide.movies)
+core.guard("install", guide.caption_media, common.play_guide)
+core.guard("install", guide.weapon_pages, common.play_guide)
 core.guard("install", guide.mark_new, common.play_guide.new)
 core.guard("install", combo.install, weapon_of)
 core.guard("install", combo.install_log)
@@ -98,6 +99,7 @@ local function take(weapon)
     end
 
     if current then
+        core.guard("button guide reset", guide.reset)
         core.guard("weapon change", current.leave)
     end
 
@@ -110,6 +112,7 @@ end
 
 local function remove()
     local p = core.player
+    core.guard("play guide controls", guide.restore_controls)
     take(nil)
     core.guard("key delays", kit.restore_lags)
     core.guard("bracer", bracer.destroy, p and p.hunter)
