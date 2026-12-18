@@ -341,6 +341,7 @@ return {
       },
     },
     SkillDodgeJudgeTimeRate = {1.05, 1.1, 1.15, 1.2, 1.25},
+    BatonSlashDodgeFrames = {20, 23.0, 26.0, 29.0, 32.0, 35.0},
     CameraLimit = {60.0, 30.0, 1.0},
     JustDodgeVibration = {4009080684, 1259802196, 2796665530, 97094928},
     StepJump = {

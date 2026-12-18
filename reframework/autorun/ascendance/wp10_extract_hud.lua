@@ -1,4 +1,5 @@
 local core = require("ascendance.core")
+local charge = require("ascendance.wp10_charge")
 local duration = require("ascendance.data.wp10").param.BatonJHoldAttackConsumeTimerRed
 
 local API = core.api {
@@ -27,7 +28,13 @@ local function update(wp, screen, start)
         return
     end
 
-    local timer = wp.reserved_red or 0
+    local id = p.handling:get_address()
+    if wp.red_hud_hand ~= id then
+        wp.red_hud_hand, wp.last_red_timer, wp.was_red_soon, wp.red_fading = id, nil, nil, nil
+        start = true
+    end
+
+    local timer = charge.countdown(p) or 0
     local previous = wp.last_red_timer or 0
     wp.last_red_timer = timer
 

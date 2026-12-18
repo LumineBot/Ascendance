@@ -11,6 +11,7 @@ local API = core.api {
     update = { "app.cHunterWp10Handling", "updateCharge(System.Int32)" },
     effect = { "app.cHunterWp10Handling", "updateChargeEffect()" },
     timer = { "app.cHunterWp10Handling", "updateExtractTimer(System.Boolean)" },
+    secondary = { "app.HunterCharacter", "get_ReserveWeaponHandling()" },
     prolong = { "app.cHunterSkill", "getSkillPowerProlongeTimeRate(app.WeaponDef.TYPE)" },
     collect = { "app.cHunterWp10Handling", "getExtract(app.Wp10Def.EXTRACT_TYPE)" },
     clear = { "app.cHunterWp10Handling", "forceEndTrippleUp()" },
@@ -101,12 +102,45 @@ local function extract_timers(hand)
     return timers:get_element(0), timers:get_element(1), timers:get_element(2), hand:get_field("TrippleUpTimer")
 end
 
+-- doUpdateReserve (0x7216ef3) ticks the same handling's countdown after a weapon swap.
+local countdowns = {}
+
+function charge.countdown(p)
+    local timer = countdowns[p.handling:get_address()]
+    if timer and timer.owner == p.hunter:get_address() then
+        return timer.left
+    end
+end
+
+local function equipped(p, id, timer)
+    if not p or timer.owner ~= p.hunter:get_address() then
+        return false
+    end
+
+    local secondary = p.hunter:call(API.secondary)
+    if secondary and id == secondary:get_address() then
+        return true
+    end
+
+    local active = p.hunter:call(core.API.handling)
+    return active and id == active:get_address()
+end
+
+local function prune(p)
+    for id, timer in pairs(countdowns) do
+        if not equipped(p, id, timer) then
+            countdowns[id] = nil
+        end
+    end
+end
+
 -- setReserveConsumeRed (0x1300690). During triple up, the other two timers resume after red runs out.
 local function reserve(wp, p)
-    if wp.reserved_red then
+    if charge.countdown(p) then
         return
     end
 
+    prune(p)
     local r, w, o, all = extract_timers(p.handling)
     local duration = param.BatonJHoldAttackConsumeTimerRed
     local triple = wp.triple(p)
@@ -126,18 +160,21 @@ local function reserve(wp, p)
         all:call(API.set, duration, false)
     end
 
-    wp.reserved_red = duration
+    countdowns[p.handling:get_address()] = { owner = p.hunter:get_address(), left = duration }
 end
 
 local function before_timer(wp, p, args)
-    if not wp.reserved_red then
+    local id = p.handling:get_address()
+    local timer = countdowns[id]
+    if not timer or timer.owner ~= p.hunter:get_address() then
         return
     end
 
     local r, w, o, all = extract_timers(p.handling)
     local was = wp.triple(p) and all or r
-    if was:call(API.value) <= 0 or was:call(API.value) > wp.reserved_red then
-        wp.reserved_red = nil
+    local remaining = was:call(API.value)
+    if remaining <= 0 or remaining > timer.left then
+        countdowns[id] = nil
         return
     end
 
@@ -147,12 +184,15 @@ local function before_timer(wp, p, args)
     return function()
         local left = was:call(API.value)
         if left > 0 then
-            wp.reserved_red = left
+            timer.left = left
             return
         end
 
-        wp.reserved_red = nil
-        wp.red_expired = true
+        countdowns[id] = nil
+
+        if not reserve then
+            wp.red_expired = id
+        end
 
         -- updateExtractTimer (0x130064b) consumes both colors before the final frame's normal drain.
         local elapsed = param.BatonJHoldAttackConsumeTimerRed
@@ -171,12 +211,17 @@ end
 
 -- updateExtractEffect (0x93f105), PL_WP10_ADD_HAS_RED_BATON_J_HOLD_ATTACK.
 function charge.glow(wp, p)
-    if not wp.reserved_red and wp.red_effect then
+    local id, remaining = p.handling:get_address(), charge.countdown(p)
+    if (not remaining or wp.red_source ~= id) and wp.red_effect then
         fx.stop(wp.red_effect)
         wp.red_effect = nil
     end
 
-    if not wp.reserved_red and not wp.red_expired then
+    if wp.red_expired ~= id then
+        wp.red_expired = nil
+    end
+
+    if not remaining and not wp.red_expired then
         return
     end
 
@@ -197,11 +242,13 @@ function charge.glow(wp, p)
         end
     end
 
-    if wp.reserved_red then
+    if remaining then
         local effect = data.effects.rise
-        local amount = wp.reserved_red / param.BatonJHoldAttackConsumeTimerRed
+        local amount = remaining / param.BatonJHoldAttackConsumeTimerRed
 
         if not fx.alive(wp.red_effect) then
+            wp.red_source = id
+
             wp.red_effect = fx.play { path = effect.path, parent = parent, group = effect.group, kind = "weapon",
                 externs = { { name = "ExtractAmount", type = 2, value = amount, bool = true, color = 0xffffffff } } }
         else
@@ -211,10 +258,10 @@ function charge.glow(wp, p)
 end
 
 local function collect(wp, p, args)
-    if wp.reserved_red and (sdk.to_int64(args[3]) & 0xffffffff) == red then
+    if charge.countdown(p) and (sdk.to_int64(args[3]) & 0xffffffff) == red then
         local r = extract_timers(p.handling)
         r:call(API.set, 0, false)
-        wp.reserved_red = nil
+        countdowns[p.handling:get_address()] = nil
     end
 end
 
@@ -327,31 +374,56 @@ end
 function charge.leave(wp)
     charge.unbuffer(wp.state)
     fx.stop(wp.red_effect)
-    wp.reserved_red, wp.follow_charge, wp.red_effect, wp.red_expired = nil, nil, nil, nil
+    wp.red_source, wp.follow_charge, wp.red_effect, wp.red_expired = nil, nil, nil, nil
+    prune(core.cfg.enabled and core.player)
+end
+
+local function reset(wp, p)
+    countdowns[p.handling:get_address()] = nil
+
+    if p == wp.player() then
+        charge.leave(wp)
+    end
+end
+
+local function other_handling(wp, fn, args, hand)
+    local id = hand:get_address()
+    local timer = countdowns[id]
+    if not timer then
+        return
+    end
+
+    local p = core.cfg.enabled and core.player
+    if not equipped(p, id, timer) then
+        countdowns[id] = nil
+        return
+    end
+
+    return fn(wp, { hunter = p.hunter, handling = hand }, args)
 end
 
 function charge.install(wp)
     local td = sdk.find_type_definition("app.cHunterWp10Handling")
 
-    local function hook(method, fn)
+    local function hook(method, fn, extract)
         if not method then
             return
         end
 
-        local after
-
         sdk.hook(td:get_method(method), function(args)
             local p = wp.player()
-            after = nil
+            local hand = (p or extract and next(countdowns)) and sdk.to_managed_object(args[2])
 
-            if p and core.same(p.handling, sdk.to_managed_object(args[2])) then
-                after = core.guard("glaive charge", fn, wp, p, args)
+            if p and core.same(p.handling, hand) then
+                thread.get_hook_storage().after = core.guard("glaive charge", fn, wp, p, args)
+            elseif extract and hand then
+                thread.get_hook_storage().after = core.guard("glaive extract", other_handling, wp, fn, args, hand)
             end
         end, function(retval)
 
+            local after = thread.get_hook_storage().after
             if after then
                 retval = core.guard("glaive charge", after) or retval
-                after = nil
             end
 
             return retval
@@ -360,10 +432,10 @@ function charge.install(wp)
 
     hook(API.update, update)
     hook(API.effect, effect)
-    hook(API.timer, before_timer)
-    hook(API.collect, collect)
-    hook(API.clear, charge.leave)
-    hook(API.reset, charge.leave)
+    hook(API.timer, before_timer, true)
+    hook(API.collect, collect, true)
+    hook(API.clear, reset, true)
+    hook(API.reset, reset, true)
     hook(API.attack, attack)
     hook(API.valid, valid)
 end

@@ -69,10 +69,13 @@ local function setup(p, part)
     shell.set_time(object, nil, limit * rate)
 end
 
-function evade.enter(wp, p, state)
+function evade.enter(wp, p, state, starting)
     if not state.name and state.class == "cAirDodge" then
         p.handling:call(API.clear)
         state.evading = true
+    elseif starting and not state.name and state.class == "cBatonBSlash" then
+        -- cBatonBSlash.doEnter (0xa5a4a44).
+        shell.dodge(p, p.hunter:call(core.API.skill), param.BatonSlashDodgeFrames)
     end
 end
 

@@ -17,11 +17,10 @@ local API = core.api {
 }
 
 local holds = { cHoldAttack = 57, cHoldAttackSuper = 56 }
+local dives = kit.set("cBatonJDiveAttack", "cBatonJDiveAttackLand", "cBatonJDiveAttackLandSuper")
 local keep = kit.set("cBatonUSlashSuper", "cBatonWSlashSuper", "cBatonSSlashSuper", "cBatonFSlash")
 local hint = kit.set("cBatonSpinSlashSuper", "cHoldAttack", "cHoldAttackSuper")
 
-local filtered = kit.set("cBatonJDiveAttack", "cBatonJDiveAttackLand", "cBatonJDiveAttackLandSuper",
-    "cBatonUpSlashSuper", "cHoldAttack", "cHoldAttackSuper")
 
 local function trigger(wp, p, state, toggle)
     if not state or state.name or state.second or not hint[state.class] or boost.active or state.triggered then
@@ -108,6 +107,7 @@ end
 local function setup_attack(wp, p, state)
     if state.name then
         if state.name == "spiral" then
+            boost.hold(0)
             boost.request("ACTION")
         elseif state.name == "tornado" or state.name == "charge" then
             boost.confirm()
@@ -128,12 +128,12 @@ local function setup_attack(wp, p, state)
     end
 end
 
-function actions.enter(wp, p, state)
+function actions.enter(wp, p, state, starting)
     -- cHunterWp10Handling.doBaseActionEnter (0xf805fd).
     state.start_charge = API.level and p.handling:call(API.level)
     setup_attack(wp, p, state)
     air.enter(wp, p, state)
-    evade.enter(wp, p, state)
+    evade.enter(wp, p, state, starting)
 end
 
 function actions.exit(wp, p, old, next_action)
@@ -146,7 +146,8 @@ function actions.update(wp, p, state)
     boost_trigger(wp, p, state)
 
     -- Wp10Action.addChargeLvFilter (0xc9aec37).
-    if (state.name == "rise" or filtered[state.class]) and p.handling:get_field("ChargeAttackLv") == 2 then
+    if (state.name == "rise" or dives[state.class] or holds[state.class] or state.class == "cBatonUpSlashSuper")
+        and p.handling:get_field("ChargeAttackLv") == 2 then
         kit.filter(p, 3, 0)
     end
 
@@ -165,6 +166,8 @@ function actions.update(wp, p, state)
         local id = holds[state.class]
         if id then
             descending(wp, p, state, id)
+        elseif dives[state.class] then
+            kit.armor(p)
         elseif state.class == "cBatonSpinSlashSuper" then
             state.phase2 = kit.phase_now(wp.tracks(p), p.frame) == "PHASE_2"
         elseif keep[state.class] then

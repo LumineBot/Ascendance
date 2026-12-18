@@ -6,6 +6,7 @@ local param = data.param
 local powder = {}
 
 local API = core.api {
+    prepare = { "app.Wp10Insect", "evAttackPreProcess(app.HitInfo)" },
     hit = { "app.Wp10Insect", "evAttackPostProcess(app.HitInfo)" },
     dust = { "app.cHunterWp10Handling", "createDust(app.Wp10InsectDef.INSECT_DUST_TYPE, via.vec3, via.Quaternion)" },
     kind = { "app.Wp10Insect", "get_DustType()" },
@@ -64,6 +65,12 @@ local consumed = core.enum("ace.ShellDef.ShellDestroyRequestType", "NONE")
 local loop = core.enum("app.AppShellDef.COMMON_EFFECT_TYPE", "BODY_LOOP")
 local growth = { [0] = API.blast, API.heal, API.paralysis, API.poison }
 local attr = { [0] = "_BlastDamage", "_HealValue", "_ParalyseDamage", "_PoisonDamage" }
+
+local auto_rate = { [0] = "_ExplodeInsectAutoAttackDelay", "_HealInsectAutoAttackDelay",
+    "_ParalysisInsectAutoAttackDelay", "_PoisonInsectAutoAttackDelay" }
+local auto = data.actions.insect_cAutoAttack
+local action_id = sdk.find_type_definition("ace.ACTION_ID")
+local optional = sdk.find_type_definition("System.Nullable`1<System.Boolean>")
 local clouds, ignitions, centers = {}, {}, {}
 local caught = {}
 
@@ -183,8 +190,54 @@ local function insect_hit(wp, p, info)
     end
 end
 
+-- evAttackPreProcess (0xea4e34, 0xea4f87) scales marked attacks by the time between hits.
+local function auto_attack(insect, info)
+    local id = insect:get_field("_ActionController"):call(core.API.current_action)
+    if not id or sdk.get_native_field(id, action_id, "_Category") ~= auto[1]
+        or sdk.get_native_field(id, action_id, "_Index") ~= auto[2] then
+        return
+    end
+
+    local hit = info:call(API.attack)
+    if not hit or not hit:get_type_definition():is_a("app.cAttackParamPl") then
+        return
+    end
+
+    local apart = hit:get_field("_IsHitDiffArenaArea")
+    if apart and sdk.get_native_field(apart, optional, "_HasValue") and sdk.get_native_field(apart, optional, "_Value") then
+        return
+    end
+
+    local field = auto_rate[insect:call(API.kind)]
+    local rate = field and insect:get_field("_ActionParam"):get_field(field)
+    if rate and rate ~= 1 then
+        hit:set_field("_Attack", hit:get_field("_Attack") * rate)
+    end
+end
+
 local function install_hits(wp)
     local hit
+
+    if API.prepare then
+        sdk.hook(sdk.find_type_definition("app.Wp10Insect"):get_method(API.prepare), function(args)
+            local p = wp.player()
+            if p then
+                local insect = sdk.to_managed_object(args[2])
+                if core.same(wp.get_insect(p), insect) then
+                    local storage = thread.get_hook_storage()
+                    storage.insect, storage.info = insect, sdk.to_managed_object(args[3])
+                end
+            end
+        end, function(retval)
+
+            local storage = thread.get_hook_storage()
+            if storage.info and sdk.to_int64(retval) & 0xffffffff == success then
+                core.guard("Kinsect auto attack", auto_attack, storage.insect, storage.info)
+            end
+
+            return retval
+        end)
+    end
 
     if API.hit then
         sdk.hook(sdk.find_type_definition("app.Wp10Insect"):get_method(API.hit), function(args)

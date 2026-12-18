@@ -6,6 +6,7 @@ local bracer = require("ascendance.bracer")
 local sound = require("ascendance.sound")
 local data = require("ascendance.data.wp10")
 local actions = require("ascendance.wp10_actions")
+local charge = require("ascendance.wp10_charge")
 local commands = require("ascendance.wp10_commands")
 local kinsect = require("ascendance.wp10_kinsect")
 local powder = require("ascendance.wp10_powder")
@@ -55,7 +56,7 @@ function wp.action(p, class)
 end
 
 function wp.red(p)
-    return p.handling:call(API.red) or wp.reserved_red ~= nil
+    return p.handling:call(API.red) or charge.countdown(p) ~= nil
 end
 
 function wp.triple(p)
@@ -296,7 +297,7 @@ local function entered(p, category, index, starting)
     state.triple = wp.triple(p)
     state.fresh = true
     wp.trigger_row, wp.window, wp.switched = false, false, false
-    core.guard("glaive entry", actions.enter, wp, p, state)
+    core.guard("glaive entry", actions.enter, wp, p, state, starting)
     core.guard("Kinsect entry", kinsect.enter, wp, p, state)
 end
 
@@ -440,7 +441,7 @@ function wp.leave()
     wp.ready, wp.motion_component, wp.host, wp.state, wp.pending = false, nil, nil, nil, nil
     wp.gesture, wp.sheathed, wp.curves, wp.rest, wp.heard = nil, nil, nil, nil, nil
     wp.boost_press, wp.refused, wp.kept, wp.trigger_held, wp.trigger_row = nil, false, {}, false, false
-    wp.last_red_timer, wp.was_red_soon, wp.red_fading = nil, nil, nil
+    wp.red_hud_hand, wp.last_red_timer, wp.was_red_soon, wp.red_fading = nil, nil, nil, nil
 end
 
 function wp.install()
