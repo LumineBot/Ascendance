@@ -34,6 +34,8 @@ local API = core.api {
     riding = { "app.HunterCharacter", "get_IsPorterRiding()" },
     stand_state = { "app.CharacterBase", "get_StandState()" },
     open_gui = { "ace.GUIManagerBase`2<app.GUIID.ID,app.GUIFunc.TYPE>", "isOpenGUI(app.GUIID.ID)" },
+    get_gui = { "ace.GUIManagerBase`2<app.GUIID.ID,app.GUIFunc.TYPE>", "getGUI(app.GUIID.ID)" },
+    valid_screen = { "via.Component", "get_Valid()" },
     action_guide = { "app.GUIManager", "get_ActionGuide()" },
     log_row = { "app.cGUIActionGuideController", "getActiomGuideLogViewParam(app.ACTION_GUIDE_PL_PARAM)" },
     slider_open = { "app.cGUIActionGuideController", "get_IsOpenItemSlider()" },
@@ -673,6 +675,73 @@ local function requests(p)
     end
 end
 
+-- HEALTH_STAMINA_GAUGE_ANIM.apply (beta 0x6db5ce0) and each screen's resetCurrentFloatState.
+local GAUGES = {
+    {
+        id = core.enum("app.GUIID.ID", "UI020003"),
+        awake = { "app.GUI020003", "guiHudAwake()" },
+        values = {
+            "Gauge_Amount", "Gauge_Bomb", "Gauge_DamageLength", "Gauge_HealGainLength", "Gauge_HealGainPoint",
+            "Gauge_Max", "Gauge_MaxGainPoint", "Gauge_MaxLimit", "Gauge_Ratio", "Gauge_RedGainLength",
+            "Gauge_RedGainPoint", "gauge_SkillLine00", "gauge_SkillLine01", "gauge_SkillLine02",
+        },
+    },
+    {
+        id = core.enum("app.GUIID.ID", "UI020011"),
+        awake = { "app.GUI020011", "guiHudAwake()" },
+        values = {
+            "Gauge_Amount20", "Gauge_Ratio20", "Gauge_MAX20", "Gauge_Amount30", "Gauge_Ratio30", "Gauge_MAX30",
+            "Gauge_Amount40", "Gauge_Ratio40", "Gauge_MAX40", "Gauge_Amount50", "Gauge_Ratio50", "Gauge_MAX50",
+        },
+    },
+    {
+        id = core.enum("app.GUIID.ID", "UI020004"),
+        awake = { "app.GUI020004", "guiHudAwake()" },
+        values = { "Gauge_Amount", "Gauge_Max", "Gauge_MaxGainPoint", "Gauge_MaxLimit", "Gauge_Ratio" },
+    },
+}
+
+local function change_gauge(screen, entry, simple)
+    local root = screen and screen:call(API.valid_screen) and screen:get_field("_Root")
+    local panel = root and find(root, "PNL_paramSetters/PNL_EXP_ChangeGauge")
+    if not panel or panel:call(API.play_state) ~= (simple and "DEFAULT" or "SELECT") then
+        return
+    end
+
+    local gui = screen:get_field("_GUI")
+    local display = gui and gui:call(API.find, "State_EXPGauge")
+    if not display or not display:call(API.is_valid) then
+        return
+    end
+
+    display:call(API.set_state, simple and "SELECT" or "DEFAULT")
+
+    for _, name in ipairs(entry.values) do
+        local param = gui:call(API.find, name)
+        if param and param:call(API.is_valid) then
+            param:call(API.set_float, param:call(API.get_float))
+        end
+    end
+end
+
+local gauge_display
+
+function hud.health_stamina(value)
+    if gauge_display == value or not API.get_gui then
+        return
+    end
+
+    local manager = sdk.get_managed_singleton("app.GUIManager")
+    if manager and manager:get_field("_AllGUI") then
+        for _, entry in ipairs(GAUGES) do
+            local screen = entry.id and manager:call(API.get_gui, entry.id)
+            core.guard("gauge display", change_gauge, screen, entry, value == 1)
+        end
+
+        gauge_display = value
+    end
+end
+
 local PAGE = core.api {
     awake = { "app.GUI600201", "guiAwake()" },
     items = { "via.gui.FluentScrollGrid", "get_ItemInstTbl()" },
@@ -722,6 +791,26 @@ local function controller_page(page)
 end
 
 function hud.install()
+    for _, entry in ipairs(GAUGES) do
+        local td = sdk.find_type_definition(entry.awake[1])
+        local awake = td and td:get_method(entry.awake[2])
+        if awake then
+            local screen
+
+            sdk.hook(awake, function(args)
+                screen = args[2]
+            end, function(retval)
+
+                if core.cfg.enabled then
+                    local simple = core.cfg.health_stamina_display == 1
+                    core.guard("gauge display", change_gauge, sdk.to_managed_object(screen), entry, simple)
+                end
+
+                return retval
+            end)
+        end
+    end
+
     local page
 
     for _, needed in ipairs({ "awake", "items", "state", "text" }) do

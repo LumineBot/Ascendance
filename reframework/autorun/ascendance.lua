@@ -113,6 +113,7 @@ local function remove()
     take(nil)
     core.guard("key delays", kit.restore_lags)
     core.guard("bracer", bracer.destroy, p and p.hunter)
+    core.guard("health and stamina", hud.health_stamina, 0)
     hud.destroy()
     fx.clear()
     core.player, pending = nil, nil
@@ -123,6 +124,8 @@ re.on_pre_application_entry("UpdateBehavior", function()
         remove()
         return
     end
+
+    core.guard("health and stamina", hud.health_stamina, core.cfg.health_stamina_display)
 
     core.guard("update", function()
         pending = nil
@@ -308,6 +311,7 @@ re.on_draw_ui(function()
     number("Boost Bracer level", "bracer_level", 1, #boost.rules.levels)
     choice("Boost Gauge", "hud_size", "Small", "Default", "Large", "Hidden")
     choice("Boost Gauge Display", "hud_display", "Fixed", "Dynamic")
+    choice("Health & Stamina Gauge Display", "health_stamina_display", "Type 1", "Type 2")
     choice("Evasion Input Settings for Weapons (Long Sword, Insect Glaive)", "evade_input", "Type 1", "Type 2")
 
     if imgui.tree_node("Bindings") then
