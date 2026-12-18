@@ -497,6 +497,27 @@ function weapon.new(data, wp)
         return entry, entry and entry.cancel or extra and extra[p.motion_id], entry and entry.flags
     end
 
+    -- checkCancelMotion (0x54cbea5) also checks the active shooting layers.
+    function wp.shot_window(p, flag, pre, open)
+        for slot = 0, 1 do
+            local layer = motions.sub_layer(p, slot)
+            if layer and layer:call(core.API.layer_bank) == data.main_bank then
+                local motion = layer:call(core.API.layer_motion)
+                local entry = data.base_windows[motion]
+                if entry then
+                    local frame = layer:call(core.API.layer_frame)
+                    local buffered, ready = kit.window(entry.cancel, flag, frame)
+                    ready = ready or kit.in_window(data.group_windows.open[data.main_bank], motion, frame)
+                    -- checkPreCancelMotion (0x54cccf4) accepts any layer. The move itself needs every layer.
+                    pre = pre or buffered or kit.in_window(data.group_windows.pre[data.main_bank], motion, frame)
+                    open = open and ready
+                end
+            end
+        end
+
+        return pre and not open, open
+    end
+
     local on, fail = table.unpack(data.gesture_ids)
     local clips = { boost_on = on, boost_failed = fail }
     local cues = { boost_on = data.gesture_sounds[on], boost_failed = data.gesture_sounds[fail] }

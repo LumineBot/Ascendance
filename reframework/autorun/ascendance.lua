@@ -324,6 +324,7 @@ re.on_draw_ui(function()
     choice("Boost Gauge Display", "hud_display", "Fixed", "Dynamic")
     choice("Health & Stamina Gauge Display", "health_stamina_display", "Type 1", "Type 2")
     choice("Evasion Input Settings for Weapons", "evade_input", "Type 1", "Type 2")
+    choice("Reload When Drawing Weapon", "reload_on_draw", "Reload", "Do Not Reload")
 
     if imgui.tree_node("Bindings") then
         pad_buttons("Controller: Boost on", "pad_boost_toggle")
