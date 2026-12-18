@@ -420,7 +420,8 @@ function actions.drive(p, host, dt)
         wp03.stop()
 
         if ended and name == "renzoku" then
-            if not wp03.start(p, "renzoku_finish") then
+            -- Only motion 20 advances the phase. Its entry links (61/62) still use phase 1.
+            if not actions.finish_renzoku(p, host.ended or host.seen or 0) then
                 wp03.owed = 10
             end
         elseif ended then

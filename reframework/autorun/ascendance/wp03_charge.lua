@@ -12,6 +12,8 @@ local TACHI = wp03.type
 local WP = base.API
 
 local API = core.api {
+    previous = { "ace.cActionController", "get_PrevActionID()" },
+    hunter_mot = { "app.HunterCharacter", "get_HunterMot()" },
     charge_speed = { "app.cHunterWp03Handling", "set_KijinChargeSpeedType(app.Wp03Def.KIJIN_CHARGE_SPEED_TYPE)" },
     charge_enter = { "app.Wp03Action.cKijinCharge", "doEnter()" },
     charge_sub_enter = { "app.Wp03SubAction.cKijinCharge", "doEnter()" },
@@ -27,15 +29,55 @@ local COMBO_SECOND = core.enum("app.Wp03Def.KIJIN_COMBO_LV", "FROM_KIJIN2")
 local COMBO_THIRD = core.enum("app.Wp03Def.KIJIN_COMBO_LV", "FROM_KIJIN3")
 local CHARGE_LOOP = 0x14119 -- cKijinCharge's loop (20/281)
 local CHARGE_TURN = core.enum("app.Wp03Action.cKijinCharge.PHASE", "TURN")
+local ACTION_ID = sdk.find_type_definition("ace.ACTION_ID")
+
+local function key(id)
+    return id[1] * 1000 + id[2]
+end
+
+local ENTER = key(data.actions.cKijinCharge)
+local CHARGING = kit.set(ENTER, key(data.actions.cKijinChargeWalk), key(data.actions.cKijinChargeWalkStop))
+local RED_SPEED = { [key(data.actions.cSlash2)] = COMBO_SECOND, [key(data.actions.cSlash3)] = COMBO_THIRD }
+
+-- cMikiriSlash.doExit (0xb621f65) marks only the next charge. Its upper body carries through the walk.
+local action_started = parts.action_started
+
+function parts.action_started(id)
+    wp03.quick_charge = id == ENTER and wp03.short_source == kit.actions - 1
+    wp03.short_source, wp03.charge_loop = nil, nil
+
+    if wp03.quick_charge then
+        wp03.short_chain = true
+    elseif not CHARGING[id] then
+        wp03.short_chain, wp03.quiet_charge = nil, nil
+    end
+
+    action_started(id)
+end
+
+function charge.leave()
+    wp03.charge_loop, wp03.quick_charge, wp03.short_source = nil, nil, nil
+    wp03.short_chain, wp03.quiet_charge, wp03.charge_supporter = nil, nil, nil
+end
 
 -- The Spirit Charge's doEnter reads its charge speed type from the combo level if there is one, so the level is set for
 -- the call only. At red, Crimson Slash II and III give the speed of Spirit Blade II and III.
-local function charge_enter(p, action, level)
-    if not level and WP.aura and p.handling:call(WP.aura) == base.RED then
-        level = parts.on_action(p, "cSlash2") and COMBO_SECOND or parts.on_action(p, "cSlash3") and COMBO_THIRD
+local function charge_enter(p, action, short)
+    if not base.mine(p, action) or not API.combo_lv or not API.set_combo_lv then
+        return nil
     end
 
-    if not level or not base.mine(p, action) or not API.combo_lv or not API.set_combo_lv then
+    local level = short and COMBO_THIRD
+    if not level and API.previous and ACTION_ID and WP.aura and p.handling:call(WP.aura) == base.RED then
+        local controller = p.hunter:call(core.API.base_controller)
+        local prev = controller and controller:call(API.previous)
+        if prev then
+            level = RED_SPEED[sdk.get_native_field(prev, ACTION_ID, "_Category") * 1000
+                + sdk.get_native_field(prev, ACTION_ID, "_Index")]
+        end
+    end
+
+    if not level then
         return nil
     end
 
@@ -71,6 +113,10 @@ end
 local DETAIL = sdk.find_type_definition("app.HUNTER_MOTION_SUB_SET_DETAIL")
 
 local function quiet_sub_start(args)
+    if sdk.to_managed_object(args[2]):get_address() ~= wp03.charge_supporter then
+        return
+    end
+
     sdk.set_native_field(args[3], DETAIL, "<BlendRate>k__BackingField", 0.0)
     sdk.set_native_field(args[3], DETAIL, "<BlendZeroStartWhenMotionEmpty>k__BackingField", true)
 end
@@ -107,35 +153,44 @@ function charge.update(p)
     end
 end
 
+local function enter_sub(p, action)
+    if not base.mine(p, action) then
+        return
+    end
+
+    wp03.quiet_charge, wp03.charge_supporter = nil, nil
+
+    if wp03.short_chain then
+        p.handling:call(API.charge_speed, CHARGE_FASTEST)
+        local supporter = API.hunter_mot and p.hunter:call(API.hunter_mot)
+        wp03.charge_supporter = supporter and supporter:get_address()
+        wp03.quiet_charge = action:get_address()
+        thread.get_hook_storage().charge = p
+    end
+end
+
 function charge.install()
     local charge_type = sdk.find_type_definition("app.Wp03Action.cKijinCharge")
     if charge_type and API.charge_enter then
-        local function quick()
-            local p = core.player
-            return p and p.weapon == TACHI
-                and (wp03.quick_charge or (wp03.short_until and os.clock() <= wp03.short_until)) and p or nil
-        end
-
-        local entering, before, short
-
         sdk.hook(charge_type:get_method(API.charge_enter), function(args)
             local p = core.player
-            entering, before, short = nil, nil, quick() ~= nil
-
             if not p or p.weapon ~= TACHI then
                 return
             end
 
-            local action = sdk.to_managed_object(args[2])
-            before = core.guard("charge speed", charge_enter, p, action, short and COMBO_THIRD or nil)
-            entering = before ~= nil and action or nil
+            local action, short = sdk.to_managed_object(args[2]), wp03.quick_charge
+            local before = core.guard("charge speed", charge_enter, p, action, short)
+            if before ~= nil then
+                thread.get_hook_storage().after = function()
+                    local restore = short and quick_charge_entered or charge_entered
+                    restore(p, action, before)
+                end
+            end
         end, function(retval)
 
-            local action, p = entering, core.player
-            entering = nil
-
-            if action and p then
-                core.guard("charge speed", short and quick_charge_entered or charge_entered, p, action, before)
+            local after = thread.get_hook_storage().after
+            if after then
+                core.guard("charge speed", after)
             end
 
             return retval
@@ -143,56 +198,43 @@ function charge.install()
 
         local sub = sdk.find_type_definition("app.Wp03SubAction.cKijinCharge")
         if sub and API.charge_sub_enter and API.charge_speed and CHARGE_FASTEST then
-            local starting, quiet -- the sub action entering after the short Foresight, then its address
-
             sdk.hook(sub:get_method(API.charge_sub_enter), function(args)
-                local p = quick()
-                starting, quiet = false, nil
-
-                if not p then
-                    return
+                local p = core.player
+                if p and p.weapon == TACHI then
+                    core.guard("quick charge", enter_sub, p, sdk.to_managed_object(args[2]))
                 end
-
-                core.guard("quick charge", function()
-                    local action = sdk.to_managed_object(args[2])
-                    if base.mine(p, action) then
-                        p.handling:call(API.charge_speed, CHARGE_FASTEST)
-                        starting, quiet = true, action:get_address()
-                    end
-                end)
             end, function(retval)
 
-                local p = core.player
-                if starting and p then
+                local p = thread.get_hook_storage().charge
+                if p then
+                    wp03.charge_supporter = nil
                     core.guard("charge start filter", drop_charge_start, p)
                 end
 
-                starting = false
                 return retval
             end)
 
             if API.sub_start and DETAIL then
                 sdk.hook(sdk.find_type_definition("app.HunterCharacter.cMotionSupporter"):get_method(API.sub_start),
                     function(args)
-                        if starting then
+                        if wp03.charge_supporter then
                             core.guard("charge upper body", quiet_sub_start, args)
                         end
                     end)
             end
 
             if API.charge_sub_update then
-                local updating
-
                 sdk.hook(sub:get_method(API.charge_sub_update), function(args)
-                    updating = quiet ~= nil and sdk.to_managed_object(args[2]):get_address() == quiet
+                    if wp03.quiet_charge and sdk.to_managed_object(args[2]):get_address() == wp03.quiet_charge then
+                        thread.get_hook_storage().charge = core.player
+                    end
                 end, function(retval)
 
-                    local p = core.player
-                    if updating and p then
+                    local p = thread.get_hook_storage().charge
+                    if p then
                         core.guard("charge start filter", drop_charge_start, p)
                     end
 
-                    updating = false
                     return retval
                 end)
             end

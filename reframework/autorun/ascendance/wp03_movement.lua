@@ -71,6 +71,7 @@ local NO_STAND_FALL = core.enum("app.HunterDef.CONTINUE_FLAG", "DISABLE_STAND_FA
 -- shared by Double Slash, the multislash finisher and the knockdown sheathe
 local AIM_TURN_START, AIM_TURN_STOP = P.aim_turn.start, P.aim_turn.stop -- degrees
 local AIM_TURN_STEP = { L = 54, R = 55 }    -- stepping motions, on sub layer 4
+local AIM_TURN_ADD = 56
 
 local VEC3 = sdk.find_type_definition("via.vec3")
 local EPSILON = 2 ^ -23 -- FLT_EPSILON, adjustMotionRootDelta (beta 0x5a803e)
@@ -291,8 +292,23 @@ end
 -- Turn window: _ActionFlag2 for Double Slash and the knockdown sheathe, PHASE_3 of motion 22 for the finisher.
 local function aim_turn_window(p)
     local host = wp03.host
-    if not (host and host.applied and not host.stale and host.bank == data.bank and p.bank == data.bank) then
+    if not (host and host.applied and not host.stale and host.bank == data.bank
+        and p.bank == data.bank and p.motion_id == host.motion) then
         return false
+    end
+
+    local m, _, flags = base.tracks(p)
+    local sheathe = host.name == "double_slash" or host.name == "down_sheathe"
+    local finish = host.name == "renzoku_finish" and p.motion_id == 22
+    if not (m and (sheathe or finish)) then
+        return false
+    end
+
+    -- cIaiMoveWpOffSlash.doUpdate (0x74cdf9b) consumes Trg3 even when the hunter isn't turning.
+    local keys = m.trigger and m.trigger.ActionTrg3
+    local fire = keys and not host.turn_triggered and p.frame >= keys[1]
+    if fire then
+        host.turn_triggered = true
     end
 
     local context = WP.is_aim and WP.context and p.hunter:call(WP.context)
@@ -300,29 +316,37 @@ local function aim_turn_window(p)
         return false
     end
 
-    local m, _, flags = base.tracks(p)
-
-    if host.name == "double_slash" or host.name == "down_sheathe" then
-        return kit.in_window(flags, "ActionFlag2", p.frame)
+    if sheathe then
+        return kit.in_window(flags, "ActionFlag2", p.frame), fire
     end
 
-    return host.name == "renzoku_finish" and p.motion_id == 22 and m ~= nil
-        and kit.key_at(m.motion_phase, p.frame) == "PHASE_3"
+    return kit.key_at(m.motion_phase, p.frame) == "PHASE_3", fire
+end
+
+function movement.end_turn(p)
+    local step, overlay = AIM_TURN_STEP[wp03.turning], wp03.turn_overlay
+    wp03.turning, wp03.turn_overlay = nil, nil
+
+    if (step or overlay) and p and core.same(p.motion, wp03.motion) then
+        if overlay then
+            motions.sub_end(p, 1, data.bank, AIM_TURN_ADD, true)
+        end
+
+        if step then
+            motions.sub_end(p, 4, data.bank, step)
+        end
+    end
 end
 
 function movement.aim_turn(p)
-    local turning = wp03.turning
-    local stepping = turning == "L" or turning == "R"
-
-    if not aim_turn_window(p) then
-        if stepping then
-            motions.sub_end(p, 4, data.bank, AIM_TURN_STEP[turning])
-        end
-
-        wp03.turning = nil
+    local open, fire = aim_turn_window(p)
+    if not open then
+        movement.end_turn(p)
         return
     end
 
+    local turning = wp03.turning
+    local stepping = turning == "L" or turning == "R"
     local state = aim_turn_state(p, turning)
     if state == "L" or state == "R" then
         local motion = AIM_TURN_STEP[state]
@@ -348,6 +372,17 @@ function movement.aim_turn(p)
     if stepping and WP.aim_look then
         p.hunter:call(WP.aim_look, P.aim_turn.rate)
     end
+
+    if stepping and fire then
+        wp03.turn_overlay = motions.set_sub(p, 1, data.bank, AIM_TURN_ADD, {
+            moving = 1.0,
+            speed = 1.0,
+            observe = true,
+            add = true,
+            zero_start = false,
+            connect = data.sub_connect and data.sub_connect[AIM_TURN_ADD],
+        })
+    end
 end
 
 function movement.install()
@@ -360,13 +395,14 @@ function movement.install()
     end
 
     if GROUND.updated then
+        -- 0x8723f00 forwards to the shared component update at 0x9bfcf30.
         sdk.hook(sdk.find_type_definition("app.HunterCharacter"):get_method(GROUND.updated), function(args)
             local host, p = wp03.host, core.player
             if host and host.name == "renzoku_finish" and p
                 and sdk.to_managed_object(args[2]):get_address() == p.hunter:get_address() then
                 core.guard("finisher ground", stay_on_ground, p, host)
             end
-        end)
+        end, nil, true)
     end
 
     if STEP.update then
@@ -392,11 +428,8 @@ function movement.install_aim()
             return
         end
 
-        local arg, saved
-
         sdk.hook(slash:get_method(API[key]), function(args)
             local p = core.player
-            arg, saved = nil, nil
 
             if not p or p.weapon ~= TACHI or not WP.context or not WP.action_arg then
                 return
@@ -405,17 +438,16 @@ function movement.install_aim()
             core.guard("aimed slash direction", function()
                 local now = p.hunter:call(WP.context):call(WP.action_arg)
                 if now and now:call(API.aim_attack) == true and base.mine(p, sdk.to_managed_object(args[2])) then
-                    arg, saved = now, now:call(API.action_dir)
+                    local saved = thread.get_hook_storage()
+                    saved.arg, saved.dir = now, now:call(API.action_dir)
                     now:call(API.set_action_dir, now:call(WP.start_dir))
                 end
             end)
         end, function(retval)
 
-            local now, dir = arg, saved
-            arg, saved = nil, nil
-
-            if now then
-                core.guard("aimed slash direction", function() now:call(API.set_action_dir, dir) end)
+            local saved = thread.get_hook_storage()
+            if saved.arg then
+                core.guard("aimed slash direction", function() saved.arg:call(API.set_action_dir, saved.dir) end)
             end
 
             return retval

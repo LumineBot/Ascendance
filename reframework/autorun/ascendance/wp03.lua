@@ -150,10 +150,11 @@ end
 function updates.foresight_short(p)
     local _, _, flags = base.tracks(p)
 
-    if not wp03.host and boost.active and parts.on_action(p, "cMikiriSlash") and p.bank == data.main_bank
-        and p.motion_id == base.MIKIRI_RED and p.handling:get_field("IsMikiriSuccessed") == true
+    if not wp03.host and boost.active and p.bank == data.main_bank
+        and p.motion_id == base.MIKIRI_RED and base.foresight_success(p)
         and kit.in_window(flags, "ActionFlag1", p.frame) and data.motions[base.MIKIRI_SHORT] then
         motions.set(p, data.bank << 12 | base.MIKIRI_SHORT)
+        wp03.short_source = kit.actions
     end
 end
 
@@ -216,13 +217,7 @@ function wp03.update(p, dt)
 
     wp03.red_short = false
     local aura = WP.aura and p.handling:call(WP.aura)
-
-    if aura == base.RED and wp03.aura ~= base.RED then
-        wp03.red_parries = 0
-    end
-
-    wp03.aura = aura
-
+    hits.update_aura(p, aura)
     commands.follow_slashes(p, aura)
 
     if not wp03.ready or not core.same(wp03.motion, p.motion) or core.bank_lost(p.motion) then
@@ -272,10 +267,6 @@ function wp03.update(p, dt)
     core.guard("gesture", parts.update_gesture, p, dt)
     core.guard("sheathed gesture", parts.update_sheathed, p)
 
-    if wp03.quick_charge then -- waits for the charge's doEnter hook
-        wp03.quick_charge = wp03.quick_charge > 1 and wp03.quick_charge - 1 or nil
-    end
-
     parts.inputs(p)
     parts.boost_on(p)
     parts.boost_over(p)
@@ -295,12 +286,13 @@ end
 
 function wp03.leave()
     core.guard("start turn", actions.reset_start_turns)
+    core.guard("aim turn", movement.end_turn, core.player)
     wp03.trigger_row, wp03.window = false, false
     wp03.rush, wp03.slide, wp03.back = nil, nil, nil
-    wp03.charge_loop, wp03.quick_charge, wp03.short_until = nil, nil, nil
+    charge.leave()
     wp03.host, wp03.gesture, wp03.sheathed, wp03.ready, wp03.curves = nil, nil, nil, false, nil
     wp03.boost_press, wp03.refused, wp03.kept = nil, false, {}
-    hits.release_groups()
+    hits.leave()
 end
 
 function wp03.late(p)

@@ -5,7 +5,7 @@ local data = require("ascendance.data.wp03")
 local API = core.API
 
 local TACHI = core.enum("app.WeaponDef.TYPE", "TACHI")
-local wp03 = { type = TACHI, host = nil, ready = false, red_parries = 0, rest = {}, turns = {}, roots = {} }
+local wp03 = { type = TACHI, host = nil, ready = false, rest = {}, turns = {}, roots = {} }
 
 wp03.rules = data.boost
 wp03.effects = { data.burst.effect, data.burst.instant.path }
@@ -68,6 +68,12 @@ local function current_action(p)
     return p.hunter:call(API.base_controller):call(WP.action_object)
 end
 
+local function foresight_success(p)
+    local action = wp03.parts.on_action(p, "cMikiriSlash") and WP.action_object and current_action(p)
+    return action and action:get_type_definition():is_a("app.Wp03Action.cMikiriSlash")
+        and action:get_field("_IsSuccess") == true
+end
+
 local function tracks(p)
     if p.bank == data.bank then
         local m = data.motions[p.motion_id]
@@ -107,6 +113,7 @@ return {
     weapon = wp03,
     API = WP,
     current_action = current_action,
+    foresight_success = foresight_success,
     forward_of = forward_of,
     tracks = tracks,
     mine = mine,

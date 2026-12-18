@@ -22,6 +22,7 @@ local API = core.api {
     damage_owner = { "app.HitInfo", "get_DamageOwner()" },
     body_effect = { "app.cHunterEffect", "playBodyEffect(app.EffectID_Common.ID, app.cEffectOverwriteParams)" },
     aura_gauge = { "app.cHunterWp03Handling", "get_AuraGauge()" },
+    reserve = { "app.HunterCharacter", "get_ReserveWeaponHandling()" },
     handling_reset = { "app.cHunterWp03Handling", "reset()" },
     holder_add = { "app.cValueHolderF", "add(System.Single, System.Boolean)" },
     delay_info = { "app.cHunterWp03Handling", "makeDelayShellInfo(app.HitInfo, System.Boolean)" },
@@ -88,6 +89,42 @@ end
 
 -- Store each target's hit point relative to the nearest joint for the delayed slash.
 local records, pending = {}, nil
+
+local function reset_hits()
+    records, pending = {}, nil
+    wp03.phase, wp03.owed, wp03.burst_filter = nil, nil, nil
+    wp03.instant, wp03.mikiri = nil, nil
+end
+
+-- parryAddAuraGauge (0x635b83b) counts offsets on each Long Sword while its gauge is red.
+local owner, active
+local parries = {}
+
+function hits.update_aura(p, aura)
+    local hunter, id = p.hunter:get_address(), p.handling:get_address()
+    if hunter ~= owner then
+        owner, active, parries = hunter, nil, {}
+    end
+
+    if id ~= active then
+        reset_hits()
+        active = id
+
+        if next(parries) then
+            local reserve = API.reserve and p.hunter:call(API.reserve)
+
+            for hand in pairs(parries) do
+                if hand ~= id and not (reserve and reserve:get_address() == hand) then
+                    parries[hand] = nil
+                end
+            end
+        end
+    end
+
+    if aura ~= base.RED then
+        parries[id] = nil
+    end
+end
 
 -- Flags of the object a hit struck (a word of the native GameObject). The game's hit handler only counts a hit with bit
 -- 18 and without bit 22, and stores no delayed slash for one with bit 14 (base game 0x40f9544, 0x40f9b3b).
@@ -189,24 +226,37 @@ local function burst(p)
     end
 end
 
+local function single(value)
+    return (string.unpack("f", string.pack("f", value)))
+end
+
+local DELAY, INTERVAL = single(data.burst.delay), single(data.burst.interval)
+
 function hits.update_burst(p, dt)
     local host = wp03.host
     local name = host and host.name
 
-    if pending then
-        pending.time = pending.time + dt
-        if pending.time > data.burst.delay + data.burst.interval then
-            core.guard("multislash burst", burst, p)
-            records, pending = {}, nil
-        end
-    elseif name == "renzoku_finish" then
+    if not pending and name == "renzoku_finish" then
         local trigger = data.motions[22].trigger
         if host.applied and not host.reserved and p.bank == data.bank and p.motion_id == 22 and trigger
             and p.frame >= trigger.ActionTrg1[1] then
             host.reserved = true
-            pending = { phase = wp03.phase or 0, time = 0 }
+            pending = { phase = wp03.phase or 0, time = 0, interval = INTERVAL }
         end
-    elseif name ~= "renzoku" and not wp03.owed and next(records) then
+    end
+
+    -- updateRenzokuDelayHit (0xa2d798, 0xa2d8d6) advances one single-precision timer per tick.
+    if pending then
+        if pending.time <= DELAY then
+            pending.time = single(pending.time + dt)
+        else
+            pending.interval = single(pending.interval - dt)
+            if pending.interval <= 0 then
+                core.guard("multislash burst", burst, p)
+                records, pending = {}, nil
+            end
+        end
+    elseif name ~= "renzoku" and name ~= "renzoku_finish" and not wp03.owed and next(records) then
         records = {} -- after the multislash only its finisher needs them
     end
 end
@@ -250,7 +300,10 @@ function hits.share_hits(p)
     sharing = blade:add_ref()
 end
 
-function hits.release_groups()
+function hits.leave()
+    active = nil
+    reset_hits()
+
     if sharing then
         pcall(sharing.call, sharing, BURST.own_groups)
         sharing = nil
@@ -277,20 +330,21 @@ local function parried(args, states)
             return
         end
 
+        local id = p.handling:get_address()
+
         if p.handling:call(WP.aura) ~= base.RED then
+            parries[id] = nil
+
             if API.add_aura then
                 p.handling:call(API.add_aura) -- the game raises the level only once per action
                 p.handling:set_field("_IsAuraStop", true) -- holds the new level's gauge for _AuraStopTime
-
-                if p.handling:call(WP.aura) == base.RED then
-                    wp03.red_parries, wp03.aura = 0, base.RED
-                end
             end
         elseif not host.refilled and API.aura_gauge and API.holder_add then
             -- at red it refills the spirit gauge instead, once per Offset Slash, less each time while the level lasts
             host.refilled = true
-            local amount = RED_RECOVER[math.min(wp03.red_parries, 3) + 1]
-            wp03.red_parries = wp03.red_parries + 1
+            local count = parries[id] or 0
+            local amount = RED_RECOVER[math.min(count, 3) + 1]
+            parries[id] = count + 1
             local gauge = p.handling:call(API.aura_gauge)
             if gauge and amount > 0 then
                 gauge:call(API.holder_add, amount, false)
@@ -350,10 +404,11 @@ function hits.install_reset()
     if API.handling_reset then
         sdk.hook(sdk.find_type_definition("app.cHunterWp03Handling"):get_method(API.handling_reset), function(args)
             core.guard("handling reset", function()
-                local p = core.player
-                if p and p.handling and sdk.to_managed_object(args[2]):get_address() == p.handling:get_address() then
-                    wp03.red_parries = 0
-                    records, pending = {}, nil
+                local id = sdk.to_managed_object(args[2]):get_address()
+                parries[id] = nil
+
+                if id == active then
+                    reset_hits()
                 end
             end)
         end)
@@ -374,8 +429,6 @@ function hits.install()
 
     if API.hit then
         -- the beta marks some hits with _ActionIntValue, which the base game's hit data does not have
-        local instant
-
         sdk.hook(sdk.find_type_definition("app.HunterCharacter"):get_method(API.hit), function(args)
             local host, p = wp03.host, core.player
             if not host or not p or sdk.to_managed_object(args[2]):get_address() ~= p.hunter:get_address() then
@@ -402,7 +455,8 @@ function hits.install()
                 core.guard("instant hit", function()
                     local list = p.handling:get_field("_IaiDelayHitInfo")
 
-                    instant = { info = sdk.to_managed_object(args[3]):add_ref(),
+                    thread.get_hook_storage().instant = { hunter = p.hunter:get_address(), hand = p.handling:get_address(),
+                        info = sdk.to_managed_object(args[3]):add_ref(),
                         count = list and list:call("get_Count") }
                 end)
             elseif host.name == "finish" and API.use_sharpness then
@@ -410,10 +464,8 @@ function hits.install()
             end
         end, function(retval)
 
-            local hit, p = instant, core.player
-            instant = nil
-
-            if hit and p then
+            local hit, p = wp03.host and thread.get_hook_storage().instant, core.player
+            if hit and p and p.handling and p.hunter:get_address() == hit.hunter and p.handling:get_address() == hit.hand then
                 core.guard("instant hit", instant_hit, p, hit)
             end
 

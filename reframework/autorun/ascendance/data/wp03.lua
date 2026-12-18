@@ -1597,6 +1597,7 @@ return {
       trigger = {
         ActionTrg1 = {79.0},
         ActionTrg2 = {41.0},
+        ActionTrg3 = {175.0},
       },
       motion_phase = {
         {0.0, "PHASE_2"},
@@ -2357,6 +2358,9 @@ return {
         },
       },
       loops = false,
+      trigger = {
+        ActionTrg3 = {108.0},
+      },
       motion_phase = {
         {0.0, "PHASE_1"},
         {49.0, "PHASE_2"},
@@ -2443,6 +2447,9 @@ return {
         },
       },
       loops = false,
+      trigger = {
+        ActionTrg3 = {118.0},
+      },
       motion_phase = {
         {0.0, "PHASE_1"},
         {75.0, "PHASE_2"},
@@ -2548,6 +2555,7 @@ return {
       trigger = {
         ActionTrg1 = {0.0},
         ActionTrg2 = {10.0},
+        ActionTrg3 = {37.0},
       },
       effect_sounds = {
         {
@@ -2649,6 +2657,7 @@ return {
       trigger = {
         ActionTrg1 = {0.0},
         ActionTrg2 = {10.0},
+        ActionTrg3 = {37.0},
       },
       effect_sounds = {
         {
@@ -2750,6 +2759,7 @@ return {
       trigger = {
         ActionTrg1 = {0.0},
         ActionTrg2 = {10.0},
+        ActionTrg3 = {37.0},
       },
       effect_sounds = {
         {
@@ -2851,6 +2861,7 @@ return {
       trigger = {
         ActionTrg1 = {0.0},
         ActionTrg2 = {10.0},
+        ActionTrg3 = {37.0},
       },
       effect_sounds = {
         {
@@ -2921,6 +2932,7 @@ return {
       loops = false,
       trigger = {
         ActionTrg1 = {31.0},
+        ActionTrg3 = {121.0},
       },
       motion_phase = {
         {0.0, "PHASE_1"},
@@ -2996,6 +3008,7 @@ return {
       loops = false,
       trigger = {
         ActionTrg1 = {31.0},
+        ActionTrg3 = {125.0},
       },
       motion_phase = {
         {0.0, "PHASE_1"},
@@ -3071,6 +3084,7 @@ return {
       loops = false,
       trigger = {
         ActionTrg1 = {31.0},
+        ActionTrg3 = {122.0},
       },
       motion_phase = {
         {0.0, "PHASE_1"},
@@ -3146,6 +3160,7 @@ return {
       loops = false,
       trigger = {
         ActionTrg1 = {31.0},
+        ActionTrg3 = {122.0},
       },
       motion_phase = {
         {0.0, "PHASE_1"},
@@ -8123,6 +8138,15 @@ return {
       to_empty = 20,
       fade_in = 0,
       fade_out = 20,
+    },
+    [56] = {
+      start = 0,
+      frames = 10,
+      mode = 1,
+      curve = 0,
+      to_empty = 20,
+      fade_in = 0,
+      fade_out = 0,
     },
   },
 }

@@ -85,9 +85,8 @@ local function attack_followups(p, host, name, press, cancel, flags)
     local charging = parts.on_action(p, "cKijinCharge", "cKijinChargeWalk", "cKijinChargeWalkStop")
     -- the Foresight's canActivateBoost (beta 0x89acf50) reads its _IsSuccess, which its update sets a frame after the
     -- counter's IsMikiriSuccessed
-    local foresight_action = parts.on_action(p, "cMikiriSlash") and WP.action_object and base.current_action(p)
-    local earned = foresight_action and foresight_action:get_type_definition():is_a("app.Wp03Action.cMikiriSlash")
-        and foresight_action:get_field("_IsSuccess") == true
+    local success = base.foresight_success(p)
+    local earned = success
 
     if charging then
         earned = API.charge ~= nil and p.handling:call(API.charge) == CHARGE_FULL
@@ -123,20 +122,20 @@ local function attack_followups(p, host, name, press, cancel, flags)
 
     -- Foresight Slash while boosted, after it succeeded: at red it changes to the short motion, at other levels the
     -- follow-through plays faster.
-    local foresight = not host and boost.active and parts.on_action(p, "cMikiriSlash")
-        and p.handling:get_field("IsMikiriSuccessed") == true
+    local short = not host and parts.on_action(p, "cMikiriSlash")
+        and (wp03.short_source == kit.actions or p.bank == data.bank and p.motion_id == base.MIKIRI_SHORT)
+    local foresight = short or not host and boost.active and success
     if foresight and p.bank == data.main_bank and p.motion_id ~= base.MIKIRI_RED
         and kit.in_window(flags, "ActionFlag2", frame) then
         wp03.speed_now = P.mikiri_speed
     end
 
-    local short = foresight and p.bank == data.bank and p.motion_id == base.MIKIRI_SHORT
     -- the beta's flag WP03_BOOST_RED_MIKIRI_SHORT, on from the red slash itself
     local red_short = short or (foresight and p.bank == data.main_bank and p.motion_id == base.MIKIRI_RED)
     wp03.red_short = red_short
 
     if short then
-        wp03.short_until = os.clock() + 0.2 -- for a Spirit Charge right after it
+        wp03.short_source = kit.actions
     end
 
     -- its follow-ups below need the counter slash to have hit (cWp03MikiriSuccessed[WP03_MIKIRI])
@@ -161,8 +160,8 @@ local function attack_followups(p, host, name, press, cancel, flags)
 
         if kind == "long" then
             local charge = data.actions.cKijinCharge
-            if charge and core.request_action(p.hunter, charge[1], charge[2]) then
-                wp03.quick_charge = 30
+            if charge then
+                core.request_action(p.hunter, charge[1], charge[2])
             end
 
             return

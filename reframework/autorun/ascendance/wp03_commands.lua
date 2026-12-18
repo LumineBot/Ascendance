@@ -528,10 +528,9 @@ end
 function commands.install()
     if API.press_check and SHORT_PRESS then
         local row = sdk.find_type_definition("app.btable.PlCommand.cWp03AttackSPInputTypeCheck")
-        local waiting
 
         sdk.hook(row:get_method(API.press_check), function(args)
-            waiting = core.guard("late press", late_press, args)
+            thread.get_hook_storage().waiting = core.guard("late press", late_press, args)
 
             core.guard("stealth press", function()
                 local p = core.player
@@ -544,6 +543,7 @@ function commands.install()
             end)
         end, function(retval)
 
+            local waiting = thread.get_hook_storage().waiting
             if not waiting or (sdk.to_int64(retval) & 0xFFFFFFFF) == 0 then
                 return retval
             end
@@ -576,21 +576,20 @@ function commands.install()
     end
 
     if API.dodge_judge and API.combat_enemies and API.enemy_count then
-        local enemies, count
-
         -- The judge tries the escape dodge on each monster of this list, and with none it goes on to its other checks.
         sdk.hook(sdk.find_type_definition("app.btable.PlCommand.cDodgeTypeJudge"):get_method(API.dodge_judge),
             function(args)
                 local list = in_sheathe(args) and core.player.hunter:call(API.combat_enemies)
                 if list then
-                    enemies, count = list, list:call(API.enemy_count)
+                    local saved = thread.get_hook_storage()
+                    saved.enemies, saved.count = list, list:call(API.enemy_count)
                     list:set_field("_size", 0)
                 end
             end, function(retval)
 
-                if enemies then
-                    enemies:set_field("_size", count)
-                    enemies = nil
+                local saved = thread.get_hook_storage()
+                if saved.enemies then
+                    saved.enemies:set_field("_size", saved.count)
                 end
 
                 return retval
@@ -599,14 +598,15 @@ function commands.install()
 
     if API.fall_check then
         local row = sdk.find_type_definition("app.btable.PlCommand.cNoGroundHighToRequestAction")
-        local barred
 
         -- Refusing the request instead would still end the table, and the dodge and sheathe rows come after this one.
         sdk.hook(row:get_method(API.fall_check), function(args)
-            barred = in_move(args, NO_FALL)
+            if in_move(args, NO_FALL) then
+                thread.get_hook_storage().barred = true
+            end
         end, function(retval)
 
-            if barred then
+            if wp03.host and thread.get_hook_storage().barred then
                 return sdk.to_ptr(0)
             end
 
