@@ -20,9 +20,10 @@ local wp05 = require("ascendance.wp05")
 local wp06 = require("ascendance.wp06")
 local wp07 = require("ascendance.wp07")
 local wp08 = require("ascendance.wp08")
+local wp09 = require("ascendance.wp09")
 local wp03 = require("ascendance.wp03")
 local wp10 = require("ascendance.wp10")
-local weapons = { wp00, wp01, wp02, wp04, wp05, wp06, wp07, wp08, wp03, wp10 }
+local weapons = { wp00, wp01, wp02, wp04, wp05, wp06, wp07, wp08, wp09, wp03, wp10 }
 local common = require("ascendance.data.common")
 
 local function weapon_of(p)
@@ -349,6 +350,7 @@ re.on_draw_ui(function()
     choice("Evasion Input Settings for Weapons", "evade_input", "Type 1", "Type 2")
     choice("Seikret Weapon Switching", "seikret_weapon_switch", "Type 1", "Type 2", "Type 3", "Type 4")
     choice("Weapon Switch Notification Type", "weapon_switch_notice", "Display as Floating Text", "Display in Chat", "Do Not Display")
+    choice("Charge Blade Perfect Guard Controls", "cb_ctrl", "Type 1", "Type 2")
     choice("Reload When Drawing Weapon", "reload_on_draw", "Reload", "Do Not Reload")
 
     if imgui.tree_node("Bindings") then

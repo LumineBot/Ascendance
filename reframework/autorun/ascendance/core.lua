@@ -8,6 +8,7 @@ local DEFAULTS = {
     hud_size = 1, -- Boost Gauge: small, default, large, hidden (app.GUIHudDef.DISPLAY)
     hud_display = 1, -- Boost Gauge Display: fixed, dynamic
     health_stamina_display = 0, -- Health & Stamina Gauge Display (HEALTH_EFFECT_HIDE)
+    cb_ctrl = 0,
     reload_on_draw = 0,
     aim_mode_switch = 0,
     gunner_gauge_display = 1,
@@ -212,7 +213,7 @@ for _, name in ipairs({ "DODGE", "ATTACK_00", "ATTACK_00_DELAY", "ATTACK_01", "A
     "ATTACK_SP_00", "ATTACK_SP_00_01", "ATTACK_SP_01", "ATTACK_SP_02", "AIM_SP_B", "KEEP_AIM_SP_B", "KEEP_ATTACK_00", "KEEP_ATTACK_01",
     "KEEP_ATTACK_SP", "KEEP_ATTACK_SP_B", "KEEP_ATTACK_SP_SP_B", "ATTACK_SP_RELEASE", "WEAPON_SP_ON", "AIM", "WEAPON_OFF", "WEAPON_MOVE_OFF",
     "WEAPON_OFF_DASH", "WEAPON_MOVE_OFF_DASH", "WP_ON_SLINGER_SHOOT", "ATTACK_SP_FRONT", "ATTACK_SP_LSTICK",
-    "ATTACK_00_LSTICK", "ATTACK_01_LSTICK", "ATTACK_01_BACK" }) do
+    "ATTACK_00_LSTICK", "ATTACK_00_BACK", "ATTACK_01_LSTICK", "ATTACK_01_BACK" }) do
     COMMAND[name] = core.enum("app.PlayerCommand.TYPE", name)
 end
 
