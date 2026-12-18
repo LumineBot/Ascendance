@@ -320,6 +320,7 @@ return {
       ["3:17465"] = false,
       ["3:798"] = false,
       ["3:19525"] = false,
+      ["5:84"] = true,
     },
     hold_key = {
       [3] = true,
@@ -327,6 +328,7 @@ return {
       [10] = false,
       [1] = false,
       [2] = false,
+      [4] = false,
     },
   },
   guide = {
@@ -490,6 +492,18 @@ return {
           [524] = true,
           [525] = true,
           [568] = true,
+          [111] = true,
+          [116] = true,
+          [117] = true,
+          [467] = true,
+          [468] = true,
+          [469] = true,
+          [470] = true,
+          [471] = true,
+          [472] = true,
+          [473] = true,
+          [474] = true,
+          [475] = true,
         },
         tabs = {
           [448] = true,
@@ -497,6 +511,7 @@ return {
           [546] = true,
           [456] = true,
           [519] = true,
+          [467] = true,
         },
         categories = {
         },
@@ -610,6 +625,22 @@ return {
       [113] = {
         index = 121,
         id = 112,
+      },
+      [115] = {
+        index = 122,
+        id = 114,
+      },
+      [116] = {
+        index = 123,
+        id = 115,
+      },
+      [117] = {
+        index = 124,
+        id = 116,
+      },
+      [118] = {
+        index = 125,
+        id = 117,
       },
     },
   },
