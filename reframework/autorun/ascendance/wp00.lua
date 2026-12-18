@@ -10,6 +10,7 @@ local base = require("ascendance.wp00_base")
 local actions = require("ascendance.wp00_actions")
 local charge = require("ascendance.wp00_charge")
 local guard = require("ascendance.wp00_guard")
+local shield = require("ascendance.shield")
 local commands = require("ascendance.wp00_commands")
 local guide = require("ascendance.wp00_guide")
 
@@ -442,8 +443,7 @@ local function after_update(p, wp)
     core.guard("charge", charge.after, wp)
     core.guard("track filters", charge.filter_tracks, p)
     core.guard("move flags", raise_flags, p, wp)
-    core.guard("perfect guard", guard.perfect, p)
-    core.guard("clash meter", guard.clash_stock, boost.active)
+    core.guard("perfect guard", shield.perfect, wp00, p)
     core.guard("move sound curves", wp00.sound_curves, p)
 end
 
@@ -550,7 +550,6 @@ function wp00.leave()
     actions.restore(wp00.guard_notes or {})
     actions.restore(wp00.guard_motions or {})
     actions.restore(wp00.opening or {})
-    core.guard("clash meter", guard.clash_stock, false)
 
     if wp00.glow then
         fx.stop(wp00.glow)
@@ -571,6 +570,14 @@ function wp00.leave()
 end
 
 function wp00.install()
+    local stock = {}
+
+    for i, row in ipairs(data.charge.clash_stock) do
+        stock[i] = { Power = row[1], Value = row[2] }
+    end
+
+    shield.clash_stock(wp00, stock)
+
     local handling = sdk.find_type_definition("app.cHunterWp00Handling")
 
     local function own(this)

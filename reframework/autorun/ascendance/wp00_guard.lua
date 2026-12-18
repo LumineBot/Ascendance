@@ -10,66 +10,17 @@ local guard = {}
 
 local wp00 = base.weapon
 local parts = wp00.parts
-local WP = base.API
-
-local API = core.api {
-    has_status = { "app.HunterCharacter", "checkHunterStatusFlag(app.HunterDef.STATUS_FLAG)" },
-    hunter_status = { "app.cHunterContext", "get_HunterStatus()" },
-    status_flags = { "app.cHunterStatus", "get_HunterStatusFlag()" },
-    off_status = { "ace.cSafeContinueFlagGroup", "off(System.UInt32)" },
-    catalog = { "app.PlayerManager", "get_Catalog()" },
-    param = { "app.cPlayerCatalogHolder", "get_Wp00ActionParam()" },
-}
 
 actions.types.cGuard = "app.WpCommonActions.cGuard"
 actions.types.cGuardEnd = "app.PlayerCommonAction.cHunterActionSingleMotionBase"
 actions.types.cGuardReaction_Block = "app.WpCommonActions.cGuardReaction_Block"
 actions.types.cBlockFinish = "app.WpCommonActions.cBlockFinish"
 
-local TECHNICAL_GUARD = core.enum("app.HunterDef.STATUS_FLAG", "TECHNICAL_GUARD")
-local GUARD_POINT = core.enum("app.HunterDef.STATUS_FLAG", "GUARD_POINT")
 local TURN_NONE = 0                  -- cGuard.TURN_STATE
-
--- Boost gives every guard a perfect guard (HunterCharacter.doLateUpdateEnd, beta 0x55a11f7).
--- Clear the status on exit because it lasts another frame.
-function guard.perfect(p)
-    if not API.has_status or not WP.on_status or not base.GUARD or not TECHNICAL_GUARD then
-        return
-    end
-
-    local context = WP.context and p.hunter:call(WP.context)
-    local status = context and API.hunter_status and context:call(API.hunter_status)
-    local flags = status and API.status_flags and status:call(API.status_flags)
-
-    -- The beta asks whether GUARD was raised in this frame (checkKeep 0x28e720): the bit in _KeepFlag of the flag's
-    -- group, which the base game's flags have too. Array data starts at 0x20, a GROUP is 0x20 bytes.
-    local read, raised = pcall(function()
-        local slots, groups = flags:get_field("_GroupAccessTable"), flags:get_field("_Groups")
-        local group, bit = slots:read_dword(0x20 + 8 * base.GUARD), slots:read_dword(0x24 + 8 * base.GUARD)
-        local keep = sdk.to_managed_object(groups:read_qword(0x20 + 0x20 * group + 8))
-        return (keep:get_field("_Value"):read_dword(0x20 + 4 * (bit >> 5)) >> (bit & 31)) & 1 == 1
-    end)
-
-    local guarding = raised == true
-
-    if not read or raised == nil then
-        guarding = p.hunter:call(API.has_status, base.GUARD) == true
-    end
-
-    if guarding and boost.active and not (GUARD_POINT and p.hunter:call(API.has_status, GUARD_POINT) == true) then
-        p.hunter:call(WP.on_status, TECHNICAL_GUARD)
-        wp00.perfected = true
-    elseif wp00.perfected then
-        wp00.perfected = false
-
-        if flags and not guarding and API.off_status then
-            flags:call(API.off_status, TECHNICAL_GUARD)
-        end
-    end
-end
 
 -- The boosted guard: its own motions and always a perfect guard. Holding guard and pressing R1 turns Boost on.
 local ARM = { raise = 70, hold = 71 }
+local skip_start = kit.set(123, 124, 125, 126, 128, 405) -- cBoostGuard.doEnter (0x9bfbe82)
 
 function guard.update(p, cancel, dt)
     local class, on = wp00.class, boost.active
@@ -141,7 +92,8 @@ function guard.update(p, cancel, dt)
 
     if pressed and boost.available("GUARD") and boost.request("GUARD") then -- cBoostGuard
         local ending = actions.action_of(p, "cGuardEnd")
-        wp00.guard_notes, wp00.guard_kept = {}, true
+        wp00.guard_notes = {}
+        wp00.guard_kept = not (p.bank == data.main_bank and skip_start[p.motion_id] or p.bank == data.bank and p.motion_id == 61)
         kit.boost_commands_off()
 
         if ending then
@@ -205,33 +157,6 @@ function guard.clash(p)
         wp00.marked = true
         return actions.go(p, "cBlockFinish")
     end
-end
-
--- What a perfect guard adds to the monster's clash meter. The game reads it from Wp00ActionParam, so it is changed
--- there while Boost is on.
-function guard.clash_stock(on)
-    if wp00.stock == on then
-        return
-    end
-
-    local manager = sdk.get_managed_singleton("app.PlayerManager")
-    local catalog = manager and API.catalog and manager:call(API.catalog)
-    local param = catalog and API.param and catalog:call(API.param)
-    local rows = param and param:get_type_definition():is_a("app.user_data.Wp00ActionParam")
-        and param:get_field("_GuardBlockStock_Tech")
-    if not rows or rows:get_size() ~= #data.charge.clash_stock then
-        return
-    end
-
-    wp00.stock_values = wp00.stock_values or {}
-
-    for i, row in ipairs(data.charge.clash_stock) do
-        local entry = rows:get_element(i - 1) -- element type = "app.user_data.WpActionParamBase.cGuardBlockStock"
-        wp00.stock_values[i] = wp00.stock_values[i] or entry:get_field("_Value")
-        entry:set_field("_Value", on and row[2] or wp00.stock_values[i])
-    end
-
-    wp00.stock = on
 end
 
 return guard
