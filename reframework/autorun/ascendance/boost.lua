@@ -316,13 +316,13 @@ function boost.add(kind)
         math.floor((seconds_left() - left) * 1000 + 0.5) / 1000)
 end
 
--- Gain for a weapon hit on a monster. `attack` is _FixAttack + _OriginalAttack of that attack.
-function boost.on_hit(attack, is_boss, weak_part, weak_scar)
+-- evHit_AttackPostProcess (0xac749f) adds _FixAttack after the projectile multipliers.
+function boost.on_hit(attack, is_boss, weak_part, weak_scar, hit_rate)
     local rules = boost.rules
     local param, per_attack = rules.param, rules.attack
     local rate = weak_part and param.WeakHitDamageRate_Parts or weak_scar and param.WeakHitDamageRate_Scar
         or param.BaseDamageRate
-    local gain = attack * per_attack.gauge_add_rate * rate
+    local gain = attack * (hit_rate or per_attack.gauge_add_rate) * rate
         * (is_boss and param.BossEnemyGaugeRate or param.ZakoEnemyGaugeRate)
 
     if boost.active then
@@ -338,8 +338,13 @@ end
 local HIT = core.api {
     post = { "app.cHunterWeaponHandlingBase", "evHit_AttackPostProcess(app.HitInfo, System.Boolean)" },
     attack_data = { "app.HitInfo", "get_AttackData()" },
+    source = { "app.cAttackParamBase", "get_UserData()" },
+    index = { "via.physics.RequestSetColliderUserData", "get_RequestSetIndex()" },
+    power = { "app.col_user_data.AttackParam", "get_Attack()" },
     damage_data = { "app.HitInfo", "get_DamageData()" },
     damage_owner = { "app.HitInfo", "get_DamageOwner()" },
+    attack_owner = { "app.HitInfo", "get_AttackOwner()" },
+    shell_name = { "ace.ShellBase", "get_NameHash()" },
     component = { "via.GameObject", "getComponent(System.Type)" },
     em = { "app.cEnemyContextHolder", "get_Em()" },
     is_boss = { "app.cEnemyContext", "get_IsBoss()" },
@@ -430,6 +435,28 @@ local function event_started(actor)
     boost.request("BOOST_OFF")
 end
 
+local function hit_values(info, attack, shell_type, shell_hit)
+    local rates = boost.rules.attack
+    local power = attack:get_field("_OriginalAttack")
+
+    if rates.shot_rates then
+        local owner = info:call(HIT.attack_owner)
+        local projectile = owner and owner:call(HIT.component, shell_type)
+        local group = projectile and rates.shot_rates.lookup[projectile:call(HIT.shell_name) & 0xffffffff]
+        local source = group and attack:call(HIT.source)
+
+        if rates.gun_rate and (sdk.to_int64(shell_hit) & 0xff) ~= 0 then
+            power = power * rates.gun_rate(info, attack:get_field("_HitTiming"), projectile)
+        end
+
+        return power, source and rates.shot_rates.groups[group][source:call(HIT.index)]
+    end
+
+    local source = rates.shell_rates and attack:call(HIT.source)
+    local row = source and rates.shell_rates[source:call(HIT.index)]
+    return power, row and row[1] == source:call(HIT.power) and row[2]
+end
+
 function boost.install(usable)
     local function hunter()
         local p = core.player
@@ -438,6 +465,7 @@ function boost.install(usable)
 
     if HIT.post and HIT.attack_data and HIT.damage_owner and HIT.em then
         local enemy_type = sdk.typeof("app.EnemyCharacter")
+        local shell_type = sdk.typeof("app.AppShell")
 
         -- Only the blade and the weapon's shells come through here. Tackles, kicks and the slinger give no gauge, they go
         -- to the hunter's own handler (beta 0xac7017, 0xac7a80).
@@ -474,8 +502,9 @@ function boost.install(usable)
                     return
                 end
 
-                boost.on_hit(attack:get_field("_FixAttack") + attack:get_field("_OriginalAttack"), boss,
-                    damage:get_field("IsHitWeakPoint_Parts") == true, damage:get_field("IsHitWeakPoint_Scar") == true)
+                local power, rate = hit_values(info, attack, shell_type, args[4])
+                boost.on_hit(attack:get_field("_FixAttack") + power, boss,
+                    damage:get_field("IsHitWeakPoint_Parts") == true, damage:get_field("IsHitWeakPoint_Scar") == true, rate)
             end)
         end)
     end

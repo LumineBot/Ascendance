@@ -63,6 +63,14 @@ local function preload()
     end
 
     for _, weapon in ipairs(weapons) do
+        for _, curves in pairs(weapon.data and weapon.data.sound_curves or {}) do
+            for _, place in ipairs(curves.own) do
+                if place.asset then
+                    list[#list + 1] = { "via.timeline.UserCurveResource", place.asset }
+                end
+            end
+        end
+
         for _, path in ipairs(weapon.effects) do
             effects[path] = true
         end
@@ -190,7 +198,7 @@ re.on_pre_application_entry("LateUpdateBehavior", function()
     core.guard("late update", weapon.late, p, late_dt)
     core.guard("late gesture", weapon.parts.late_gesture, p)
     core.guard("sheathed gesture", weapon.parts.late_sheathed, p)
-    core.guard("wing", bracer.late, p, weapon.parts.entry(p))
+    core.guard("wing", bracer.late, p, weapon.parts.entry(p), weapon.filters)
     core.guard("bracer", bracer.update, p)
     core.guard("effects", fx.update, late_dt)
     core.guard("gauge flash", boost.late)
@@ -315,7 +323,7 @@ re.on_draw_ui(function()
     choice("Boost Gauge", "hud_size", "Small", "Default", "Large", "Hidden")
     choice("Boost Gauge Display", "hud_display", "Fixed", "Dynamic")
     choice("Health & Stamina Gauge Display", "health_stamina_display", "Type 1", "Type 2")
-    choice("Evasion Input Settings for Weapons (Long Sword, Insect Glaive)", "evade_input", "Type 1", "Type 2")
+    choice("Evasion Input Settings for Weapons", "evade_input", "Type 1", "Type 2")
 
     if imgui.tree_node("Bindings") then
         pad_buttons("Controller: Boost on", "pad_boost_toggle")

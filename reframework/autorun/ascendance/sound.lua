@@ -27,6 +27,7 @@ local API = core.api {
 
 local CURVES = core.api {
     controller = { "app.SoundActionSequenceBase`1<app.SoundUserCurveController>", "get_BaseActionUserCurveController()" },
+    init = { "app.snd_user_data.UserCurveResourceInfo", ".ctor()" },
     clear = { "app.SoundUserCurveController", "clearCurrentData()" },
     set = { "app.SoundUserCurveController", "setUserCurve(app.snd_user_data.UserCurveResourceInfo)" },
     set_end = { "app.SoundUserCurveController", "setUserCurve(via.timeline.UserCurveResourceHolder)" },
@@ -106,14 +107,32 @@ local function row(lists, id)
     return out
 end
 
--- The objects at the places of data.sound_curves: { category, action, condition, info, curve }.
+local function curve_at(lists, place, field)
+    if place.asset then
+        if not place.info then
+            local holder = core.resource("via.timeline.UserCurveResource", place.asset)
+            if holder then
+                local info = sdk.create_instance("app.snd_user_data.UserCurveResourceInfo"):add_ref()
+                info:call(CURVES.init)
+                info:set_field("_UserCurveAsset", holder)
+                info:set_field("_LoopFrame", place.loop)
+                place.info = info
+            end
+        end
+
+        return place.info
+    end
+
+    local condition = item(conditions_of(lists, place[1], place[2]), place[3])
+    local info = item(infos_of(condition), place[4])
+    return info and item(info:get_field(field), place[5])
+end
+
 local function at(lists, places, field)
     local out = {}
 
     for _, place in ipairs(places) do
-        local condition = item(conditions_of(lists, place[1], place[2]), place[3])
-        local info = item(infos_of(condition), place[4])
-        local curve = info and item(info:get_field(field), place[5])
+        local curve = curve_at(lists, place, field)
 
         if curve then
             out[#out + 1] = curve

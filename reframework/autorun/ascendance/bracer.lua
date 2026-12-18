@@ -374,7 +374,7 @@ end
 local GUARD = { id = "PL_GAUNTLET_BOOST_REINFORCE" }
 local range_guard -- the range handle IsGuard was turned on in
 
-function bracer.tracks(p, entry, filters, guard)
+function bracer.tracks(p, entry, filters, guard, reinforce)
     guarding = guard == true
 
     if not bracer.object then
@@ -402,7 +402,7 @@ function bracer.tracks(p, entry, filters, guard)
         end
     end
 
-    if guard and not inside then
+    if (guard or reinforce) and not inside then
         inside = GUARD
     end
 
@@ -483,7 +483,7 @@ end
 
 -- Before bracer.update: the beta turns the wing of a bracer that was open in the frame before (updateGauntletVisual
 -- 0x335820). A closed one is left alone (checkWingCtrl 0x335aae).
-function bracer.late(p, entry)
+function bracer.late(p, entry, filters)
     if not bracer.object or not API.joint or not API.set_joint_rotation or (bracer.parts ~= 1 and bracer.parts ~= 3)
         or (API.valid and bracer.object:call(API.valid) == false) then
         return
@@ -491,7 +491,7 @@ function bracer.late(p, entry)
 
     -- rows of { from, to, x, y, z, angles at `to` if they change, needs Boost }
     for _, r in ipairs(entry and entry.bracer_rot or {}) do
-        if p.frame >= r[1] and p.frame < r[2] and (not r[7] or boost.active) then
+        if p.frame >= r[1] and p.frame < r[2] and (not r[7] or boost.active) and (not r[8] or core.met(r[8], filters)) then
             local done = r[6] and (p.frame - r[1]) / (r[2] - r[1]) or 0
             local to = r[6] or r
 

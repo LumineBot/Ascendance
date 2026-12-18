@@ -7,10 +7,25 @@ local API = core.api {
     pos = { "ace.cShellShootingInfoBase", "set_StartPos(System.Nullable`1<via.vec3>)" },
     rot = { "ace.cShellShootingInfoBase", "set_StartRot(System.Nullable`1<via.Quaternion>)" },
     create = { "app.Weapon", "createShell(System.Int32, app.cShellShootingInfo, System.Action`1<ace.ShellBase>)" },
+    hunter_create = { "app.HunterCharacter", "createShell(System.Int32, app.cShellShootingInfo, System.Action`1<ace.ShellBase>)" },
+    dodge = { "app.HunterCharacter", "startNoHitTimer(System.Single)" },
+    level = { "app.cHunterSkill", "getSkillDodgeNoHitLv()" },
+    skill = { "app.cHunterSkill", "checkSkillActive(app.HunterDef.Skill)" },
+    blocked = { "app.HunterCharacter", "checkWeaponContinueFlag(app.WeaponDef.CONTINUE_FLAG)" },
+    flag = { "app.HunterCharacter", "onHunterContinueFlag(app.HunterDef.CONTINUE_FLAG)" },
+    limit = { "app.mcShellPlMikiri", "setLifeTimerLimit(System.Single)" },
     destroy = { "ace.ShellBase", "requestDestroy(ace.ShellDef.ShellDestroyRequestType)" },
 }
 
 local lifetime = core.enum("ace.ShellDef.ShellDestroyRequestType", "LIFESPAN")
+local blocked = core.enum("app.WeaponDef.CONTINUE_FLAG", "WP02_JUST_DODGE_SUCCESS")
+local no_hit = core.enum("app.HunterDef.CONTINUE_FLAG", "NO_HIT")
+
+local evade_skills = {
+    core.enum("app.HunterDef.Skill", "HunterSkill_115"),
+    core.enum("app.HunterDef.Skill", "HunterSkill_217"),
+    core.enum("app.HunterDef.Skill", "HunterSkill_218"),
+}
 
 function shell.info(pos, rot, effect_mask)
     local info = sdk.create_instance("app.cShellShootingInfo"):add_ref()
@@ -54,6 +69,31 @@ function shell.component(object, name)
             if part and part:get_type_definition():is_a(name) then
                 return part
             end
+        end
+    end
+end
+
+-- HunterCharacter.beginDodgeNoHit (0xa63353), PlayerCommonShellList[88].
+function shell.dodge(p, skill, frames)
+    local seconds = frames[skill:call(API.level) + 1] / 60
+    p.hunter:call(API.dodge, seconds)
+
+    for _, id in ipairs(evade_skills) do
+        if skill:call(API.skill, id) then
+            if p.hunter:call(API.blocked, blocked) then
+                return
+            end
+
+            local transform = p.hunter:call(core.API.character_object):call(core.API.object_transform)
+            local info = shell.info(transform:call(core.API.transform_position))
+            local object = p.hunter:call(API.hunter_create, 88, info, nil)
+            local marker = object and shell.component(object, "app.mcShellPlMikiri")
+            if marker then
+                marker:call(API.limit, seconds)
+            end
+
+            p.hunter:call(API.flag, no_hit)
+            return
         end
     end
 end

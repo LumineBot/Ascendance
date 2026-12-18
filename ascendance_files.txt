@@ -42,6 +42,7 @@
   natives/STM/Art/VFX/EffectEditor/Weapon/it03/11_it03_531.efx.5571972
   natives/STM/Art/VFX/EffectEditor/Weapon/it03/11_it03_532.efx.5571972
 * natives/STM/Art/VFX/EffectEditor/Weapon/it03/11_it03_900.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/Weapon/it04/11_it04_501.efx.5571972
 * natives/STM/Art/VFX/EffectEditor/Weapon/it10/11_it10_011.efx.5571972
 * natives/STM/Art/VFX/EffectEditor/Weapon/it10/11_it10_012.efx.5571972
   natives/STM/Art/VFX/EffectEditor/Weapon/it10/11_it10_500.efx.5571972
@@ -62,6 +63,7 @@
 * natives/STM/Art/VFX/EffectProvider/Weapon/it10/EPVR_it10_ins.pfb.18
 * natives/STM/Art/VFX/EffectProvider/Weapon/it10/EPVR_it10_shell.pfb.18
   natives/STM/Art/VFX/Mesh/Common/PrimitiveMaterial/solidexp/11_solidexp_hahen_00_E.mdf2.45
+  natives/STM/Ascendance/GUI/tex000201_2_IMLM4.tex.241106027
   natives/STM/Ascendance/Player/Common/plcEX_Gesture.motlist.992
   natives/STM/Ascendance/Player/Wp00/wp00_ascendance.motbank.4
   natives/STM/Ascendance/Player/Wp03/wp03_ascendance.motbank.4
@@ -106,6 +108,7 @@
 * natives/STM/GameDesign/Player/ActionData/Wp10/action/wp10common_actionparam.user.3
 * natives/STM/GameDesign/Player/ActionData/Wp10/camera/attachparam/wp10cameraattachparam.user.3
 * natives/STM/GameDesign/Player/ActionData/Wp10/padvibration/wp10_padvibration.user.3
+* natives/STM/GameDesign/Player/ActionData/common/globalparam/part/playerskillparam.user.3
 * natives/STM/GameDesign/Player/ActionData/common/padvibration/plcommon_padvibration.user.3
 * natives/STM/GameDesign/common/basictutorial.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp00.user.3
@@ -405,6 +408,7 @@
   natives/STM/gui/ui_movie/mov600000/mov_guidance/ogum0136.mov.1
   natives/STM/gui/ui_movie/mov600000/mov_guidance/ogum0137.mov.1
   natives/STM/gui/ui_movie/mov600000/mov_guidance/ogum0145.mov.1
+* natives/STM/gui/ui_texture/tex000000/uvs000201.uvs.8
   natives/STM/gui/ui_texture/tex010000/tex010000_1_IMLM4.tex.241106027
   natives/STM/gui/ui_texture/tex010000/tex010000_2_IMLM4.tex.241106027
 * natives/STM/gui/ui_texture/tex020000/tex020003_0_imlm4.tex.241106027
@@ -502,8 +506,11 @@
   reframework/autorun/ascendance/loading.lua
   reframework/autorun/ascendance/motions.lua
   reframework/autorun/ascendance/shell.lua
+  reframework/autorun/ascendance/shield.lua
   reframework/autorun/ascendance/sound.lua
+  reframework/autorun/ascendance/status.lua
   reframework/autorun/ascendance/training.lua
+  reframework/autorun/ascendance/weapon.lua
   reframework/autorun/ascendance/wp00.lua
   reframework/autorun/ascendance/wp00_actions.lua
   reframework/autorun/ascendance/wp00_base.lua

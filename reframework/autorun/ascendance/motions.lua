@@ -16,6 +16,9 @@ local API = core.api {
     watch_start = { "app.mcSubMotionWatcher",
         "startWatchingSubMotion(System.Int32, app.mcSubMotionWatcher.cRegisterInfo)" },
     watch_finish = { "app.mcSubMotionWatcher", "finishSubMotion(System.Int32)" },
+    custom_change = { "app.cHunterSubMotionWatcherCustomizer",
+        "checkBlendModeChanged(System.Int32, app.cHunterSubMotionWatcherCustomizer.cRegisterInfo)" },
+    custom_layer = { "app.cHunterSubMotionWatcherCustomizer", "convertMotionLayerIndex(System.Int32)" },
     custom_start = { "app.cHunterSubMotionWatcherCustomizer",
         "startWatchingCustom(System.Int32, app.cHunterSubMotionWatcherCustomizer.cRegisterInfo)" },
     custom_external = { "app.cHunterSubMotionWatcherCustomizer", "setExternalBlendRate(System.Int32, System.Single)" },
@@ -182,8 +185,8 @@ end
 -- observe ends the layer on action change. special sets the blend during idle variations.
 function motions.set_sub(p, sub, bank, motion, o)
     if not (core.API.layer and API.blend_mode and API.blend_rate and API.set_motion and API.watch_layers
-        and API.watch_begin and API.watch_start and API.custom_start and API.activate and API.rates_new
-        and SUB_MOTION) then
+        and API.watch_begin and API.watch_start and API.watch_finish and API.custom_start and API.custom_change
+        and API.custom_layer and API.activate and API.rates_new and SUB_MOTION) then
         return false
     end
 
@@ -224,7 +227,7 @@ function motions.set_sub(p, sub, bank, motion, o)
             MovingBlendRate = blend_rates,
             NormalMotionGroupSetID = NO_GROUP,
             ObserveActionChange = o.observe == true,
-            BlendZeroStartWhenMotionEmpty = true,
+            BlendZeroStartWhenMotionEmpty = o.zero_start ~= false,
             UseForcedStartBlendRate = o.forced == true,
             OverwriteForcedStartBlendRate = 1.0,
             MotEndNotToEmpty = false,
@@ -259,6 +262,11 @@ function motions.set_sub(p, sub, bank, motion, o)
             supporter:call(API.set_motion, id, layer_index(sub, o.add))
         end
 
+        -- The two blend modes share a watcher slot (startLinkedMotion_HunterSubActionCore, beta 0xb22d08).
+        if customizer:call(API.custom_change, sub, custom) then
+            watcher:call(API.watch_finish, sub)
+        end
+
         p.hunter:call(API.activate, SUB_MOTION)
         watcher:call(API.watch_start, sub, info)
         customizer:call(API.custom_start, sub, custom)
@@ -273,11 +281,18 @@ function motions.set_sub(p, sub, bank, motion, o)
     return true
 end
 
+local function watched_layer(p, sub, add)
+    local watcher, supporter, customizer = sub_parts(p)
+    if watcher and customizer and API.watch_layers and sub < watcher:call(API.watch_layers)
+        and API.custom_layer and customizer:call(API.custom_layer, sub) == layer_index(sub, add) then
+        return motions.sub_layer(p, sub, add), watcher, supporter
+    end
+end
+
 -- Call it three frames after sub_motion. Sets the motion directly if the layer did not take it.
 function motions.sub_ensure(p, sub, bank, motion, add)
-    local _, supporter = sub_parts(p)
-    local layer = supporter and motions.sub_layer(p, sub, add)
-    if layer and not (layer:call(core.API.layer_bank) == bank and layer:call(core.API.layer_motion) == motion) then
+    local layer, _, supporter = watched_layer(p, sub, add)
+    if layer and supporter and not (layer:call(core.API.layer_bank) == bank and layer:call(core.API.layer_motion) == motion) then
         supporter:call(API.set_motion, bank << 12 | motion, layer_index(sub, add))
     end
 end
@@ -290,9 +305,8 @@ end
 
 -- Ends a sub layer's motion early with a 10 frame blend to empty, if it is still that motion.
 function motions.sub_end(p, sub, bank, motion, add)
-    local watcher = API.watch_finish and sub_parts(p)
-    local layer = watcher and motions.sub_layer(p, sub, add)
-    if layer and layer:call(core.API.layer_bank) == bank and layer:call(core.API.layer_motion) == motion then
+    local layer, watcher = watched_layer(p, sub, add)
+    if layer and API.watch_finish and layer:call(core.API.layer_bank) == bank and layer:call(core.API.layer_motion) == motion then
         watcher:call(API.watch_finish, sub)
     end
 end

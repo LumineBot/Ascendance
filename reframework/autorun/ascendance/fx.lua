@@ -6,6 +6,7 @@ local API = core.api {
     create = { "via.GameObject", "create(System.String)" },
     destroy = { "via.GameObject", "destroy(via.GameObject)" },
     add = { "via.GameObject", "createComponent(System.Type)" },
+    creator = { "via.effect.script.EffectInfoHolder", "set_creator(via.GameObject)" },
     transform = { "via.GameObject", "get_Transform()" },
     set_parent = { "via.Transform", "set_Parent(via.Transform)" },
     set_joint = { "via.Transform", "set_ParentJoint(System.String)" },
@@ -22,6 +23,7 @@ local API = core.api {
     set_resource = { "via.effect.EffectPlayer", "set_Resource(via.effect.EffectResourceHolder)" },
     set_action = { "via.effect.EffectPlayer", "set_Action(via.effect.PlayerAction)" },
     auto_start = { "via.effect.EffectPlayer", "set_AutoStart(System.Boolean)" },
+    groups = { "via.effect.EffectPlayer", "set_GroupEnabled(System.Boolean)" },
     group_count = { "via.effect.EffectPlayer", "setGroupNamesCount(System.UInt64)" },
     group = { "via.effect.EffectPlayer", "setGroupNames(System.UInt64, via.effect.GroupName)" },
     group_name = { "via.effect.GroupName", "set_Name(System.String)" },
@@ -63,7 +65,7 @@ local function can_type()
 end
 
 -- Applies the parameters of the effect's entry. `switches` overrides bools by name.
-local function externs(player, list, switches)
+local function externs(player, list, switches, values)
     -- without a type it would count as float 0 and replace the effect's default, so set none
     if not can_type() then
         return
@@ -75,7 +77,7 @@ local function externs(player, list, switches)
             local on = switches and switches[e.name]
             parameter:call(API.extern_name, e.name)
             parameter:write_byte(TYPE, e.type)
-            parameter:write_float(VALUE, e.value)
+            parameter:write_float(VALUE, values and values[e.name] or e.value)
             parameter:write_float(BOOL_VALUE, on == nil and e.bool or (on and 1.0 or 0.0))
             parameter:write_dword(COLOR_AT, e.color)
             player:call(API.add_extern, parameter)
@@ -136,6 +138,17 @@ local function make(handle, spec)
 
     handle.object = object:add_ref()
     place(object:call(API.transform), spec)
+
+    -- SoundEffectEvent.OnStart reads the holder's creator without a null check (0x8633ee5).
+    if spec.creator then
+        local info = object:call(API.add, sdk.typeof("via.effect.script.EffectInfoHolder"))
+        if not info then
+            return
+        end
+
+        info:call(API.creator, spec.creator)
+    end
+
     local player = object:call(API.add, sdk.typeof("via.effect.EffectPlayer"))
 
     -- Started by itself and by the action, an effect registers its radial blur twice and releases it once (base game
@@ -151,10 +164,14 @@ local function make(handle, spec)
         group:call(API.group_name, spec.group)
         player:call(API.group_count, 1)
         player:call(API.group, 0, group)
+
+        if spec.filter_group and API.groups then
+            player:call(API.groups, true)
+        end
     end
 
     if spec.externs and API.add_extern and API.extern_name and API.extern_color and COLOR then
-        core.guard("effect parameters", externs, player, spec.externs, spec.switches)
+        core.guard("effect parameters", externs, player, spec.externs, spec.switches, spec.values)
     end
 
     player:call(API.set_action, START)
@@ -180,7 +197,21 @@ function fx.alive(handle)
     return handle ~= nil and (handle.player ~= nil or handle.spec ~= nil)
 end
 
+function fx.scale(handle, value)
+    if handle and handle.spec then
+        handle.spec.scale = value
+    elseif handle and handle.object then
+        handle.object:call(API.transform):call(API.set_scale, Vector3f.new(value, value, value))
+    end
+end
+
 function fx.set_value(handle, name, value)
+    if handle and handle.spec then
+        handle.spec.values = handle.spec.values or {}
+        handle.spec.values[name] = value
+        return
+    end
+
     if handle and handle.player and API.get_extern and can_type() then
         local parameter = handle.player:call(API.get_extern, name)
         if parameter then

@@ -29,6 +29,7 @@ local API = core.api {
     apply_filter = { "app.cMotionSequenceFilterManager", "applyFilter(System.Int32)" },
     blend_rate = { "via.motion.TreeLayer", "set_BlendRate(System.Single)" },
     hunter_motion = { "app.HunterCharacter", "get_HunterMot()" },
+    basic_sequence = { "app.HunterCharacter.cMotionSupporter", "get_BaseBasicMotionSeq()" },
     cancel_open = { "app.HunterCharacter", "checkCancelMotion(app.ACTION_CANCEL_INDEX, System.Boolean)" },
     cancel_pre = { "app.HunterCharacter", "checkPreCancelMotion(app.ACTION_CANCEL_INDEX)" },
     influence = { "app.cHunterBaseActionBase", "get_SubMotionInfluence()" },
@@ -516,6 +517,14 @@ function kit.commands(work, accepted)
     end, result
 end
 
+function kit.mark_next(p, value, index)
+    local context = p.hunter:call(API.context)
+    local arg = context and context:call(API.next_arg)
+    if arg then
+        arg:call(API.mark_value, value, index or 0)
+    end
+end
+
 function kit.mark(p, at, upcoming)
     local context = API.context and p.hunter:call(API.context)
     local arg = context and (upcoming and API.next_arg and context:call(API.next_arg)
@@ -704,6 +713,9 @@ local PRESSES = {
     ATTACK_01 = { KEY_ATTACK_01 },
     ATTACK_01_DELAY = { KEY_ATTACK_01, as = "ATTACK_01" },
     ATTACK_00_01 = { KEY_ATTACK_00, KEY_ATTACK_01 },
+    ATTACK_00_01_DELAY = { KEY_ATTACK_00, KEY_ATTACK_01, as = "ATTACK_00_01" },
+    ATTACK_SP_00_01 = { KEY_ATTACK_00, KEY_ATTACK_01, held = KEY_ATTACK_SP },
+    ATTACK_SP_01 = { KEY_ATTACK_01, held = KEY_ATTACK_SP },
     ATTACK_SP = { KEY_ATTACK_SP },
     ATTACK_SP_00 = { KEY_ATTACK_00, held = KEY_ATTACK_SP },
     ATTACK_SP_02 = { KEY_DODGE, held = KEY_ATTACK_SP },
@@ -723,6 +735,10 @@ local PRESSES = {
 -- `reported` (new commands only) when it is over.
 local presses = { now = {}, next = {}, started = {}, entered = false }
 local NOTHING = {}
+
+function kit.tracked(command)
+    return PRESSES[command] ~= nil
+end
 
 function kit.press(command)
     return presses.now[command] or NOTHING
@@ -1076,6 +1092,8 @@ function kit.new(wp, data, spec)
         return taken
     end
 
+    parts.chord_taken = chord_taken
+
     function parts.chord()
         return boost.available("BOOST")
             and (kit.press("BOOST_ACTION_SINGLE").reported == true or core.pressed("boost_action"))
@@ -1159,10 +1177,43 @@ function kit.new(wp, data, spec)
             and parts.open(p, cancel, "BoostAction")
     end
 
-    function parts.boost_window(p, cancel, flags)
-        if not wp.host and kit.in_window(flags, "Basic02_WpOnBoostAction", p.frame) and boost.available("ACTION")
-            and (core.held("boost_action") or wp.pair_held and kit.boost_action_held(p)) then
+    -- cWpOnBoostAction (0x10089ae) also accepts WP_SLIDING_ON_BOOST.
+    local function draw_window(p, flags)
+        if data.draw_action_rows then
+            local row = data.draw_action_rows[p.category * 1000 + p.index]
+            if not row then
+                return false
+            elseif row ~= true then
+                -- cWpOnSlidingBoostAction (0xa7097c0) only reads WP_SLIDING_ON_BOOST.
+                local s = wp.state
+                if not s or not s.slide_draw or wp.slide_start and not wp.slide_start(p) then
+                    return false
+                end
+
+                local seq = p.hunter:call(API.hunter_motion):call(API.basic_sequence)
+                return seq and seq:get_field(row)
+            end
+        end
+
+        if kit.in_window(flags, "Basic02_WpOnBoostAction", p.frame) then
             return true
+        end
+
+        return wp.type ~= LIGHT_BOWGUN and kit.in_window(flags, "ActionFlag1", p.frame)
+            and (parts.on_action(p, "cWpSlidingOn")
+                or wp.type == HEAVY_BOWGUN and parts.on_action(p, "cWpSlidingSpOn"))
+    end
+
+    function parts.boost_window(p, cancel, flags)
+        if not wp.host and draw_window(p, flags) then
+            local ready = boost.available("ACTION")
+            if data.draw_action_rows and wp.state and (ready or wp.state.slide_draw) then
+                wp.state.draw_guide_frame = kit.frame
+            end
+
+            if ready and (core.held("boost_action") or wp.pair_held and kit.boost_action_held(p)) then
+                return true
+            end
         end
 
         if sheathe_hold(p, cancel) and boost.available("ACTION") then
@@ -1263,6 +1314,11 @@ function kit.new(wp, data, spec)
         return (move or dash_move) and "cWpMoveOff" or (stay or dash_stay) and "cWpOff" or nil
     end
 
+    function late.fly_off(p, use, kind)
+        local class, also = late.sheathe(p, use, kind)
+        return class and "cWpFlyOff", also
+    end
+
     -- cWpUseItemJudge (beta 0x1310620) and the whetstone's case (0x76bd4c0)
     function late.whetstone(p, use, kind)
         local pre, open = kit.game_window(p, "CancelIndex_Item")
@@ -1280,8 +1336,8 @@ function kit.new(wp, data, spec)
             local arg = p.hunter:call(API.context):call(API.next_arg)
             p.hunter:call(API.set_other_item, -1)
             p.hunter:call(API.set_item, id)
-            arg:call(API.mark_value, 0, id)
-            arg:call(API.mark_value, 1, -1)
+            arg:call(API.mark_value, id, 0)
+            arg:call(API.mark_value, -1, 1)
             p.hunter:call(API.no_pickup)
         end
     end
@@ -2542,7 +2598,7 @@ function kit.install()
 
     if API.draw_judge and API.work_context and API.command_result and API.held and API.bit_on and DRAW_PRESS
         and MOVING_DRAW_PRESS and CIRCLE and HELD_R1 then
-        -- refuses(p, work, drawing): true to draw nothing
+        -- A judge may suppress the draw with true or select a specific draw result.
         local function judge(owner, method, refuses)
             local work
 
@@ -2562,7 +2618,7 @@ function kit.install()
                 work = nil
 
                 if refused then
-                    return sdk.to_ptr(0) -- FAILURE: no draw row runs
+                    return sdk.to_ptr(refused == true and 0 or refused)
                 end
 
                 return retval
