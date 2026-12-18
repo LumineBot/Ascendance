@@ -340,6 +340,8 @@ return {
       ["12:24931"] = false,
       ["13:27917"] = true,
       ["13:28543"] = false,
+      ["14:28540"] = true,
+      ["14:19876"] = true,
     },
     hold_key = {
       [3] = true,
@@ -355,6 +357,7 @@ return {
       [9] = false,
       [11] = false,
       [12] = false,
+      [13] = false,
     },
   },
   guide = {
@@ -649,6 +652,19 @@ return {
           [606] = true,
           [517] = true,
           [518] = true,
+          [368] = true,
+          [370] = true,
+          [505] = true,
+          [373] = true,
+          [506] = true,
+          [507] = true,
+          [508] = true,
+          [509] = true,
+          [602] = true,
+          [610] = true,
+          [510] = true,
+          [609] = true,
+          [511] = true,
         },
         tabs = {
           [448] = true,
@@ -664,6 +680,7 @@ return {
           [536] = true,
           [553] = true,
           [514] = true,
+          [506] = true,
         },
         categories = {
         },
@@ -917,10 +934,42 @@ return {
         index = 142,
         id = 141,
       },
+      [139] = {
+        index = 143,
+        id = 138,
+      },
+      [140] = {
+        index = 144,
+        id = 139,
+      },
+      [144] = {
+        index = 145,
+        id = 143,
+      },
     },
     pictures = {
-      [416] = {
+      [386] = {
         index = 333,
+        id = 385,
+      },
+      [424] = {
+        index = 334,
+        id = 422,
+      },
+      [387] = {
+        index = 335,
+        id = 386,
+      },
+      [388] = {
+        index = 336,
+        id = 387,
+      },
+      [338] = {
+        index = 337,
+        id = 337,
+      },
+      [416] = {
+        index = 338,
         id = 415,
       },
     },
