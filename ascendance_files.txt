@@ -1,6 +1,17 @@
 # Every file of this mod, relative to the game folder. Delete these to uninstall.
 # Marked '*': files that override the original game files without overwriting the actual files.
   modinfo.ini
+  natives/STM/Art/Model/Item/it12/99/0011/it1299_0011_0.mdf2.45
+  natives/STM/Art/Model/Item/it12/99/0011/it1299_0011_0.mesh.241111606
+  natives/STM/Art/Model/Item/it12/99/0011/textures/it1299_0011_0_ALBD.tex.241106027
+  natives/STM/Art/Model/Item/it12/99/0011/textures/it1299_0011_0_NRRO.tex.241106027
+  natives/STM/Art/Model/Item/it12/99/0011/textures/it1299_0011_0_detail_MSK4.tex.241106027
+  natives/STM/Art/Model/Item/it12/99/0012/it1299_0012_0.mdf2.45
+  natives/STM/Art/Model/Item/it12/99/0012/it1299_0012_0.mesh.241111606
+  natives/STM/Art/Model/Item/it12/99/0012/textures/it1299_0012_0_ALBD.tex.241106027
+  natives/STM/Art/Model/Item/it12/99/0012/textures/it1299_0012_0_BAM.tex.241106027
+  natives/STM/Art/Model/Item/it12/99/0012/textures/it1299_0012_0_FX_MSK4.tex.241106027
+  natives/STM/Art/Model/Item/it12/99/0012/textures/it1299_0012_0_NRRO.tex.241106027
   natives/STM/Art/Model/Item/it50/29/0000/it5029_0000_0.mdf2.45
   natives/STM/Art/Model/Item/it50/29/0000/it5029_0000_0.mesh.241111606
   natives/STM/Art/Model/Item/it50/29/0000/textures/it5029_0000_0_ALBD.tex.241106027
@@ -201,7 +212,31 @@
   natives/STM/Art/VFX/EffectEditor/Weapon/it11/11_it11_503.efx.5571972
   natives/STM/Art/VFX/EffectEditor/Weapon/it11/11_it11_504.efx.5571972
   natives/STM/Art/VFX/EffectEditor/Weapon/it11/11_it11_510.efx.5571972
+* natives/STM/Art/VFX/EffectEditor/Weapon/it12/11_it12_032.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/Weapon/it12/11_it12_500.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/Weapon/it12/11_it12_501.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/Weapon/it12/11_it12_502.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/Weapon/it12/11_it12_503.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/Weapon/it12/11_it12_504.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/Weapon/it12/11_it12_505.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/Weapon/it12/11_it12_506.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/Weapon/it12/11_it12_507.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/Weapon/it12/11_it12_510.efx.5571972
   natives/STM/Art/VFX/EffectEditor/Weapon/it12/11_it12_511.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/Weapon/it12/11_it12_600.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/Weapon/it12/11_it12_601.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/Weapon/it12/11_it12_601_hit.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/Weapon/it12/11_it12_601_jimen.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/Weapon/it12/11_it12_602.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/Weapon/it12/11_it12_610.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/Weapon/it12/11_it12_610_hit.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/Weapon/it12/11_it12_610_jimen.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/Weapon/it12/11_it12_612.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/Weapon/it12/11_it12_910.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/Weapon/it12/11_it12_920.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/Weapon/it12/11_it12_921.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/Weapon/it12/11_it12_922.efx.5571972
+* natives/STM/Art/VFX/EffectProvider/Common/EPVR_Common.pfb.18
 * natives/STM/Art/VFX/EffectProvider/Weapon/it00/EPVR_it00.pfb.18
 * natives/STM/Art/VFX/EffectProvider/Weapon/it01/EPVR_it01.pfb.18
 * natives/STM/Art/VFX/EffectProvider/Weapon/it02/EPVR_it02.pfb.18
@@ -228,12 +263,20 @@
 * natives/STM/Art/VFX/EffectProvider/Weapon/it10/EPVR_it10_shell.pfb.18
 * natives/STM/Art/VFX/EffectProvider/Weapon/it11/EPVR_it11.pfb.18
 * natives/STM/Art/VFX/EffectProvider/Weapon/it11/EPVR_it11_arrowshell.pfb.18
+* natives/STM/Art/VFX/EffectProvider/Weapon/it12/EPVR_it12.pfb.18
+* natives/STM/Art/VFX/EffectProvider/Weapon/it12/EPVR_it12_wep.pfb.18
+* natives/STM/Art/VFX/EffectProvider/Weapon/it12/epvr_it1299.pfb.18
+  natives/STM/Art/VFX/EffectProvider/Weapon/it12/epvr_it12_gunshell2.pfb.18
   natives/STM/Art/VFX/Mesh/Common/PrimitiveMaterial/solidexp/11_solidexp_hahen_00_E.mdf2.45
   natives/STM/Art/VFX/Mesh/PL/Collab01/11_collab01_bn_W11.mdf2.45
   natives/STM/Art/VFX/Mesh/PL/SFC/11_sfc_W11.mdf2.45
   natives/STM/Art/VFX/Mesh/Weapon/it07/11_it07_001.mdf2.45
   natives/STM/Art/VFX/Mesh/Weapon/it11/11_it11_500.mdf2.45
   natives/STM/Art/VFX/Mesh/Weapon/it11/11_it11_500.mesh.241111606
+  natives/STM/Art/VFX/Mesh/Weapon/it12/11_it1299_0011_0.mdf2.45
+  natives/STM/Art/VFX/Mesh/Weapon/it12/11_it1299_0011_0.mesh.241111606
+  natives/STM/Art/VFX/Mesh/Weapon/it12/11_it1299_0012_0.mdf2.45
+  natives/STM/Art/VFX/Mesh/Weapon/it12/11_it1299_0012_0.mesh.241111606
   natives/STM/Ascendance/Player/Common/plcEX_BaseMove.motbank.4
   natives/STM/Ascendance/Player/Common/plcEX_BaseMove.motlist.992
   natives/STM/Ascendance/Player/Common/plcEX_Gesture.motlist.992
@@ -250,10 +293,18 @@
   natives/STM/Ascendance/Player/Wp09/wp09_ascendance.motbank.4
   natives/STM/Ascendance/Player/Wp10/wp10_ascendance.motbank.4
   natives/STM/Ascendance/Player/Wp11/wp11_ascendance.motbank.4
+  natives/STM/Ascendance/Player/Wp12/11_hit_elem_dragon.efx.5571972
+  natives/STM/Ascendance/Player/Wp12/11_hit_elem_elec.efx.5571972
+  natives/STM/Ascendance/Player/Wp12/11_hit_elem_fire.efx.5571972
+  natives/STM/Ascendance/Player/Wp12/11_hit_elem_ice.efx.5571972
+  natives/STM/Ascendance/Player/Wp12/11_hit_elem_water.efx.5571972
+  natives/STM/Ascendance/Player/Wp12/wp12_ascendance.motbank.4
   natives/STM/Ascendance/Porter/pt00EX_Base.motbank.4
   natives/STM/Ascendance/Porter/pt00EX_Base.motlist.992
   natives/STM/GameDesign/Accessory/_Prefab/Player/Acc012_020.pfb.18
   natives/STM/GameDesign/Accessory/_Prefab/Player/Acc012_021.pfb.18
+  natives/STM/GameDesign/Accessory/_Prefab/Player/Acc013_120.pfb.18
+  natives/STM/GameDesign/Accessory/_Prefab/Player/Acc013_121.pfb.18
 * natives/STM/GameDesign/Player/ActionData/Wp00/Collision/Collider/Wp00_Attack.rcol.38
 * natives/STM/GameDesign/Player/ActionData/Wp00/Collision/Collider/Wp00_PhysicalAttack.rcol.38
 * natives/STM/GameDesign/Player/ActionData/Wp00/action/wp00_actionparam.user.3
@@ -521,6 +572,29 @@
 * natives/STM/GameDesign/Player/ActionData/Wp11/action/wp11common_actionparam.user.3
 * natives/STM/GameDesign/Player/ActionData/Wp11/camera/attachparam/wp11cameraattachparam.user.3
 * natives/STM/GameDesign/Player/ActionData/Wp11/camera/shake/wp11_csk.user.3
+* natives/STM/GameDesign/Player/ActionData/Wp12/Accessory/Wp12AccessoryList.user.3
+* natives/STM/GameDesign/Player/ActionData/Wp12/Collision/Collider/wp12attack.rcol.38
+  natives/STM/GameDesign/Player/ActionData/Wp12/Shell/EffectParam/Wp12Boost_EffectParam.user.3
+  natives/STM/GameDesign/Player/ActionData/Wp12/Shell/EffectParam/WpGunEnergyGrenade2Blast_EffectParam.user.3
+  natives/STM/GameDesign/Player/ActionData/Wp12/Shell/EffectParam/WpGunEnergyGrenade2Const_EffectParam.user.3
+  natives/STM/GameDesign/Player/ActionData/Wp12/Shell/EffectParam/WpGunEnergyRailGun_EffectParam.user.3
+  natives/STM/GameDesign/Player/ActionData/Wp12/Shell/MainParam/Wp12Boost.user.3
+  natives/STM/GameDesign/Player/ActionData/Wp12/Shell/MainParam/WpGunEnergyGrenade2.user.3
+  natives/STM/GameDesign/Player/ActionData/Wp12/Shell/MainParam/WpGunEnergyGrenade2Blast.user.3
+  natives/STM/GameDesign/Player/ActionData/Wp12/Shell/MainParam/WpGunEnergyGrenade2Child.user.3
+  natives/STM/GameDesign/Player/ActionData/Wp12/Shell/MainParam/WpGunEnergyGrenade2Const.user.3
+  natives/STM/GameDesign/Player/ActionData/Wp12/Shell/MainParam/WpGunEnergyGrenade2GroundBlast.user.3
+  natives/STM/GameDesign/Player/ActionData/Wp12/Shell/MainParam/WpGunEnergyGrenade2_R.user.3
+  natives/STM/GameDesign/Player/ActionData/Wp12/Shell/MainParam/WpGunEnergyRailGun.user.3
+* natives/STM/GameDesign/Player/ActionData/Wp12/Shell/MainParam/WpGunSnipeWeakPoint.user.3
+* natives/STM/GameDesign/Player/ActionData/Wp12/Shell/Wp12ShellList.user.3
+  natives/STM/GameDesign/Player/ActionData/Wp12/Shell/_Prefab/WpEX12ShellOEM.pfb.18
+* natives/STM/GameDesign/Player/ActionData/Wp12/action/wp12_actionparam.user.3
+* natives/STM/GameDesign/Player/ActionData/Wp12/action/wp12common_actionparam.user.3
+* natives/STM/GameDesign/Player/ActionData/Wp12/camera/attachparam/wp12cameraattachparam.user.3
+* natives/STM/GameDesign/Player/ActionData/Wp12/globalparam/wp12globalactionparam.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Collision/Collider/WpGunBoost_MultiHitCurve.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Collision/Collider/WpGunShell_Boost.rcol.38
 * natives/STM/GameDesign/Player/ActionData/WpGunCommon/Collision/Collider/WpGunShell_Condition.rcol.38
 * natives/STM/GameDesign/Player/ActionData/WpGunCommon/Collision/Collider/WpGunShell_ConstBullet.rcol.38
 * natives/STM/GameDesign/Player/ActionData/WpGunCommon/Collision/Collider/WpGunShell_ElementDragon.rcol.38
@@ -528,16 +602,69 @@
 * natives/STM/GameDesign/Player/ActionData/WpGunCommon/Collision/Collider/WpGunShell_ElementIce.rcol.38
 * natives/STM/GameDesign/Player/ActionData/WpGunCommon/Collision/Collider/WpGunShell_ElementWater.rcol.38
 * natives/STM/GameDesign/Player/ActionData/WpGunCommon/Collision/Collider/WpGunShell_Element_Fire.rcol.38
+* natives/STM/GameDesign/Player/ActionData/WpGunCommon/Collision/Collider/WpGunShell_EnergyGrenade.rcol.38
+* natives/STM/GameDesign/Player/ActionData/WpGunCommon/Collision/Collider/WpGunShell_Gatling.rcol.38
+* natives/STM/GameDesign/Player/ActionData/WpGunCommon/Collision/Collider/WpGunShell_Laser.rcol.38
 * natives/STM/GameDesign/Player/ActionData/WpGunCommon/Collision/Collider/WpGunShell_Mortar.rcol.38
 * natives/STM/GameDesign/Player/ActionData/WpGunCommon/Collision/Collider/WpGunShell_Normal.rcol.38
+* natives/STM/GameDesign/Player/ActionData/WpGunCommon/Collision/Collider/WpGunShell_Parry.rcol.38
 * natives/STM/GameDesign/Player/ActionData/WpGunCommon/Collision/Collider/WpGunShell_Penetrate.rcol.38
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Collision/Collider/WpGunShell_RailGun.rcol.38
+* natives/STM/GameDesign/Player/ActionData/WpGunCommon/Collision/Collider/WpGunShell_Ryuugeki.rcol.38
 * natives/STM/GameDesign/Player/ActionData/WpGunCommon/Collision/Collider/WpGunShell_ShotGun.rcol.38
 * natives/STM/GameDesign/Player/ActionData/WpGunCommon/Collision/Collider/WpGunShell_Stealth.rcol.38
 * natives/STM/GameDesign/Player/ActionData/WpGunCommon/Collision/Collider/WpGunShell_Support.rcol.38
+* natives/STM/GameDesign/Player/ActionData/WpGunCommon/Collision/Collider/WpGunShell_WeakPointSnipe.rcol.38
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/EffectParam/WpGunCompressDragonChargeBlast_EffectParam.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/EffectParam/WpGunCompressDragonChargeGroundBlast_EffectParam.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/EffectParam/WpGunCompressDragonChargeWallBlast_EffectParam.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/EffectParam/WpGunCompressDragonCharge_EffectParam.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/EffectParam/WpGunCompressElec_EffectParam.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/EffectParam/WpGunCompressFire_EffectParam.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/EffectParam/WpGunCompressGrenadeBlast_EffectParam.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/EffectParam/WpGunCompressGrenadeConst_EffectParam.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/EffectParam/WpGunCompressGrenadeGroundBlast_EffectParam.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/EffectParam/WpGunCompressGrenadeWallBlast_EffectParam.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/EffectParam/WpGunCompressGrenade_EffectParam.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/EffectParam/WpGunCompressIce_EffectParam.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/EffectParam/WpGunCompressMortarBlast_EffectParam.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/EffectParam/WpGunCompressMortarChild_EffectParam.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/EffectParam/WpGunCompressMortarGroundBlast_EffectParam.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/EffectParam/WpGunCompressMortarParent_EffectParam.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/EffectParam/WpGunCompressMortarWallBlast_EffectParam.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/EffectParam/WpGunCompressNormal_EffectParam.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/EffectParam/WpGunCompressPenetrate_EffectParam.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/EffectParam/WpGunCompressRyuugekiChild_EffectParam.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/EffectParam/WpGunCompressRyuugeki_EffectParam.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/EffectParam/WpGunCompressShotGun_EffectParam.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/EffectParam/WpGunCompressSlashBlast_EffectParam.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/EffectParam/WpGunCompressSlashConst_EffectParam.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/EffectParam/WpGunCompressSlash_EffectParam.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/EffectParam/WpGunCompressWater_EffectParam.user.3
   natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/EffectParam/WpGunDragonChargeBlast_EffectParam.user.3
   natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/EffectParam/WpGunDragonChargeGroundBlast_EffectParam.user.3
   natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/EffectParam/WpGunDragonChargeWallBlast_EffectParam.user.3
   natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/EffectParam/WpGunDragonCharge_EffectParam.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/MainParam/WpGunCompressDragonCharge.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/MainParam/WpGunCompressDragonChargeBlast.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/MainParam/WpGunCompressElement.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/MainParam/WpGunCompressGrenade.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/MainParam/WpGunCompressGrenadeBlast.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/MainParam/WpGunCompressGrenadeBlast_TerrainHit.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/MainParam/WpGunCompressGrenadeConst.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/MainParam/WpGunCompressMortarBlast.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/MainParam/WpGunCompressMortarChild.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/MainParam/WpGunCompressMortarParent.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/MainParam/WpGunCompressNormal.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/MainParam/WpGunCompressPenetrate.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/MainParam/WpGunCompressPenetrate_Lv2.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/MainParam/WpGunCompressPenetrate_Lv3.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/MainParam/WpGunCompressRyuugeki.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/MainParam/WpGunCompressRyuugekiChild.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/MainParam/WpGunCompressShotGun.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/MainParam/WpGunCompressSlash.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/MainParam/WpGunCompressSlashBlast.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/MainParam/WpGunCompressSlashConst.user.3
 * natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/MainParam/WpGunDragon.user.3
   natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/MainParam/WpGunDragonCharge.user.3
   natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/MainParam/WpGunDragonChargeBlast.user.3
@@ -556,6 +683,9 @@
 * natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/MainParam/WpGunSlashBlast.user.3
 * natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/MainParam/WpGunSleep.user.3
 * natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/MainParam/WpGunStamina.user.3
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/_Prefab/WpGunConstShell_Grenade2.pfb.18
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/_Prefab/WpGunShell_Boost.pfb.18
+  natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/_Prefab/WpGunShell_EnergyRailGun.pfb.18
 * natives/STM/GameDesign/Player/ActionData/WpGunCommon/globalparam/wpguncommonparam.user.3
 * natives/STM/GameDesign/Player/ActionData/common/Collision/Collider/PlCatchSlinger.rcol.38
 * natives/STM/GameDesign/Player/ActionData/common/globalparam/part/playerskillparam.user.3
@@ -613,6 +743,10 @@
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp11always.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp11combodetail.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp11name.user.3
+* natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp12.user.3
+* natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp12always.user.3
+* natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp12combodetail.user.3
+* natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp12name.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedatacommon.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidenamedatacommon.user.3
 * natives/STM/GameDesign/common/weapontutorial.user.3
@@ -693,12 +827,22 @@
   natives/STM/GameDesign/gui/common/_prefab/actionguidancetexture/actionguidancetex0372.pfb.18
   natives/STM/GameDesign/gui/common/_prefab/actionguidancetexture/actionguidancetex0373.pfb.18
   natives/STM/GameDesign/gui/common/_prefab/actionguidancetexture/actionguidancetex0375.pfb.18
+  natives/STM/GameDesign/gui/common/_prefab/actionguidancetexture/actionguidancetex0388.pfb.18
+  natives/STM/GameDesign/gui/common/_prefab/actionguidancetexture/actionguidancetex0389.pfb.18
+  natives/STM/GameDesign/gui/common/_prefab/actionguidancetexture/actionguidancetex0390.pfb.18
+  natives/STM/GameDesign/gui/common/_prefab/actionguidancetexture/actionguidancetex0391.pfb.18
+  natives/STM/GameDesign/gui/common/_prefab/actionguidancetexture/actionguidancetex0392.pfb.18
+  natives/STM/GameDesign/gui/common/_prefab/actionguidancetexture/actionguidancetex0393.pfb.18
+  natives/STM/GameDesign/gui/common/_prefab/actionguidancetexture/actionguidancetex0394.pfb.18
   natives/STM/GameDesign/gui/common/_prefab/actionguidancetexture/actionguidancetex0396.pfb.18
   natives/STM/GameDesign/gui/common/_prefab/actionguidancetexture/actionguidancetex0397.pfb.18
   natives/STM/GameDesign/gui/common/_prefab/actionguidancetexture/actionguidancetex0398.pfb.18
   natives/STM/GameDesign/gui/common/_prefab/actionguidancetexture/actionguidancetex0399.pfb.18
   natives/STM/GameDesign/gui/common/_prefab/actionguidancetexture/actionguidancetex0400.pfb.18
   natives/STM/GameDesign/gui/common/_prefab/actionguidancetexture/actionguidancetex0401.pfb.18
+  natives/STM/GameDesign/gui/common/_prefab/actionguidancetexture/actionguidancetex0402.pfb.18
+  natives/STM/GameDesign/gui/common/_prefab/actionguidancetexture/actionguidancetex0403.pfb.18
+  natives/STM/GameDesign/gui/common/_prefab/actionguidancetexture/actionguidancetex0404.pfb.18
   natives/STM/GameDesign/gui/common/_prefab/actionguidancetexture/actionguidancetex0405.pfb.18
   natives/STM/GameDesign/gui/common/_prefab/actionguidancetexture/actionguidancetex0406.pfb.18
   natives/STM/GameDesign/gui/common/_prefab/actionguidancetexture/actionguidancetex0407.pfb.18
@@ -725,12 +869,17 @@
 * natives/STM/GameDesign/text/excel_action/actionguidedatanametext_wp09.msg.23
 * natives/STM/GameDesign/text/excel_action/actionguidedatanametext_wp10.msg.23
 * natives/STM/GameDesign/text/excel_action/actionguidedatanametext_wp11.msg.23
+* natives/STM/GameDesign/text/excel_action/actionguidedatanametext_wp12.msg.23
 * natives/STM/GameDesign/text/excel_action/actionguidedatanametextcommon.msg.23
 * natives/STM/GameDesign/text/gui/msggui020007.msg.23
 * natives/STM/GameDesign/text/gui/msggui030100.msg.23
   natives/STM/MaterialShader/Variation/VFX_Standard_Unique_FPL.mmtr.240906211
   natives/STM/MaterialShader/Variation/VFX_Transparent_SFC_WP11.mmtr.240906211
   natives/STM/MaterialShader/Variation/VFX_Transparent_Unique_Bn_W11.mmtr.240906211
+  natives/STM/Motion/Gimmick/ItemModel/it1299_0011/it1299_0011.motbank.4
+  natives/STM/Motion/Gimmick/ItemModel/it1299_0011/it1299_0011_0/it1299_0011_0.motlist.992
+  natives/STM/Motion/Gimmick/ItemModel/it1299_0012/it1299_0012.motbank.4
+  natives/STM/Motion/Gimmick/ItemModel/it1299_0012/it1299_012_0/it1299_012_0.motlist.992
   natives/STM/Motion/Gimmick/ItemModel/it5029_0000/it5029_0000.motbank.4
   natives/STM/Motion/Gimmick/ItemModel/it5029_0000/it5029_0000_0/it5029_0000_0.motlist.992
   natives/STM/Motion/Gimmick/ItemModel/it5029_0001/it5029_0001.motbank.4
@@ -849,6 +998,15 @@
   natives/STM/Motion/Player/Weapon/Wp11/wpEX11_00/wpEX11_00.motlist.992
   natives/STM/Motion/Player/Weapon/Wp11/wpEX11_00/wpEX11_00_mct.user.3
   natives/STM/Motion/Player/Weapon/Wp11/wpEX11_00/wpEX11_00_mex.user.3
+* natives/STM/Motion/Player/Weapon/Wp12/wp12.motbank.4
+* natives/STM/Motion/Player/Weapon/Wp12/wp12_00/wp12_00.motlist.992
+* natives/STM/Motion/Player/Weapon/Wp12/wp12_00/wp12_00_mct.user.3
+* natives/STM/Motion/Player/Weapon/Wp12/wp12_mcb.user.3
+* natives/STM/Motion/Player/Weapon/Wp12/wp12_meb.user.3
+* natives/STM/Motion/Player/Weapon/Wp12/wp12_tree/wp12_tree_mct.user.3
+  natives/STM/Motion/Player/Weapon/Wp12/wpEX12_00/wpEX12_00.motlist.992
+  natives/STM/Motion/Player/Weapon/Wp12/wpEX12_00/wpEX12_00_mct.user.3
+  natives/STM/Motion/Player/Weapon/Wp12/wpEX12_00/wpEX12_00_mex.user.3
 * natives/STM/Motion/Player/WeaponGimmick/Wp00/Wp00Gimmick.motbank.4
   natives/STM/Motion/Player/WeaponGimmick/Wp00/wpgEX00_00/wpgEX00_00.motlist.992
 * natives/STM/Motion/Player/WeaponGimmick/Wp00_01/Wp00_01Gimmick.motbank.4
@@ -945,12 +1103,21 @@
 * natives/STM/Motion/Player/WeaponGimmick/Wp11_01/Wp11_01Gimmick.motbank.4
 * natives/STM/Motion/Player/WeaponGimmick/Wp11_03/Wp11_03Gimmick.motbank.4
 * natives/STM/Motion/Player/WeaponGimmick/Wp12/Wp12Gimmick.motbank.4
+* natives/STM/Motion/Player/WeaponGimmick/Wp12/Wp12Gimmick_meb.user.3
+* natives/STM/Motion/Player/WeaponGimmick/Wp12/wpg12_00/wpg12_00.motlist.992
+* natives/STM/Motion/Player/WeaponGimmick/Wp12/wpg12_00/wpg12_00_mct.user.3
+* natives/STM/Motion/Player/WeaponGimmick/Wp12/wpg12_00/wpg12_00_mex.user.3
   natives/STM/Motion/Player/WeaponGimmick/Wp12/wpgEX12_00/wpgEX12_00.motlist.992
 * natives/STM/Motion/Player/WeaponGimmick/Wp12_01/Wp12_01Gimmick.motbank.4
+* natives/STM/Motion/Player/WeaponGimmick/Wp12_01/wpg12_01/wpg12_01.motlist.992
 * natives/STM/Motion/Player/WeaponGimmick/Wp12_02/Wp12_02Gimmick.motbank.4
+* natives/STM/Motion/Player/WeaponGimmick/Wp12_02/wpg12_02/wpg12_02.motlist.992
 * natives/STM/Motion/Player/WeaponGimmick/Wp12_03/Wp12_03Gimmick.motbank.4
+* natives/STM/Motion/Player/WeaponGimmick/Wp12_03/wpg12_03/wpg12_03.motlist.992
 * natives/STM/Motion/Player/WeaponGimmick/Wp12_04/Wp12_04Gimmick.motbank.4
+* natives/STM/Motion/Player/WeaponGimmick/Wp12_04/wpg12_04/wpg12_04.motlist.992
 * natives/STM/Motion/Player/WeaponGimmick/Wp12_05/Wp12_05Gimmick.motbank.4
+* natives/STM/Motion/Player/WeaponGimmick/Wp12_05/wpg12_05/wpg12_05.motlist.992
 * natives/STM/Sound/UserData/02_Container/Hunter/HunterWeapon_ContainerListData.user.3
 * natives/STM/Sound/UserData/02_Container/Hunter/Hunter_ContainerListData.user.3
 * natives/STM/Sound/UserData/02_Container/Weapon/Wp00Base_ContainerListData.user.3
@@ -972,9 +1139,26 @@
 * natives/STM/Sound/UserData/02_Container/Weapon/wp09shell_efx_containerlistdata.user.3
 * natives/STM/Sound/UserData/02_Container/Weapon/wp11base_containerlistdata.user.3
 * natives/STM/Sound/UserData/02_Container/Weapon/wp11shell_efx_containerlistdata.user.3
+* natives/STM/Sound/UserData/02_Container/Weapon/wp12base_containerlistdata.user.3
+  natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/Accessory/Acc013_120_TriggerInfoListData.user.3
+  natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/Accessory/Acc013_121_TriggerInfoListData.user.3
   natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/GUI/GUICmn_2_00_00_TriggerInfoListData.user.3
   natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/Hunter/HunterCmnGauntlet_TriggerInfoListData.user.3
+  natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/Weapon/GunShell/WpGunShell_Boost_Laser_TriggerInfoListData.user.3
+  natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/Weapon/GunShell/WpGunShell_Comp_DragonCharge_TriggerInfoListData.user.3
+  natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/Weapon/GunShell/WpGunShell_Comp_Elec_TriggerInfoListData.user.3
+  natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/Weapon/GunShell/WpGunShell_Comp_Fire_TriggerInfoListData.user.3
+  natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/Weapon/GunShell/WpGunShell_Comp_Grenade_TriggerInfoListData.user.3
+  natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/Weapon/GunShell/WpGunShell_Comp_Ice_TriggerInfoListData.user.3
+  natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/Weapon/GunShell/WpGunShell_Comp_Mortar_TriggerInfoListData.user.3
+  natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/Weapon/GunShell/WpGunShell_Comp_Normal_TriggerInfoListData.user.3
+  natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/Weapon/GunShell/WpGunShell_Comp_Penetrate_TriggerInfoListData.user.3
+  natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/Weapon/GunShell/WpGunShell_Comp_Ryuugeki_TriggerInfoListData.user.3
+  natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/Weapon/GunShell/WpGunShell_Comp_ShotGun_TriggerInfoListData.user.3
+  natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/Weapon/GunShell/WpGunShell_Comp_Slash_TriggerInfoListData.user.3
+  natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/Weapon/GunShell/WpGunShell_Comp_Water_TriggerInfoListData.user.3
   natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/Weapon/GunShell/WpGunShell_DragonCharge_TriggerInfoListData.user.3
+  natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/Weapon/GunShell/WpGunShell_EnergyRailgun_TriggerInfoListData.user.3
   natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/Weapon/HunterWp00_Effect_2_00_00_TriggerInfoListData.user.3
   natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/Weapon/HunterWp01_Effect_2_00_00_TriggerInfoListData.user.3
   natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/Weapon/HunterWp02_Effect_2_00_00_TriggerInfoListData.user.3
@@ -992,6 +1176,8 @@
   natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/Weapon/HunterWp10_Insect_Effect_2_00_00_TriggerInfoListData.user.3
   natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/Weapon/HunterWp11_2_00_00_TriggerInfoListData.user.3
   natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/Weapon/HunterWp11_Effect_2_00_00_TriggerInfoListData.user.3
+  natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/Weapon/HunterWp12_2_00_00_TriggerInfoListData.user.3
+  natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/Weapon/HunterWp12_Effect_2_00_00_TriggerInfoListData.user.3
   natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/Weapon/HunterWpCmn_2_00_00_TriggerInfoListData.user.3
   natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/Weapon/Wp07Shell/Wp07Shell_Shot_2_00_00_TriggerInfoListData.user.3
   natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/Weapon/Wp11Shell/Wp11Shell_Shot_2_00_00_TriggerInfoListData.user.3
@@ -1012,6 +1198,7 @@
   natives/STM/Sound/UserData/12_Bank/2_00_00/Weapon/Wp10/Wp10_2_00_00_m_BankListData.user.3
   natives/STM/Sound/UserData/12_Bank/2_00_00/Weapon/Wp10/Wp10_Insect/Wp10_Insect_2_00_00_m_BankListData.user.3
   natives/STM/Sound/UserData/12_Bank/2_00_00/Weapon/Wp11/Wp11_2_00_00_m_BankListData.user.3
+  natives/STM/Sound/UserData/12_Bank/2_00_00/Weapon/Wp12/Wp12_2_00_00_m_BankListData.user.3
   natives/STM/Sound/UserData/22_Switch/2_00_00/Weapon/HunterWeapon_MaterialGroupNameSwitchListData.user.3
 * natives/STM/Sound/UserData/31_automation/human/human_junctiontriggerlistdata.user.3
 * natives/STM/Sound/UserData/33_hittriggerlist/hunter/hunterhitinfolistdata.user.3
@@ -1039,6 +1226,10 @@
   natives/STM/Sound/UserData/39_Shell/Weapon/Wp07/Wp07_ShotWater_ShellTriggerListDataApp.user.3
   natives/STM/Sound/UserData/39_Shell/Weapon/Wp11/Wp11_GOSHA_RAPID_ADDITIONAL_ShellTriggerListDataApp.user.3
 * natives/STM/Sound/UserData/39_Shell/Weapon/Wp11/Wp11_ShellListData.user.3
+* natives/STM/Sound/UserData/39_Shell/Weapon/Wp12_13/Wp12_ShellListData.user.3
+  natives/STM/Sound/UserData/39_Shell/Weapon/Wp12_13/WpGunBoost_LaserShellTriggerListData.user.3
+  natives/STM/Sound/Wwise/Acc013_120_2_00_00.sbnk.1.x64
+  natives/STM/Sound/Wwise/Acc013_121_2_00_00.sbnk.1.x64
 * natives/STM/Sound/Wwise/Bowgun_Shell.sbnk.1.x64
   natives/STM/Sound/Wwise/Bowgun_Shell_2_00_00.sbnk.1.x64
   natives/STM/Sound/Wwise/GUI_Cmn_2_00_00.sbnk.1.x64
@@ -1117,6 +1308,12 @@
 * natives/STM/Sound/Wwise/Wp11_Cmn_m.sbnk.1.x64
 * natives/STM/Sound/Wwise/Wp11_Shell.sbnk.1.x64
   natives/STM/Sound/Wwise/Wp11_Shell_2_00_00.sbnk.1.x64
+* natives/STM/Sound/Wwise/Wp12_Cmn.sbnk.1.x64
+  natives/STM/Sound/Wwise/Wp12_Cmn_2_00_00.sbnk.1.x64
+  natives/STM/Sound/Wwise/Wp12_Cmn_2_00_00_m.sbnk.1.x64
+* natives/STM/Sound/Wwise/Wp12_Cmn_Effect.sbnk.1.x64
+  natives/STM/Sound/Wwise/Wp12_Cmn_Effect_2_00_00.sbnk.1.x64
+* natives/STM/Sound/Wwise/Wp12_Cmn_m.sbnk.1.x64
 * natives/STM/Sound/Wwise/it0000_0000_m.sbnk.1.x64
 * natives/STM/Sound/Wwise/it0000_0005_m.sbnk.1.x64
 * natives/STM/Sound/Wwise/it0000_0009_m.sbnk.1.x64
@@ -1421,6 +1618,21 @@
 * natives/STM/Sound/Wwise/it1110_0001_m.sbnk.1.x64
 * natives/STM/Sound/Wwise/it1110_0003_m.sbnk.1.x64
 * natives/STM/Sound/Wwise/it1110_0004_m.sbnk.1.x64
+* natives/STM/Sound/Wwise/it1200_0003_m.sbnk.1.x64
+* natives/STM/Sound/Wwise/it1200_0006_m.sbnk.1.x64
+* natives/STM/Sound/Wwise/it1200_0008_m.sbnk.1.x64
+* natives/STM/Sound/Wwise/it1200_0011_m.sbnk.1.x64
+* natives/STM/Sound/Wwise/it1200_0013_m.sbnk.1.x64
+* natives/STM/Sound/Wwise/it1200_0014_m.sbnk.1.x64
+* natives/STM/Sound/Wwise/it1200_0015_m.sbnk.1.x64
+* natives/STM/Sound/Wwise/it1200_0017_m.sbnk.1.x64
+* natives/STM/Sound/Wwise/it1200_0020_m.sbnk.1.x64
+* natives/STM/Sound/Wwise/it1200_0021_m.sbnk.1.x64
+* natives/STM/Sound/Wwise/it1200_9000_m.sbnk.1.x64
+* natives/STM/Sound/Wwise/it1201_0000_m.sbnk.1.x64
+* natives/STM/Sound/Wwise/it1201_0001_m.sbnk.1.x64
+* natives/STM/Sound/Wwise/it1210_0001_m.sbnk.1.x64
+* natives/STM/Sound/Wwise/it1210_0002_m.sbnk.1.x64
 * natives/STM/Sound/advibration/userdata/player/sound_pl_advibrationpresetlist.user.3
 * natives/STM/Sound/advibration/userdata/player/sound_pl_padvibrationpresetlist.user.3
 * natives/STM/Sound/advibration/userdata/player/sound_pl_vibrationtriggerlistdata.user.3
@@ -1444,6 +1656,9 @@
 * natives/STM/Sound/advibration/userdata/weapon/wp11/sound_wp11_advibrationpresetlist.user.3
 * natives/STM/Sound/advibration/userdata/weapon/wp11/sound_wp11_padvibrationpresetlist.user.3
 * natives/STM/Sound/advibration/userdata/weapon/wp11/sound_wp11_vibrationtriggerlistdata.user.3
+* natives/STM/Sound/advibration/userdata/weapon/wp12/sound_wp12_advibrationpresetlist.user.3
+* natives/STM/Sound/advibration/userdata/weapon/wp12/sound_wp12_padvibrationpresetlist.user.3
+* natives/STM/Sound/advibration/userdata/weapon/wp12/sound_wp12_vibrationtriggerlistdata.user.3
   natives/STM/Sound/advibration/wav/2_00_00/hm_prop_gauntlet_boost_start_alt01.vsrc.21
   natives/STM/Sound/advibration/wav/2_00_00/hm_prop_gauntlet_boost_strong_alt01.vsrc.21
   natives/STM/Sound/advibration/wav/2_00_00/hm_prop_gauntlet_boost_strong_combo.vsrc.21
@@ -1456,6 +1671,8 @@
   natives/STM/Sound/advibration/wav/2_00_00/hm_prop_gauntlet_boost_trigger_rush.vsrc.21
   natives/STM/Sound/advibration/wav/2_00_00/hm_prop_gauntlet_boost_trigger_sharp.vsrc.21
   natives/STM/Sound/advibration/wav/2_00_00/wp_bow_cmn_p_parry_shot_add_st.vsrc.21
+  natives/STM/Sound/advibration/wav/2_00_00/wp_bowgun_shell_p_shot_boost_laser.vsrc.21
+  natives/STM/Sound/advibration/wav/2_00_00/wp_bowgun_shell_p_shot_boost_laser_loop.vsrc.21
   natives/STM/Sound/advibration/wav/2_00_00/wp_caxe_cmn_p_sword_sp_comp_whoosh.vsrc.21
   natives/STM/Sound/advibration/wav/2_00_00/wp_caxe_efx_p_bottle_spark1.vsrc.21
   natives/STM/Sound/advibration/wav/2_00_00/wp_caxe_efx_p_bottle_spark2.vsrc.21
@@ -1472,6 +1689,10 @@
   natives/STM/Sound/advibration/wav/2_00_00/wp_gun_cmn_p_stamp_impact_st.vsrc.21
   natives/STM/Sound/advibration/wav/2_00_00/wp_ham_efx_p_boost_route_alt01.vsrc.21
   natives/STM/Sound/advibration/wav/2_00_00/wp_ham_efx_p_boost_stamp_impact_st.vsrc.21
+  natives/STM/Sound/advibration/wav/2_00_00/wp_hbg_cmn_p_comp_ballet_charge.vsrc.21
+  natives/STM/Sound/advibration/wav/2_00_00/wp_hbg_efx_p_boostlaser_parts_break.vsrc.21
+  natives/STM/Sound/advibration/wav/2_00_00/wp_hbg_efx_p_energy_railgun_charge.vsrc.21
+  natives/STM/Sound/advibration/wav/2_00_00/wp_hbg_efx_p_parry_fire.vsrc.21
   natives/STM/Sound/advibration/wav/2_00_00/wp_hue_efx_p_boost_parry_atk.vsrc.21
   natives/STM/Sound/advibration/wav/2_00_00/wp_hue_efx_p_superlive_sound.vsrc.21
   natives/STM/Sound/advibration/wav/2_00_00/wp_lan_cmn_p_stamp_impact_st.vsrc.21
@@ -1632,12 +1853,22 @@
   natives/STM/gui/ui_texture/tex600000/tex_guidance/ogui0372_iml4.tex.241106027
   natives/STM/gui/ui_texture/tex600000/tex_guidance/ogui0373_iml4.tex.241106027
   natives/STM/gui/ui_texture/tex600000/tex_guidance/ogui0375_iml4.tex.241106027
+  natives/STM/gui/ui_texture/tex600000/tex_guidance/ogui0388_iml4.tex.241106027
+  natives/STM/gui/ui_texture/tex600000/tex_guidance/ogui0389_iml4.tex.241106027
+  natives/STM/gui/ui_texture/tex600000/tex_guidance/ogui0390_iml4.tex.241106027
+  natives/STM/gui/ui_texture/tex600000/tex_guidance/ogui0391_iml4.tex.241106027
+  natives/STM/gui/ui_texture/tex600000/tex_guidance/ogui0392_iml4.tex.241106027
+  natives/STM/gui/ui_texture/tex600000/tex_guidance/ogui0393_iml4.tex.241106027
+  natives/STM/gui/ui_texture/tex600000/tex_guidance/ogui0394_iml4.tex.241106027
   natives/STM/gui/ui_texture/tex600000/tex_guidance/ogui0396_iml4.tex.241106027
   natives/STM/gui/ui_texture/tex600000/tex_guidance/ogui0397_iml4.tex.241106027
   natives/STM/gui/ui_texture/tex600000/tex_guidance/ogui0398_iml4.tex.241106027
   natives/STM/gui/ui_texture/tex600000/tex_guidance/ogui0399_iml4.tex.241106027
   natives/STM/gui/ui_texture/tex600000/tex_guidance/ogui0400_iml4.tex.241106027
   natives/STM/gui/ui_texture/tex600000/tex_guidance/ogui0401_iml4.tex.241106027
+  natives/STM/gui/ui_texture/tex600000/tex_guidance/ogui0402_iml4.tex.241106027
+  natives/STM/gui/ui_texture/tex600000/tex_guidance/ogui0403_iml4.tex.241106027
+  natives/STM/gui/ui_texture/tex600000/tex_guidance/ogui0404_iml4.tex.241106027
   natives/STM/gui/ui_texture/tex600000/tex_guidance/ogui0405_iml4.tex.241106027
   natives/STM/gui/ui_texture/tex600000/tex_guidance/ogui0406_iml4.tex.241106027
   natives/STM/gui/ui_texture/tex600000/tex_guidance/ogui0407_iml4.tex.241106027
@@ -1650,6 +1881,15 @@
   natives/STM/gui/ui_texture/tex600000/tex_guidance/ogui0420_iml4.tex.241106027
   natives/STM/gui/ui_texture/tex600000/tex_guidance/ogui0423_iml4.tex.241106027
 * natives/STM/gui/ui_texture/tex_font/iconfont_kb00_imlm4.tex.241106027
+  natives/STM/streaming/Art/Model/Item/it12/99/0011/it1299_0011_0.mesh.241111606
+  natives/STM/streaming/Art/Model/Item/it12/99/0011/textures/it1299_0011_0_ALBD.tex.241106027
+  natives/STM/streaming/Art/Model/Item/it12/99/0011/textures/it1299_0011_0_NRRO.tex.241106027
+  natives/STM/streaming/Art/Model/Item/it12/99/0011/textures/it1299_0011_0_detail_MSK4.tex.241106027
+  natives/STM/streaming/Art/Model/Item/it12/99/0012/it1299_0012_0.mesh.241111606
+  natives/STM/streaming/Art/Model/Item/it12/99/0012/textures/it1299_0012_0_ALBD.tex.241106027
+  natives/STM/streaming/Art/Model/Item/it12/99/0012/textures/it1299_0012_0_BAM.tex.241106027
+  natives/STM/streaming/Art/Model/Item/it12/99/0012/textures/it1299_0012_0_FX_MSK4.tex.241106027
+  natives/STM/streaming/Art/Model/Item/it12/99/0012/textures/it1299_0012_0_NRRO.tex.241106027
   natives/STM/streaming/Art/Model/Item/it50/29/0000/it5029_0000_0.mesh.241111606
   natives/STM/streaming/Art/Model/Item/it50/29/0000/textures/it5029_0000_0_ALBD.tex.241106027
   natives/STM/streaming/Art/Model/Item/it50/29/0000/textures/it5029_0000_0_ATOS.tex.241106027
@@ -1736,6 +1976,8 @@
   natives/STM/streaming/sound/advibration/wav/2_00_00/hm_prop_gauntlet_boost_trigger_rush.vsrc.21
   natives/STM/streaming/sound/advibration/wav/2_00_00/hm_prop_gauntlet_boost_trigger_sharp.vsrc.21
   natives/STM/streaming/sound/advibration/wav/2_00_00/wp_bow_cmn_p_parry_shot_add_st.vsrc.21
+  natives/STM/streaming/sound/advibration/wav/2_00_00/wp_bowgun_shell_p_shot_boost_laser.vsrc.21
+  natives/STM/streaming/sound/advibration/wav/2_00_00/wp_bowgun_shell_p_shot_boost_laser_loop.vsrc.21
   natives/STM/streaming/sound/advibration/wav/2_00_00/wp_caxe_cmn_p_sword_sp_comp_whoosh.vsrc.21
   natives/STM/streaming/sound/advibration/wav/2_00_00/wp_caxe_efx_p_bottle_spark1.vsrc.21
   natives/STM/streaming/sound/advibration/wav/2_00_00/wp_caxe_efx_p_bottle_spark2.vsrc.21
@@ -1752,6 +1994,10 @@
   natives/STM/streaming/sound/advibration/wav/2_00_00/wp_gun_cmn_p_stamp_impact_st.vsrc.21
   natives/STM/streaming/sound/advibration/wav/2_00_00/wp_ham_efx_p_boost_route_alt01.vsrc.21
   natives/STM/streaming/sound/advibration/wav/2_00_00/wp_ham_efx_p_boost_stamp_impact_st.vsrc.21
+  natives/STM/streaming/sound/advibration/wav/2_00_00/wp_hbg_cmn_p_comp_ballet_charge.vsrc.21
+  natives/STM/streaming/sound/advibration/wav/2_00_00/wp_hbg_efx_p_boostlaser_parts_break.vsrc.21
+  natives/STM/streaming/sound/advibration/wav/2_00_00/wp_hbg_efx_p_energy_railgun_charge.vsrc.21
+  natives/STM/streaming/sound/advibration/wav/2_00_00/wp_hbg_efx_p_parry_fire.vsrc.21
   natives/STM/streaming/sound/advibration/wav/2_00_00/wp_hue_efx_p_boost_parry_atk.vsrc.21
   natives/STM/streaming/sound/advibration/wav/2_00_00/wp_hue_efx_p_superlive_sound.vsrc.21
   natives/STM/streaming/sound/advibration/wav/2_00_00/wp_lan_cmn_p_stamp_impact_st.vsrc.21
@@ -1798,6 +2044,7 @@
   reframework/autorun/ascendance/data/wp09.lua
   reframework/autorun/ascendance/data/wp10.lua
   reframework/autorun/ascendance/data/wp11.lua
+  reframework/autorun/ascendance/data/wp12.lua
   reframework/autorun/ascendance/fx.lua
   reframework/autorun/ascendance/guide.lua
   reframework/autorun/ascendance/hints.lua
@@ -1899,9 +2146,19 @@
   reframework/autorun/ascendance/wp11_hud.lua
   reframework/autorun/ascendance/wp11_offset.lua
   reframework/autorun/ascendance/wp11_shells.lua
+  reframework/autorun/ascendance/wp12.lua
+  reframework/autorun/ascendance/wp12_adhesive.lua
+  reframework/autorun/ascendance/wp12_ammo.lua
+  reframework/autorun/ascendance/wp12_cannon.lua
+  reframework/autorun/ascendance/wp12_guide.lua
+  reframework/autorun/ascendance/wp12_hud.lua
+  reframework/autorun/ascendance/wp12_ignition.lua
+  reframework/autorun/ascendance/wp12_rail.lua
+  reframework/autorun/ascendance/wp12_shots.lua
   reframework/autorun/ascendance/wp_attachment.lua
   reframework/autorun/ascendance/wp_gun.lua
   reframework/autorun/ascendance/wp_gun_compress.lua
   reframework/autorun/ascendance/wp_gun_gauge.lua
   reframework/autorun/ascendance/wp_gun_mode.lua
+  reframework/autorun/ascendance/wp_gun_spread.lua
   reframework/autorun/ascendance/wp_gun_support.lua

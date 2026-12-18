@@ -9,6 +9,11 @@ local API = core.api {
     keep = { "app.cPlayerCommandResult", "checkKeepCommand(System.Int32)" },
     check = { "ace.Bitset", "isOn(System.Int32)" },
     set = { "ace.Bitset", "set(System.Int32, System.Boolean)" },
+    execute = { "app.cPlayerBTableCommandWork", "get_ExecuteMode()" },
+    dispatch = { "app.Wp12Sub_Export", "table_3731fe1b_e56e_4a2e_94b7_8abc633535e5(ace.btable.cCommandWork, ace.btable.cOperatorWork)" },
+    interrupt = { "app.WpCommonSub_Interrupt_Export", "table_5dd60eb2_26a7_47c0_bdcb_b3537b56208b(ace.btable.cCommandWork, ace.btable.cOperatorWork)" },
+    current = { "app.btable.PlCommand.cActionSwitch", "executeNormal(app.cPlayerBTableCommandWork)" },
+    prepare = { "app.btable.PlCommand.cActionSwitch", "executePrepareAction(app.cPlayerBTableCommandWork)" },
     heavy = { "app.Wp12Sub_Pack_Export", "table_f6e8ca6f_2769_43cc_b1fc_d62ff85b672b(ace.btable.cCommandWork, ace.btable.cOperatorWork)" },
     light = { "app.Wp13Sub_Pack_Export", "table_54c67bc2_bb03_452c_9a2f_d27cdc39aebf(ace.btable.cCommandWork, ace.btable.cOperatorWork)" },
     energy = { "app.GUI020007", "updateEnergyDisp()" },
@@ -75,6 +80,84 @@ local function hide_key(p, gui)
     end
 end
 
+local prepare = core.enum("app.HunterDef.BTABLE_EXECUTE_MODE", "PREPARE_ACTION")
+local selector = core.enum("app.Wp12SubOrderBank_Export", "CM_13056856881981394328")
+local pending = {}
+
+-- The base game inlines both reloads and Gatling End into Wp12Sub_Export (0x58e0020).
+local function begin_table(p, args, sources)
+    local work = sdk.to_managed_object(args[3])
+    if not core.same(work:call(API.owner), p.hunter) then
+        return
+    end
+
+    local export = sdk.to_managed_object(args[2])
+    local select = export:get_field("_CommandList"):get_element(selector)
+    local method = work:call(API.execute) == prepare and API.prepare or API.current
+    if sources[select:call(method, work)] then
+        local address = work:get_address()
+        thread.get_hook_storage().mode_table = address
+        pending[address] = export:get_field("_ImportTable_3")
+    end
+end
+
+local function try_switch(data)
+    if core.cfg.aim_mode_switch == 1 and data.work:call(API.execute) ~= prepare
+        and data.work:call(API.commands):call(API.normal, aim) then
+        return false
+    end
+
+    return data.pack:call(API.heavy, data.work, data.operator)
+end
+
+local function reloads(wp)
+    local sources = {}
+
+    for _, name in ipairs({ "sub_cReloadLight", "sub_cReloadMiddle", "sub_cGatlingEnd" }) do
+        local id = wp.data.actions[name]
+        sources[id[1] << 16 | id[2]] = true
+    end
+
+    sdk.hook(sdk.find_type_definition("app.Wp12Sub_Export"):get_method(API.dispatch), function(args)
+        local p = wp.player()
+        if p then
+            core.guard("Ignition Mode routes", begin_table, p, args, sources)
+        end
+    end, function(retval)
+
+        local id = thread.get_hook_storage().mode_table
+        if id then
+            pending[id] = nil
+        end
+
+        return retval
+    end)
+
+    -- The shared interrupt takes priority. The beta then tries the switch at 0x667c79 and 0x669258.
+    local common = sdk.find_type_definition("app.WpCommonSub_Interrupt_Export")
+    sdk.hook(common:get_method(API.interrupt), function(args)
+        if next(pending) then
+            local id = sdk.to_int64(args[3])
+            local pack = pending[id]
+            if pack then
+                local data = thread.get_hook_storage()
+                data.pack = pack
+                data.work = sdk.to_managed_object(args[3])
+                data.operator = sdk.to_managed_object(args[4])
+                pending[id] = nil
+            end
+        end
+    end, function(retval)
+
+        local data = thread.get_hook_storage()
+        if data.pack and sdk.to_int64(retval) & 0xff == 0 and core.guard("Ignition Mode", try_switch, data) then
+            return sdk.to_ptr(1)
+        end
+
+        return retval
+    end)
+end
+
 function mode.install(wp, owners, first)
     local name = wp.type == heavy and "app.Wp12Sub_Pack_Export" or "app.Wp13Sub_Pack_Export"
     local entry = wp.type == heavy and API.heavy or API.light
@@ -84,6 +167,10 @@ function mode.install(wp, owners, first)
             core.guard("bowgun mode command", mask, p, sdk.to_managed_object(args[3]))
         end
     end, restore)
+
+    if wp.type == heavy then
+        reloads(wp)
+    end
 
     if not first then
         return
