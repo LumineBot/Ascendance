@@ -206,6 +206,7 @@
 * natives/STM/GameDesign/text/excel_action/actionguidedatanametext_wp10.msg.23
 * natives/STM/GameDesign/text/excel_action/actionguidedatanametextcommon.msg.23
 * natives/STM/GameDesign/text/gui/msggui020007.msg.23
+* natives/STM/GameDesign/text/gui/msggui030100.msg.23
   natives/STM/Motion/Gimmick/ItemModel/it5104_0000/it5104_0000.motbank.4
   natives/STM/Motion/Gimmick/ItemModel/it5104_0000/it5104_0000_0/it5104_0000_0.motlist.992
 * natives/STM/Motion/Player/Common/plc_BaseMove/plc_BaseMove.motlist.992
@@ -423,6 +424,7 @@
 * natives/STM/gui/ui020000/ui020000/ui020023.gui.850041
 * natives/STM/gui/ui020000/ui020000/ui020027.gui.850041
   natives/STM/gui/ui020000/ui025000/ui025000.gui.850041
+* natives/STM/gui/ui030000/ui030100/ui030100.gui.850041
 * natives/STM/gui/ui600000/ui600100/ui600100.gui.850041
 * natives/STM/gui/ui600000/ui600100/ui600101.gui.850041
 * natives/STM/gui/ui600000/ui600200/ui600200.gui.850041
@@ -543,6 +545,7 @@
   reframework/autorun/ascendance/combo.lua
   reframework/autorun/ascendance/core.lua
   reframework/autorun/ascendance/data/common.lua
+  reframework/autorun/ascendance/data/settings.lua
   reframework/autorun/ascendance/data/wp00.lua
   reframework/autorun/ascendance/data/wp03.lua
   reframework/autorun/ascendance/data/wp10.lua
@@ -554,6 +557,8 @@
   reframework/autorun/ascendance/loading.lua
   reframework/autorun/ascendance/motions.lua
   reframework/autorun/ascendance/ranged_shells.lua
+  reframework/autorun/ascendance/settings.lua
+  reframework/autorun/ascendance/settings_effects.lua
   reframework/autorun/ascendance/shell.lua
   reframework/autorun/ascendance/shield.lua
   reframework/autorun/ascendance/sound.lua

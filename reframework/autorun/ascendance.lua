@@ -10,6 +10,7 @@ local kit = require("ascendance.kit")
 local loading = require("ascendance.loading")
 local training = require("ascendance.training")
 local hints = require("ascendance.hints")
+local settings = require("ascendance.settings")
 local wp00 = require("ascendance.wp00")
 local wp03 = require("ascendance.wp03")
 local wp10 = require("ascendance.wp10")
@@ -25,6 +26,8 @@ local function weapon_of(p)
 end
 
 core.load_config()
+core.guard("settings", settings.install)
+
 boost.setup(weapons[1].rules) -- gauge levels and shared rules are the same for every weapon
 core.guard("install", boost.install, function(p) return weapon_of(p) ~= nil end)
 
