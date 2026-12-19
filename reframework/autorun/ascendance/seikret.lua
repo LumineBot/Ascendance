@@ -363,9 +363,7 @@ local function walk_tick(s)
             return 0
         elseif reached and idle(s) then
             s.stage = "stand"
-            -- The beta ends its own walk action here (cPorterOffWeaponChangeMove.doUpdate, 0x14c9d5d20),
-            -- which retail lacks. Ending the borrowed 452 instead goes on to the mount over the idle request,
-            -- so it keeps running until the idle takes over.
+            -- The beta client ends the walk action here (cPorterOffWeaponChangeMove.doUpdate, 0x14c9d5d20).
             return 0
         end
 
