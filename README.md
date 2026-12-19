@@ -25,7 +25,7 @@ The following has been fully or partially backported:
 4. Settings are under *Script Generated UI → Ascendance* in the REFramework menu. Make sure it is enabled.
 
 Alternatively, use [Fluffy Mod Manager](https://www.fluffyquack.com/) to install/uninstall the mod if you prefer it.  
-Tested with Game Ver. 1.043.00.00. The mod may or may not break with other version.
+Tested with Game Ver. 1.043.00.00 and [REFramework Nightly 01470](https://github.com/praydog/REFramework-nightly/releases/tag/nightly-01470-dc8a6f97ff939b69c6605fb3d76cbfeb9b72d0fd). The mod may or may not break with other version.
 
 ## Uninstall
 
