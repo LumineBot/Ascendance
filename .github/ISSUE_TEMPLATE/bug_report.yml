@@ -1,0 +1,38 @@
+name: Bug report
+description: Report a problem with the Ascendance backport.
+body:
+  - type: input
+    id: mod-version
+    attributes:
+      label: Ascendance version or commit hash
+    validations:
+      required: true
+
+  - type: input
+    id: reframework-version
+    attributes:
+      label: REFramework version
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the steps in order, including which weapon you used if relevant.
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
