@@ -16,6 +16,15 @@ body:
       required: true
 
   - type: checkboxes
+    id: loose-file
+    attributes:
+      label: Loose File Loader
+      description: Have you enabled Loose File Loader? (REFramework menu (`Insert` key) -> LooseFileLoader -> Enable Loose File Loader)
+      options:
+        - label: I have enabled Loose File Loader
+          required: true
+
+  - type: checkboxes
     id: uninstall
     attributes:
       label: Uninstall Other Mods
@@ -47,11 +56,19 @@ body:
       description: Describe what the beta client would do when you did the steps above.
     validations:
       required: true
-
+      
   - type: upload
     id: screenshots
     attributes:
       label: Upload screenshots or video clip
       description: If applicable, add screenshots or video clip to help explain your problem.
+    validations:
+      required: false
+
+  - type: upload
+    id: logs
+    attributes:
+      label: Upload logs and/or crash dump
+      description: Provide logs and/or crash dumps to help the investigation (such as `re2_framework_log.txt`, `reframework_faulty_files.txt`, `reframework_loose_files.txt`, and `reframework_crash.dmp`)
     validations:
       required: false
