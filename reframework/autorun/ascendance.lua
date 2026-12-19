@@ -26,6 +26,7 @@ local wp12 = require("ascendance.wp12")
 local wp13 = require("ascendance.wp13")
 local wp03 = require("ascendance.wp03")
 local wp10 = require("ascendance.wp10")
+local online = require("ascendance.online")
 local weapons = { wp00, wp01, wp02, wp04, wp05, wp06, wp07, wp08, wp09, wp11, wp12, wp13, wp03, wp10 }
 local common = require("ascendance.data.common")
 
@@ -61,6 +62,7 @@ core.guard("install", combo.install_log)
 core.guard("install", loading.install)
 core.guard("install", training.install)
 core.guard("install", hud.install)
+core.guard("install", online.install, weapons)
 
 local function preload()
     local list = { { "via.gui.GUIResource", common.hud.asset } }
@@ -221,6 +223,10 @@ re.on_pre_application_entry("LateUpdateBehavior", function()
     core.guard("late state", core.refresh, p)
     core.guard("sounds", sound.update, p, weapon.sounds)
     core.guard("late update", weapon.late, p, late_dt)
+
+    if core.cfg.online then
+        core.guard("online", online.send, p, weapon)
+    end
     core.guard("late gesture", weapon.parts.late_gesture, p)
     core.guard("sheathed gesture", weapon.parts.late_sheathed, p)
     core.guard("wing", bracer.late, p, weapon.parts.entry(p), weapon.filters)
@@ -357,6 +363,7 @@ re.on_draw_ui(function()
     choice("Reload When Drawing Weapon", "reload_on_draw", "Reload", "Do Not Reload")
     choice("Overcharge Controls", "hb_reload", "Type 1", "Type 2", "Type 3")
     choice("Cluster Bomb Controls", "cluster_bomb", "Aim", "Hold Special Attack")
+    option("Show the Great Sword moves to other players (untested)", "online")
 
     if imgui.tree_node("Bindings") then
         pad_buttons("Controller: Boost on", "pad_boost_toggle")

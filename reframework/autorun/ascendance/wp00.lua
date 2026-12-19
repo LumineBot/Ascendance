@@ -710,4 +710,17 @@ function wp00.install()
     commands.install_requests()
 end
 
+-- For online.lua. The carriers are the actions checked not to read the marked value of their sync message.
+wp00.online = {
+    bank = data.bank,
+    resource = data.resource.bank,
+    motions = data.motions,
+    actions = data.actions,
+    carrier_classes = { "cSideSlash", "cSpiritSideSlash", "cSpiritCharge", "cSpiritVerticalSlash",
+        "cSpiritVerticalSlash2", "cIdleToParryCharge", "cParryCharge", "cParrySlash", "cParrySlashForward",
+        "cParrySlashHitL", "cCloseSlash", "cCharge", "cStrongCharge", "cStrongSideSlash" },
+    pair_classes = { { "cSpiritVerticalSlash", "cSpiritVerticalSlash2" }, { "cParrySlash", "cParrySlashForward" },
+        { "cParryCharge", "cIdleToParryCharge" } },
+}
+
 return wp00
