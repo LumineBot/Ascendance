@@ -4,7 +4,7 @@ body:
   - type: input
     id: mod-version
     attributes:
-      label: Ascendance version or commit hash
+      label: Ascendance mod version or commit hash
     validations:
       required: true
 
@@ -14,6 +14,15 @@ body:
       label: REFramework version
     validations:
       required: true
+
+  - type: checkboxes
+    id: uninstall
+    attributes:
+      label: Uninstall Other Mods
+      description: Have you tried to uninstall other mods?
+      options:
+        - label: I do not have other mods installed or I have tried uninstall other mods
+          required: true
 
   - type: textarea
     id: steps
@@ -27,6 +36,7 @@ body:
     id: actual
     attributes:
       label: What happened?
+      description: Describe what happened when you do the steps above.
     validations:
       required: true
 
@@ -34,5 +44,14 @@ body:
     id: expected
     attributes:
       label: What did you expect to happen?
+      description: Describe what the beta client would do when you did the steps above.
     validations:
       required: true
+
+  - type: upload
+    id: screenshots
+    attributes:
+      label: Upload screenshots or video clip
+      description: If applicable, add screenshots or video clip to help explain your problem.
+    validations:
+      required: false
