@@ -1,8 +1,6 @@
 local core = require("ascendance.core")
 
--- Other players see which action a hunter runs, but not its motion. The moves of this mod change the motion of a base
--- game action, so without this they show as that action's own motion for everybody else. The sending copy names the
--- motion in the action's sync message, the receiving copy plays it on that hunter while the action runs.
+-- Other players get a hunter's action but not its motion, so the motion rides in the action's sync message.
 local online = {}
 
 local API = core.api {
@@ -12,8 +10,7 @@ local API = core.api {
     character = { "app.cReplicaHunterNetwork", "get_Character()" },
 }
 
--- The marked value: this mark, the version, the motion, half its start frame. Other mods use the same message with
--- marks of their own (0xB5 Great Sword Boost, 0x5E Surge Slash Combo).
+-- The marked value: mark, version, motion, half the start frame. 0xB5 and 0x5E are other mods' marks.
 local MARK, VERSION = 0xA5, 1
 local HEADER = MARK << 8 | VERSION
 local START_WAIT = 0.5 -- seconds in which the replica may still start the action that belongs to the motion
@@ -38,8 +35,7 @@ local function unpack(value)
     return value >> 8 & 0xFF, (value >> 1 & 0x7F) * 2
 end
 
--- Called after the weapon's update. The game sends the action that runs at this moment, so a motion goes out in the
--- frame its action has really started.
+-- Runs after the weapon's update, since the game sends the action that runs at that moment.
 function online.send(p, weapon)
     local w = weapons[weapon.type]
     if not w then
