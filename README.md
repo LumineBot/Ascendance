@@ -1,12 +1,21 @@
 # Ascendance backport
 
-Backports content from the *Monster Hunter Wilds: Ascendance* beta client to the base game as a
-REFramework mod.  
-Current status:
-- Boost system (gauge, Boost Bracer, HUD, sounds, effects).
-- Great Sword (Wp00) moves.
-- Long Sword (Wp03) moves.
-- Insect Glaive (Wp10) moves.
+Backports content from the *Monster Hunter Wilds: Ascendance* beta client to the base game as a REFramework mod.  
+
+## Features
+
+The following has been fully or partially backported:
+
+- Boost Bracer system.
+- All weapons new and updated moveset.
+- Quality of Life.
+- Game options.
+
+> [!NOTE]
+> Light Bowgun and Heavy Bowgun magazines and compressed ammo's availability are added by the mod based on the pattern observed in the beta client. 
+> This is because the beta client does not include such data apart from the playable weapons.
+>
+> Multiplayer is completely untested yet.
 
 ## Install
 
