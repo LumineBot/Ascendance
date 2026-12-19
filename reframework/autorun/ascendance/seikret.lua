@@ -363,7 +363,9 @@ local function walk_tick(s)
             return 0
         elseif reached and idle(s) then
             s.stage = "stand"
-            return 1
+            -- Ending 452 here lets it go on to the mount over the idle request. The beta's
+            -- cPorterOffWeaponChangeMove.doUpdate (0x14c9d5d20) also keeps running after its requests.
+            return 0
         end
 
         stop(core.player)
