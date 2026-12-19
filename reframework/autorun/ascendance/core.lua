@@ -28,6 +28,7 @@ local DEFAULTS = {
     key_boost_toggle_2 = false,
     key_boost_action = "Z",
     key_boost_action_2 = false,
+    online = false, -- sends the moves to other players, see online.lua
 }
 
 core.defaults = DEFAULTS
