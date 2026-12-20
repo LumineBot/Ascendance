@@ -1,6 +1,7 @@
 
 name: Backport request
 description: Suggest an idea of content to backport
+labels: ["backport", "triage"]
 body:
   - type: checkboxes
     id: duplicate
