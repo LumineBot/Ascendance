@@ -110,18 +110,18 @@ local function play(wp, p, d, loop)
         d.body = loop and 17 or 16
 
         return motions.set_sub(p, 1, d.bank, d.upper, {
-            speed = 3.0, moving = 1.0, observe = true, connect = p.weapon == heavy and ride_upper or ride_tree,
+            speed = 3.0, moving = 1.0, observe = true, loop = loop, connect = p.weapon == heavy and ride_upper or ride_tree,
         }) and motions.set_sub(p, 2, 21, d.body, {
-            speed = 1.0, moving = 1.0, observe = true, add = true, connect = ride_tree,
+            speed = 1.0, moving = 1.0, observe = true, loop = loop, add = true, connect = ride_tree,
         })
     end
 
     local connect = wp.data.sub_connect or {}
 
     return motions.set_sub(p, 0, d.bank, d.upper, {
-        speed = 1.0, moving = 1.0, observe = true, connect = connect[d.upper],
+        speed = 1.0, moving = 1.0, observe = true, loop = loop, connect = connect[d.upper],
     }) and motions.set_sub(p, 1, d.bank, d.upper - 1, {
-        speed = 1.0, moving = 0.0, observe = true, connect = connect[d.upper - 1],
+        speed = 1.0, moving = 0.0, observe = true, loop = loop, connect = connect[d.upper - 1],
     })
 end
 

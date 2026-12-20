@@ -269,6 +269,12 @@ function motions.set_sub(p, sub, bank, motion, o)
 
         p.hunter:call(API.activate, SUB_MOTION)
         watcher:call(API.watch_start, sub, info)
+
+        -- Direct motions have no group for the watcher to read the loop flag from (base game 0x8213bc1).
+        if o.loop then
+            watcher:get_field("_Layers"):get_element(sub):set_field("<IsLoopMotion>k__BackingField", true)
+        end
+
         customizer:call(API.custom_start, sub, custom)
     end)
 
