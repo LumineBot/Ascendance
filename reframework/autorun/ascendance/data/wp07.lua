@@ -24092,7 +24092,7 @@ return {
             curve = 0,
             to_empty = 0,
             fade_in = 0,
-            fade_out = 0,
+            fade_out = 20,
           },
         },
         {
@@ -24107,7 +24107,7 @@ return {
             curve = 0,
             to_empty = 0,
             fade_in = 0,
-            fade_out = 0,
+            fade_out = 20,
           },
         },
         {
@@ -24122,7 +24122,7 @@ return {
             curve = 0,
             to_empty = 0,
             fade_in = 0,
-            fade_out = 0,
+            fade_out = 20,
           },
         },
         {
@@ -24137,7 +24137,7 @@ return {
             curve = 0,
             to_empty = 0,
             fade_in = 0,
-            fade_out = 0,
+            fade_out = 20,
           },
         },
         {
@@ -24173,7 +24173,7 @@ return {
             curve = 0,
             to_empty = 0,
             fade_in = 0,
-            fade_out = 0,
+            fade_out = 20,
           },
         },
         {
@@ -24188,7 +24188,7 @@ return {
             curve = 0,
             to_empty = 0,
             fade_in = 0,
-            fade_out = 0,
+            fade_out = 20,
           },
         },
         {
@@ -24203,7 +24203,7 @@ return {
             curve = 0,
             to_empty = 0,
             fade_in = 0,
-            fade_out = 0,
+            fade_out = 20,
           },
         },
         {
@@ -24218,7 +24218,7 @@ return {
             curve = 0,
             to_empty = 0,
             fade_in = 0,
-            fade_out = 0,
+            fade_out = 20,
           },
         },
         {
@@ -24324,7 +24324,7 @@ return {
       frames = 10,
       mode = 1,
       curve = 0,
-      to_empty = 10,
+      to_empty = 4,
       fade_in = 0,
       fade_out = 20,
     },
@@ -24342,7 +24342,7 @@ return {
       frames = 10,
       mode = 1,
       curve = 0,
-      to_empty = 10,
+      to_empty = 4,
       fade_in = 0,
       fade_out = 20,
     },
@@ -24357,10 +24357,10 @@ return {
     },
     [5] = {
       start = 0,
-      frames = 10,
-      mode = 1,
+      frames = 0,
+      mode = 0,
       curve = 0,
-      to_empty = 10,
+      to_empty = 4,
       fade_in = 0,
       fade_out = 20,
     },

@@ -22895,7 +22895,7 @@ return {
             curve = 0,
             to_empty = 0,
             fade_in = 0,
-            fade_out = 0,
+            fade_out = 20,
           },
         },
         {
@@ -22910,7 +22910,7 @@ return {
             curve = 0,
             to_empty = 0,
             fade_in = 0,
-            fade_out = 0,
+            fade_out = 20,
           },
         },
         {
@@ -22925,7 +22925,7 @@ return {
             curve = 0,
             to_empty = 0,
             fade_in = 0,
-            fade_out = 0,
+            fade_out = 20,
           },
         },
         {
@@ -22940,7 +22940,7 @@ return {
             curve = 0,
             to_empty = 0,
             fade_in = 0,
-            fade_out = 0,
+            fade_out = 20,
           },
         },
         {
@@ -22976,7 +22976,7 @@ return {
             curve = 0,
             to_empty = 0,
             fade_in = 0,
-            fade_out = 0,
+            fade_out = 20,
           },
         },
         {
@@ -22991,7 +22991,7 @@ return {
             curve = 0,
             to_empty = 0,
             fade_in = 0,
-            fade_out = 0,
+            fade_out = 20,
           },
         },
         {
@@ -23006,7 +23006,7 @@ return {
             curve = 0,
             to_empty = 0,
             fade_in = 0,
-            fade_out = 0,
+            fade_out = 20,
           },
         },
         {
@@ -23021,7 +23021,7 @@ return {
             curve = 0,
             to_empty = 0,
             fade_in = 0,
-            fade_out = 0,
+            fade_out = 20,
           },
         },
         {

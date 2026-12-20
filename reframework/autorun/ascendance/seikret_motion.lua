@@ -257,6 +257,7 @@ local function layers(p, s, set, weapon)
             speed = set.speed,
             special = set.special[i],
             forced = set.forced,
+            gesture = true,
             connect = data.connect[data.link[id]],
         })
 

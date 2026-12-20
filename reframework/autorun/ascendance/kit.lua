@@ -1597,7 +1597,7 @@ function kit.new(wp, data, spec)
 
         for i, part in ipairs(set.layers) do
             motions.set_sub(p, i - 1, data.sheathed.bank, part.motion, { add = part.add, moving = 1.0, speed = set.speed,
-                special = part.special, forced = true, connect = part.connect })
+                special = part.special, forced = true, connect = part.connect, gesture = true })
         end
 
         wp.sheathed = {
@@ -1721,12 +1721,12 @@ function kit.new(wp, data, spec)
         local connect = data.sub_connect or {}
 
         if not motions.set_sub(p, 0, data.bank, upper,
-            { moving = 1.0, speed = 1.0, forced = true, connect = connect[upper], start = from }) then
+            { moving = 1.0, speed = 1.0, forced = true, connect = connect[upper], start = from, gesture = true }) then
             return false
         end
 
         motions.set_sub(p, 1, data.bank, upper - 1,
-            { moving = 0.0, speed = 2.0, connect = connect[upper - 1], start = from })
+            { moving = 0.0, speed = 2.0, connect = connect[upper - 1], start = from, gesture = true })
         clear_sub(p)
         core.guard("gesture posture", posture, p)
         local cue = spec.sounds[name]

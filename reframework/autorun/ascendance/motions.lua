@@ -8,6 +8,7 @@ local API = core.api {
     set_motion = { "ace.cCharacterMotionSupporter", "setMotion(System.UInt32, System.Int32)" },
     set_motion_ex = { "ace.cCharacterMotionSupporter",
         "setMotionEx(System.UInt32, ace.MOTION_SET_DETAIL, System.Int32)" },
+    motion_extend = { "ace.cCharacterMotionSupporter", "getMotionExtendFromMotionSetID(System.UInt32)" },
     customizer = { "app.HunterCharacter", "get_SubMotionWatcherCustomizer()" },
     activate = { "app.HunterCharacter",
         "activateMiniComponent_AfterAction(app.HunterDef.MINI_COMPONENT_AFTER_ACTION)" },
@@ -203,9 +204,16 @@ function motions.set_sub(p, sub, bank, motion, o)
         local linked = sdk.create_managed_array("System.UInt32", 1):add_ref()
         linked:write_dword(0x20, id) -- its only element
         local info = sdk.create_instance("app.mcSubMotionWatcher.cRegisterInfo"):add_ref()
+        local group = NO_GROUP
+
+        if o.gesture and API.motion_extend and (c.fade_out or 0) > 0 then
+            -- updateLayer matches the full group id for fades, or UInt64 -1 without a group (0x8213ff5, 0x8214468).
+            local extend = supporter:call(API.motion_extend, id)
+            group = extend and extend:get_field("_MotionGroupSetID") or -1
+        end
 
         for field, value in pairs({
-            _MotionGroupSetID = NO_GROUP,
+            _MotionGroupSetID = group,
             _LinkMotionSetIDList = linked,
             _BaseBlendRate = 1.0,
             _FadeOutFrame = c.fade_out or 0,
@@ -270,7 +278,7 @@ function motions.set_sub(p, sub, bank, motion, o)
         p.hunter:call(API.activate, SUB_MOTION)
         watcher:call(API.watch_start, sub, info)
 
-        -- Direct motions have no group for the watcher to read the loop flag from (base game 0x8213bc1).
+        -- Without a group the watcher cannot read the loop flag (base game 0x8213bc1).
         if o.loop then
             watcher:get_field("_Layers"):get_element(sub):set_field("<IsLoopMotion>k__BackingField", true)
         end
@@ -309,7 +317,7 @@ function motions.sub_over(p, sub, bank, motion)
         and p.hunter:call(API.hunter_motion):call(API.sub_over, sub) == true
 end
 
--- Ends a sub layer's motion early with a 10 frame blend to empty, if it is still that motion.
+-- Ends the motion early with its registered blend to empty.
 function motions.sub_end(p, sub, bank, motion, add)
     local layer, watcher = watched_layer(p, sub, add)
     if layer and API.watch_finish and layer:call(core.API.layer_bank) == bank and layer:call(core.API.layer_motion) == motion then
