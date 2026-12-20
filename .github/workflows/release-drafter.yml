@@ -1,5 +1,5 @@
-name: Prepare release
-run-name: Prepare release ${{ inputs.version }}
+name: Release drafter
+run-name: Release drafter ${{ inputs.version }}
 
 on:
   workflow_dispatch:
@@ -12,10 +12,10 @@ on:
 permissions:
   contents: write
 
-concurrency: prepare-release
+concurrency: release-drafter
 
 jobs:
-  prepare:
+  release-drafter:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     env:
