@@ -22,6 +22,7 @@ local DEFAULTS = {
     radial_editor = 0,
     mantle_shortcut = 0,
     target_focus = 0,
+    locale_effects = false,
     evade_input = 0, -- Evasion Input Settings for Weapons: type 1, type 2
     hint_stocks_shown = 0,
     hint_boosted_shown = 0,

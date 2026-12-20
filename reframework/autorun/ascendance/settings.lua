@@ -149,7 +149,7 @@ local function update_tab(gui, tab)
             end
 
             cur = cur + 1
-        elseif replacement and not replacement.extra and filter == KEYBOARD then
+        elseif replacement and not replacement.extra and not replacement.override and filter == KEYBOARD then
             edits[#edits + 1] = { API.insert, cur, view(replacement) }
         end
 
@@ -196,7 +196,9 @@ local function open_menu()
     reset_menu()
 
     for _, row in pairs(menu.rows) do
-        if row.key then
+        if row.override then
+            opening[row] = core.cfg[row.override]
+        elseif row.key then
             opening[row] = read(row)
         end
     end
@@ -212,10 +214,10 @@ local function update_backgrounds(page)
         local display = index >= 0 and index < count and page.rows:call(API.get, index)
         local row = display and by_address[display:get_address()]
 
-        if row and not row.native then
+        if row and (not row.native or row.override and core.cfg[row.override] ~= opening[row]) then
             local window = core.find_control(item, "PNL_ref_optionContents/s9g_window")
             if window then
-                local changed = opening[row] ~= nil and opening[row] ~= read(row)
+                local changed = row.override ~= nil or opening[row] ~= nil and opening[row] ~= read(row)
                 window:call(API.color, page.gui:get_field(changed and "_HighlightColorPreset" or "_DefaultColorPreset"))
             end
         end
@@ -308,10 +310,30 @@ local function update_help(detail)
     end
 end
 
+local function override(row, enabled, batch)
+    if row.override and core.cfg.enabled and core.cfg[row.override] ~= enabled then
+        core.cfg[row.override] = enabled
+
+        if not batch then
+            core.save_config()
+        end
+
+        return true
+    end
+end
+
 local function decide(detail, row, item)
     local index = item:call(API.index)
 
     if row.native then
+        if row.override and row.items[index + 1] then
+            if override(row, index == 2) then
+                detail:get_field("_MyOwner"):call(API.refresh, row.native)
+            end
+
+            return index < 2
+        end
+
         return row.items[index + 1] and index ~= row.extra
     end
 
@@ -337,8 +359,10 @@ local function reset_group(gui, only_tab)
     local changed = false
 
     for _, row in pairs(menu.rows) do
-        if row.scene == scene and (not category or category == row.category) and change(row, row.default) then
-            changed = true
+        if row.scene == scene and (not category or category == row.category) then
+            if override(row, false, true) or change(row, row.default) then
+                changed = true
+            end
         end
     end
 
@@ -389,6 +413,10 @@ function settings.install()
 
     sdk.hook(gui:get_method(API.reset), function(args)
         local row = by_address[sdk.to_int64(args[3])]
+        if row and row.override then
+            core.guard("settings reset", override, row, false)
+        end
+
         if row and not row.native then
             if change(row, row.default) then
                 core.guard("settings reset", core.save_config)
@@ -411,7 +439,9 @@ function settings.install()
 
     sdk.hook(display:get_method(API.value), function(args)
         local row = by_address[sdk.to_int64(args[2])]
-        if row and not row.native then
+        if row and row.override and core.cfg.enabled and core.cfg[row.override] then
+            args[3] = sdk.to_ptr(2)
+        elseif row and not row.native then
             args[3] = sdk.to_ptr(read(row))
         end
     end)

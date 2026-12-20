@@ -3,6 +3,14 @@ local menu = require("ascendance.data.settings")
 local effects = {}
 
 local API = core.api {
+    option = { "app.OptionUtil", "getOptionValue(app.Option.ID)" },
+    buff = { "app.cHunterEffect", "updateBuffEffect(app.HunterCharacter)" },
+    skill = { "app.cHunterSkill", "updateEffect(app.HunterCharacter)" },
+    extract = { "app.cHunterWp10Handling", "playExtractEffect(app.EffectID_Common.ID)" },
+    weapon_owner = { "app.cHunterWeaponHandlingBase", "get_Hunter()" },
+    otomo = { "app.cOtomoConditionEffectController", "update(System.Single)" },
+    otomo_hidden = { "app.cOtomoConditionEffectController", "isDrawOffBuffEffectState()" },
+    owner = { "app.OtomoAccessor", "get_OwnerHunterCharacter()" },
     system_log = { "app.ChatManager", "pushBackSystemLog(app.ChatDef.SystemMessage, System.Boolean)" },
     log_id = { "app.ChatDef.MessageElement", "get_ChatLogId()" },
     director = { "app.MissionManager", "get_QuestDirector()" },
@@ -62,7 +70,68 @@ local function hide_pendant(charm)
     end
 end
 
+local SKILL_EFFECT = core.enum("app.Option.ID", "SKILL_EFFECT")
+local visibility
+
+local function effect_option(method, args)
+    local hunter
+
+    if method == API.extract then
+        hunter = sdk.to_managed_object(args[2]):call(API.weapon_owner)
+    elseif method == API.otomo or method == API.otomo_hidden then
+        local manager = sdk.to_managed_object(args[2]):get_field("_ConditionManager")
+        local access = manager and manager:get_field("_Access")
+        hunter = access and access:call(API.owner)
+    else
+        hunter = sdk.to_managed_object(args[3])
+    end
+
+    if hunter and hunter:call(API.area) then
+        return hunter:call(API.in_town) and 1 or 0
+    end
+end
+
+-- Scope the native show/hide value to the hunter whose effects are being updated.
+local function effect_hook(type_name, method)
+    sdk.hook(sdk.find_type_definition(type_name):get_method(method), function(args)
+        if core.cfg.enabled and core.cfg.locale_effects then
+            local storage = thread.get_hook_storage()
+            storage.previous = visibility
+            storage.active = true
+            visibility = core.guard("skill effects", effect_option, method, args)
+        end
+    end, function(ret)
+
+        local storage = thread.get_hook_storage()
+        if storage.active then
+            visibility = storage.previous
+        end
+
+        return ret
+    end)
+end
+
+local function install_effects()
+    effect_hook("app.cHunterEffect", API.buff)
+    effect_hook("app.cHunterSkill", API.skill)
+    effect_hook("app.cHunterWp10Handling", API.extract)
+    effect_hook("app.cOtomoConditionEffectController", API.otomo)
+    effect_hook("app.cOtomoConditionEffectController", API.otomo_hidden)
+
+    sdk.hook(sdk.find_type_definition("app.OptionUtil"):get_method(API.option), function(args)
+        if visibility and sdk.to_int64(args[2]) & 0xFFFFFFFF == SKILL_EFFECT then
+            thread.get_hook_storage().value = visibility
+        end
+    end, function(ret)
+
+        local value = visibility and thread.get_hook_storage().value
+        return value and sdk.to_ptr(value) or ret
+    end)
+end
+
 function effects.install(available)
+    install_effects()
+
     if API.charm_update and API.hunter and API.mesh and API.holder and API.master and API.area and API.in_town and API.hide then
         sdk.hook(sdk.find_type_definition("app.WeaponCharm"):get_method(API.charm_update), function(args)
             if core.cfg and core.cfg.enabled and core.cfg.other_player_pendants == 1 then
