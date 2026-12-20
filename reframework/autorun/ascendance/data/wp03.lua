@@ -1512,16 +1512,6 @@ return {
           unless = nil,
         },
       },
-      effect_sounds = {
-        {
-          frame = 40.0,
-          to = 57.0,
-          trigger = 2236386747,
-          stop = nil,
-          when = nil,
-          unless = nil,
-        },
-      },
     },
     [22] = {
       name = "wpEX03_00_022",
@@ -1631,14 +1621,6 @@ return {
         },
       },
       effect_sounds = {
-        {
-          frame = 14.0,
-          to = 84.0,
-          trigger = 2236386747,
-          stop = nil,
-          when = nil,
-          unless = nil,
-        },
         {
           frame = 92.0,
           to = 102.0,
