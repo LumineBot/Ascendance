@@ -12,6 +12,9 @@ local data = require("ascendance.data.wp08")
 
 local API = core.api {
     update = { "app.cHunterWp08Handling", "doUpdate()" },
+    bank = { "via.motion.Motion", "findMotionBank(System.UInt32)" },
+    list = { "via.motion.MotionBank", "get_MotionList()" },
+    set_list = { "via.motion.MotionBank", "set_MotionList(via.motion.MotionListBaseResourceHolder)" },
     combo = { "app.user_data.cActionGuideDataSetting", "get_ActionGuideData_Wp08Cobmo()" },
     mode = { "app.cHunterWp08Handling", "get_Mode()" },
     awake = { "app.cHunterWp08Handling", "get_IsSwordAwaken()" },
@@ -152,7 +155,29 @@ function wp.can_trigger(p, s)
     return not s.name and passive[s.class]
 end
 
+local original
+
+-- get_MotionList (0xc901ef0) creates a new holder on each call.
+local function main_list(p, expected)
+    local bank = p.motion:call(API.bank, data.main_bank)
+    local list = bank and bank:call(API.list)
+    local path = list and list:call("get_ResourcePath")
+    if path and path:lower() == expected:lower() then
+        return bank, list
+    end
+end
+
+local function replace_main(p)
+    local bank, list = main_list(p, "Motion/Player/Weapon/Wp08/wp08_00/wp08_00.motlist")
+    local replacement = bank and core.resource("via.motion.MotionListResource", data.resource.main)
+    if replacement then
+        original = list:add_ref()
+        bank:call(API.set_list, replacement)
+    end
+end
+
 function wp.before_inputs(p)
+    core.guard("Switch Axe motions", replace_main, p)
     driver.before_inputs(wp, p)
 end
 
@@ -163,6 +188,11 @@ end
 
 function wp.enter(p, s, old)
     s.from_trigger = old and old.triggered
+
+    -- beginActionStartTurn reads the previous action's turn type at 0x87471a0.
+    if old and dodge[old.class] and not old.name and old.class ~= s.class then
+        wp.replace(s, wp.action(p, old.class):get_field("_StartTurnInfo"), "_StartTurnType", 0)
+    end
 
     if s.class == "cSwordAimSlashFinish" then
         s.aim_finish = wp.action(p, "cSwordAimSlashFinish")
@@ -314,8 +344,19 @@ end
 local function ordinary(p, s)
     local class = s.class
     if class == "cAxeDempsey" or class == "cAxeDempseyEnd" then
-        if wp.input(p, "ATTACK_00_01", "AXE_U_SLASH") then
-            return wp.parts.ask_for(p, "cAxeUSlash", below)
+        local ready = wp.input(p, "ATTACK_00_01", "AXE_U_SLASH")
+        if not ready and not wp.kept.ATTACK_00_01 and core.command(p, "ATTACK_00_01") then
+            local _, cancel = wp.tracks(p)
+            ready = wp.parts.open(p, cancel, "AXE_U_SLASH")
+            if not ready and wp.parts.pre_open(p, cancel, "AXE_U_SLASH") then
+                wp.kept.ATTACK_00_01 = { section = 1, done = true }
+            end
+        end
+
+        -- The base game lacks the pair row that masks the earlier single-button window (0x54cc9ac).
+        if ready or wp.kept.ATTACK_00_01 then
+            kit.pair_hides()
+            return ready and wp.parts.ask_for(p, "cAxeUSlash", below)
         end
 
         local target = class == "cAxeDempseyEnd" and axe_slash(p)
@@ -388,6 +429,14 @@ function wp.guide(p, s)
 end
 
 function wp.reset(p)
+    if original and p and core.same(p.motion, wp.motion_component) then
+        local bank = main_list(p, data.resource.main)
+        if bank then
+            bank:call(API.set_list, original)
+        end
+    end
+
+    original = nil
     wp.reinforce = false
     phial.reset()
 end

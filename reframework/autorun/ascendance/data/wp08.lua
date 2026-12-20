@@ -22175,6 +22175,7 @@ return {
   },
   resource = {
     bank = "Ascendance/Player/Wp08/wp08_ascendance.motbank",
+    main = "Ascendance/Player/Wp08/wp08_00.motlist",
   },
   sheathed = {
     boost_on = {

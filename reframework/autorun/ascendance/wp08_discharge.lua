@@ -7,6 +7,8 @@ local data = require("ascendance.data.wp08")
 local discharge = {}
 
 local API = core.api {
+    request = { "app.cHunterContext", "get_CameraRequest()" },
+    rotate = { "app.cHunterCameraRequest", "requestLStickRotate(app.CAMERA_LSTICK_ROTATION_RATE)" },
     enemy = { "app.cHunterWp08Handling", "get_DischargeConstEmUniqueIndex()" },
     occupied = { "app.cHunterWp08Handling", "checkOtherPlayerConstSamePos(System.Boolean)" },
     find = { "app.EnemyManager", "findEnemy_UniqueIndex(System.Int32)" },
@@ -101,6 +103,10 @@ function discharge.enter(wp, p, s, old)
             wp.replace(s, param, "_GravityRate", jump.GravityRate)
         elseif s.class == "cSwordDischargeConst" then
             s.enemy = p.handling:call(API.enemy)
+            -- cSwordDischargeConst.doUpdate (0x9055222).
+            s.rotation = ValueType.new(sdk.find_type_definition("app.CAMERA_LSTICK_ROTATION_RATE"))
+            s.rotation:set_field("Base", 1.0)
+            s.rotation:set_field("Vertical", 1.0)
         elseif s.class == release and old
             and (old.class == "cSwordDischargeStabFinish" or old.class == "cSwordDischargeStabAimFinish") then
             -- cSwordDischargeSwitchFinishStart._BlastToChargeTime (0x60c61d3, 0x60c6461).
@@ -198,7 +204,9 @@ local function thrust(wp, p, s)
 end
 
 function discharge.step(wp, p, s)
-    if s.name == ambush then
+    if s.rotation then
+        p.hunter:call(core.API.hunter_context):call(API.request):call(API.rotate, s.rotation)
+    elseif s.name == ambush then
         boost.hold(500)
         wp.flag(p, keep)
 

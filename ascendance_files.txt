@@ -300,6 +300,7 @@
   natives/STM/Ascendance/Player/Wp05/wp05_ascendance.motbank.4
   natives/STM/Ascendance/Player/Wp06/wp06_ascendance.motbank.4
   natives/STM/Ascendance/Player/Wp07/wp07_ascendance.motbank.4
+  natives/STM/Ascendance/Player/Wp08/wp08_00.motlist.992
   natives/STM/Ascendance/Player/Wp08/wp08_ascendance.motbank.4
   natives/STM/Ascendance/Player/Wp09/wp09_ascendance.motbank.4
   natives/STM/Ascendance/Player/Wp10/wp10_ascendance.motbank.4
@@ -1019,7 +1020,6 @@
   natives/STM/Motion/Player/Weapon/Wp07/wpEX07_00/wpEX07_00_mct.user.3
   natives/STM/Motion/Player/Weapon/Wp07/wpEX07_00/wpEX07_00_mex.user.3
 * natives/STM/Motion/Player/Weapon/Wp08/wp08.motbank.4
-* natives/STM/Motion/Player/Weapon/Wp08/wp08_00/wp08_00.motlist.992
 * natives/STM/Motion/Player/Weapon/Wp08/wp08_00/wp08_00_mct.user.3
 * natives/STM/Motion/Player/Weapon/Wp08/wp08_mcb.user.3
 * natives/STM/Motion/Player/Weapon/Wp08/wp08_meb.user.3
