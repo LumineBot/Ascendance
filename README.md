@@ -4,7 +4,7 @@ Backports content from the *Monster Hunter Wilds: Ascendance* beta client to the
 
 > [!IMPORTANT]
 > This mod is still heavily work in progress and may contains bug.  
-> Please check the [existing open issues](https://github.com/LumineBot/Ascendance-Backport/issues?q=is%3Aissue+state%3Aopen) before [filing a bug report](https://github.com/LumineBot/Ascendance-Backport/issues/new?template=bug_report.yml).
+> Please check the [existing open issues](https://github.com/LumineBot/Ascendance-Backport/issues?q=is%3Aissue+state%3Aopen) before [filing a bug report](https://github.com/LumineBot/Ascendance-Backport/issues/new?template=1_bug_report.yml).
 
 ## Features
 
