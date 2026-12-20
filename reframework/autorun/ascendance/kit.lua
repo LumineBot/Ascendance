@@ -5,6 +5,8 @@ local bracer = require("ascendance.bracer")
 local sound = require("ascendance.sound")
 
 local common = require("ascendance.data.common")
+local slider_delays = require("ascendance.data.settings").delays
+local controls = require("ascendance.settings_controls")
 
 -- current: the parts of the weapon in hand (kit.new), actions: how many actions the hunter has started, run: what is to
 -- run once this frame's commands are known
@@ -2129,7 +2131,18 @@ end
 
 -- Right after updateItemSlider, like applyButtonMaskForCharacter (beta 0x17c160).
 local function mask_commands(controller)
-    if masked.on and is_ours(controller) then
+    local speed = core.cfg.radial_speed
+    local delay = type(speed) == "number" and speed > 0 and slider_delays[speed + 1]
+    if not (delay or masked.on) or not is_ours(controller) then
+        return
+    end
+
+    -- updateItemSlider resets the timer only while released (beta 0x17c3d5).
+    if delay and controller:get_field("_ItemSliderOpenTimer") >= slider_delays[1] then
+        controller:set_field("_ItemSliderOpenTimer", delay)
+    end
+
+    if masked.on then
         reset_commands(controller, MASKED)
     end
 end
@@ -2562,7 +2575,11 @@ function kit.install()
                 if skipped then
                     return sdk.PreHookResult.SKIP_ORIGINAL
                 end
+
+                controls.mask_mantle(args[3])
             end, function(retval)
+
+                controls.restore_mantle()
 
                 if skipped then
                     return sdk.to_ptr(0)
@@ -2601,7 +2618,10 @@ function kit.install()
                 local p = core.player
                 ours = p and kit.current and core.cfg.enabled and not kit.not_ours(p, args[3])
                     and sdk.to_managed_object(args[2]):get_type_definition():is_a("app.btable.PlCommand.cNotUseItemJudge")
+                controls.mask_mantle(args[3])
             end, function(retval)
+
+                controls.restore_mantle()
 
                 if ours and sdk.to_int64(retval) & 0xFFFFFFFF == EAT_MEAT then
                     return sdk.to_ptr(TABLET)

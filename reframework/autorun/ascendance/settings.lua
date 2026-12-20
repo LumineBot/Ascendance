@@ -367,6 +367,10 @@ function settings.install()
         require("ascendance.settings_effects").install(available)
     end)
 
+    core.guard("settings controls", function()
+        require("ascendance.settings_controls").install()
+    end)
+
     for id, row in pairs(menu.rows) do
         if row.key and core.defaults[row.key] == nil and not available[id] then
             row.key = nil
