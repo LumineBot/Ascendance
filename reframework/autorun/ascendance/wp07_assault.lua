@@ -17,8 +17,13 @@ local sweep = "cBoostDoubleSwing"
 
 local API = core.api {
     swing = { "app.cWpAttackActionBase", "doUpdate()" },
+    landing = { "app.PlayerCommonAction.cHunterActionSingleMotionBase", "doUpdate()" },
+    motion = { "app.HunterCharacter", "get_HunterMot()" },
+    basic = { "app.HunterCharacter.cMotionSupporter", "get_BaseBasicMotionSeq()" },
+    trigger = { "app.motion_track.HunterBasic", "get_ActionTrg1()" },
     turn = { "app.HunterCharacter",
         "startAngleYRotator(System.Single, System.Single, app.mcAngleYRotator.SET_TYPE, via.curve.EaseType, System.Boolean)" },
+    aim = { "app.cHunterActionArg", "get_IsAim()" },
     moving = { "app.cHunterActionArg", "get_IsEnableStartInputWorldDir()" },
     input = { "app.cHunterActionArg", "get_StartInputWorldDir()" },
     parry = { "app.cHunterWeaponHandlingBase", "get_ParryState()" },
@@ -84,7 +89,7 @@ end
 -- cBoostActionFinishStab 0x5fe67e6, cBoostActionFinishParryJumpAttack 0x78845f6.
 local function turn(p, limit, seconds)
     local arg = p.hunter:call(core.API.hunter_context):call(core.API.action_arg)
-    if arg:call(API.moving) then
+    if not arg:call(API.aim) and arg:call(API.moving) then
         local angle = kit.angle_to(p, arg:call(API.input))
         p.hunter:call(API.turn, math.max(-limit, math.min(limit, angle)), seconds, 0, cubic, false)
     end
@@ -125,36 +130,28 @@ local function offset(wp, p, s)
     end
 end
 
-local function diving(wp, p, s)
-    wp.short(p)
-    p.hunter:call(API.flag, disable_press)
-
+-- cBoostActionFinishParryJumpAttack.doUpdate (0x7884850) checks for landing before motion end.
+local function diving(wp, p, s, ended)
     if s.fresh then
-        weapon.jump(p, s.move.FloatJumpParam, nil, true)
+        weapon.jump(p, s.move.FloatJumpParam)
         turn(p, 91.0, 0.5)
-        return
-    end
-
-    if s.motion == 18 then
-        return
     end
 
     if weapon.landed(p) then
         wp.play(p, s, 18)
-        return
-    end
-
-    if s.motion == 16 then
-        if wp.fired(p, s, "ActionTrg1") then
+    else
+        if s.motion == 16 and p.hunter:call(API.motion):call(API.basic):call(API.trigger) then
             weapon.jump(p, s.move.DiveJumpParam)
         end
 
-        if motions.over(p) then
+        p.hunter:call(wp.api.fly)
+
+        if s.motion == 16 and ended then
             wp.play(p, s, 17)
         end
     end
 
-    p.hunter:call(wp.api.fly)
+    return true
 end
 
 -- cBoostDoubleSwing.doUpdate (0xa90f719) starts the second swing before execAction records END.
@@ -164,23 +161,31 @@ local function second_swing(wp, p, s)
 end
 
 function assault.hooks(wp)
-    sdk.hook(sdk.find_type_definition("app.cWpAttackActionBase"):get_method(API.swing), function(args)
+    local function before(args)
         local s = wp.state
-        if s and s.name == sweep and s.motion == 60 and core.same(s.action, sdk.to_managed_object(args[2])) then
-            thread.get_hook_storage().sweep = s
+        if s and (s.name == sweep and s.motion == 60 or s.name == dive and s.motion ~= 18)
+            and core.same(s.action, sdk.to_managed_object(args[2])) then
+            thread.get_hook_storage().assault = s
         end
-    end, function(result)
+    end
 
+    local function after(result)
         local s = wp.state
-        if s and s.name == sweep and sdk.to_int64(result) == finished and thread.get_hook_storage().sweep == s then
+        if s and thread.get_hook_storage().assault == s then
             local p = wp.player()
-            if p and core.guard("Double Wide Sweep", second_swing, wp, p, s) then
+            local ended = sdk.to_int64(result) == finished
+            if p and s.name == dive and s.motion ~= 18 and core.guard("Assault Dive", diving, wp, p, s, ended) then
+                return sdk.to_ptr(ongoing)
+            elseif p and s.name == sweep and ended and core.guard("Double Wide Sweep", second_swing, wp, p, s) then
                 return sdk.to_ptr(ongoing)
             end
         end
 
         return result
-    end)
+    end
+
+    sdk.hook(sdk.find_type_definition("app.cWpAttackActionBase"):get_method(API.swing), before, after)
+    sdk.hook(sdk.find_type_definition("app.PlayerCommonAction.cHunterActionSingleMotionBase"):get_method(API.landing), before, after)
 end
 
 function assault.step(wp, p, s)
@@ -222,7 +227,8 @@ function assault.step(wp, p, s)
     elseif name == dive then
         boost.hold(0)
         kit.armor(p)
-        diving(wp, p, s)
+        wp.short(p)
+        p.hunter:call(API.flag, disable_press)
     end
 end
 
@@ -307,6 +313,11 @@ function assault.redirect(wp, p, s, target, category)
         return false
     elseif name == rush or name == windup or name == jump or name == dive and s.motion ~= 18 then
         return category == 2 or target == "cFall" or target == "cIdle" or target == "cMove"
+    elseif name == dive and target == "cPileStab" then
+        local _, cancel = wp.tracks(p)
+        if wp.parts.open(p, cancel, "BOOST_RUSH_PJ_PILE_SHOOT") then
+            return wp.start(p, "cPileShoot", wp.priority, { motion = 62 })
+        end
     elseif name == stab then
         return category == 2
     end
