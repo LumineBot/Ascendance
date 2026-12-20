@@ -1,6 +1,7 @@
 local core = require("ascendance.core")
 local hud = require("ascendance.hud")
 local seikret = require("ascendance.data.seikret")
+local skill = require("ascendance.skill_notice")
 local spec = seikret.notice
 local notice = {}
 
@@ -44,6 +45,7 @@ local owner, ride, reserve
 
 local function dispose()
     local object = screen.object
+    skill.reset(screen)
     screen = {}
 
     if object and object:call(API.valid) then
@@ -52,7 +54,7 @@ local function dispose()
 end
 
 function notice.reset()
-    if not owner and not ride and not screen.object then
+    if not owner and not ride and not screen.object and not skill.pending(screen) then
         return
     end
 
@@ -110,10 +112,11 @@ function notice.swapped(hunter)
         return
     end
 
-    if not core.same(owner, hunter) then
+    if owner and not core.same(owner, hunter) then
         notice.reset()
-        owner = hunter
     end
+
+    owner = hunter
 
     reserve = not reserve
     local mode = core.cfg.weapon_switch_notice
@@ -174,7 +177,8 @@ local function ready(dt)
         local view = screen.gui:call(API.view)
         screen.scale = core.find_control(view, "RootWindow/PNL_All/PNL_Scale")
         screen.panel = core.find_control(screen.scale, "PNL_Pat00")
-        core.find_control(screen.scale, "PNL_Pat01"):call(API.hidden, true)
+        screen.template = core.find_control(screen.scale, "PNL_Pat01")
+        screen.template:call(API.hidden, true)
         screen.panel:call(API.play, "HIDDEN")
     end
 
@@ -189,7 +193,11 @@ local function display(dt)
 
     local panel = screen.panel
     local state = panel:call(API.state)
-    if screen.active and state == "HIDDEN" then
+
+    if screen.active and core.cfg.weapon_switch_notice ~= 0 then
+        panel:call(API.play, "HIDDEN")
+        screen.active = false
+    elseif screen.active and state == "HIDDEN" then
         screen.active = false
     end
 
@@ -213,7 +221,8 @@ local function display(dt)
         screen.size = hud.scale_panel(screen.scale, size)
     end
 
-    local draw = screen.active and hud.visible()
+    local logs = skill.update(screen, dt)
+    local draw = (screen.active or logs) and hud.visible()
     if screen.drawn ~= draw then
         screen.object:call(API.draw, draw)
         screen.drawn = draw
@@ -224,14 +233,21 @@ function notice.update(p)
     if owner and not core.same(owner, p.hunter) then
         notice.reset()
     elseif screen.object and not screen.object:call(API.valid) then
+        skill.reset(screen)
         screen = {}
     end
 
-    if not screen.active and not queue[1] then
+    if not screen.active and not queue[1] and not skill.pending(screen) then
         return
     end
 
-    if core.cfg.floating_text_size == HIDDEN or core.cfg.weapon_switch_notice ~= 0 then
+    owner = p.hunter
+
+    if core.cfg.weapon_switch_notice ~= 0 then
+        queue = {}
+    end
+
+    if core.cfg.floating_text_size == HIDDEN or core.cfg.weapon_switch_notice ~= 0 and not skill.pending(screen) then
         queue = {}
         dispose()
     else
@@ -239,7 +255,7 @@ function notice.update(p)
         if not ok then
             queue = {}
             dispose()
-            core.fail("weapon change display", err)
+            core.fail("floating text", err)
         end
     end
 end
@@ -263,6 +279,8 @@ end
 
 -- Mounted exchanges notify on RESTORE or an earlier deformed exit (beta 0xa1a6a06, 0xa1a6ba4).
 function notice.install()
+    core.guard("skill notifications", skill.install)
+
     local td = sdk.find_type_definition("app.PlayerCommonSubAction.cPorterRideWeaponChange")
     sdk.hook(td:get_method(API.enter), function(args)
         thread.get_hook_storage().enter = sdk.to_managed_object(args[2])

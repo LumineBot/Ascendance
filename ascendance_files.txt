@@ -2171,6 +2171,7 @@
   reframework/autorun/ascendance/settings_effects.lua
   reframework/autorun/ascendance/shell.lua
   reframework/autorun/ascendance/shield.lua
+  reframework/autorun/ascendance/skill_notice.lua
   reframework/autorun/ascendance/sound.lua
   reframework/autorun/ascendance/status.lua
   reframework/autorun/ascendance/training.lua
