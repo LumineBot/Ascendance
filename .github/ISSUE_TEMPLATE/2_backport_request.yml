@@ -1,7 +1,6 @@
 
 name: Backport request
 about: Suggest an idea of content to backport
-title: ''
 body:
   - type: checkboxes
     id: duplicate
