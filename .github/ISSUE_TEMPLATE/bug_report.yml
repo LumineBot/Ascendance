@@ -1,6 +1,15 @@
 name: Bug report
 description: Report a problem with the Ascendance backport.
 body:
+  - type: checkboxes
+    id: duplicate
+    attributes:
+      label: Check on the [existing open issues](https://github.com/LumineBot/Ascendance-Backport/issues?q=is%3Aissue+state%3Aopen)
+      description: Have you check if the bug has been reported already?
+      options:
+        - label: I didn't found existing bug report for my issue
+          required: true
+
   - type: input
     id: mod-version
     attributes:
