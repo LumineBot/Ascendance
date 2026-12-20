@@ -11,6 +11,7 @@ local data = require("ascendance.data.wp01")
 
 local API = core.api {
     update = { "app.cHunterWp01Handling", "doUpdate()" },
+    chop = { "app.Wp01Action.cFinishSlash", "doUpdate()" },
     charge_master = { "app.cHunterWp01Handling", "isSkill_048_ValidAttack(app.HitInfo, System.Boolean)" },
     combo = { "app.user_data.cActionGuideDataSetting", "get_ActionGuideData_Wp01Cobmo()" },
     hit = { "app.cHunterWeaponHandlingBase", "get_IsHitAttackToEnemy()" },
@@ -83,7 +84,10 @@ function wp.prepare(p, s)
 end
 
 function wp.enter(p, s, old)
-    s.spin_finish = s.class == "cFinishSlash" and old and old.name == "cBoostSpinSlash2"
+    if s.class == "cFinishSlash_2" and old and old.name == "cBoostSpinSlash2" then
+        s.spin_finish = wp.action(p, s.class)
+    end
+
     s.perfect = after_guard[s.class] or s.class == "cFinishSlash" and old and old.perfect
 
     if s.name == "cBoostAction" then
@@ -260,7 +264,7 @@ function wp.commands(p, s)
         if wp.input(p, "ATTACK_00_DELAY", "ATTACK_00_COMBO") then
             return parts.ask_for(p, "cSlash1", before_all)
         elseif wp.input(p, "ATTACK_00_01", "FINISH_SLASH") then
-            return parts.ask_for(p, "cFinishSlash", before_all)
+            return parts.ask_for(p, "cFinishSlash_2", before_all)
         end
     elseif s.whirlwind then
         local action = wp.action(p, s.class)
@@ -290,7 +294,18 @@ function wp.redirect(p, s, target, category, index)
         return parts.ask_for(p, "cSlash1", before_all)
     end
 
-    if target == "cSpinSlash2" or target == "cSpinSlash" and s.perfect then
+    -- Both Charged Chop rows after boosted Spinning Reaper use {2,8} (0x5bf32a6, 0xbd9e8a).
+    if s.name == "cBoostSpinSlash2" and (target == "cFinishSlash" or target == "cSpinSlash") then
+        return parts.ask_for(p, "cFinishSlash_2", before_all)
+    end
+
+    -- Wp01_Pack.table_0dfa98a7 checks the held finisher before Spinning Reaper.
+    local landing = s.class == "cFallBashLand"
+    if landing and target == "cFinishSlash" and parts.boost_row() then
+        return parts.ask_for(p, "cFinishSlashComboLast", before_all)
+    end
+
+    if target == "cSpinSlash2" or target == "cSpinSlash" and (s.perfect or landing) then
         if parts.boost_row() and wp.row(p, "cBoostSpinSlash2") then
             return wp.start(p, "cBoostSpinSlash2", before_all)
         end
@@ -339,6 +354,14 @@ end
 
 function wp.hooks()
     shield.reactions(wp)
+
+    -- cFinishSlash.doEnter (0x5f7ee47) marks the finisher after cBoostSpinSlash2.
+    sdk.hook(sdk.find_type_definition("app.Wp01Action.cFinishSlash"):get_method(API.chop), function(args)
+        local s = wp.state
+        if s and s.spin_finish and s.fresh and wp.player() and core.same(s.spin_finish, sdk.to_managed_object(args[2])) then
+            core.guard("Charged Chop", wp.replace, s, s.spin_finish, "_IsComboLast", true)
+        end
+    end)
 
     -- cHunterWp01Handling.createFinishSlashShell (0x5fb8700).
     sdk.hook(sdk.find_type_definition("app.Weapon"):get_method(API.shell), function(args)
