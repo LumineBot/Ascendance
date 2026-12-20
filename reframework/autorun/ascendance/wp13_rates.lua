@@ -1,5 +1,6 @@
 local core = require("ascendance.core")
 local weapon = require("ascendance.weapon")
+local bowgun = require("ascendance.wp_gun")
 local param = require("ascendance.data.wp13").param
 local rates = {}
 local dragon = core.enum("app.WeaponGunDef.SHELL_TYPE", "DRAGON")
@@ -17,6 +18,8 @@ local API = core.api {
     mark = { "app.cHunterActionArg", "setMarkedValue(System.Int32, System.Int32)" },
     shot = { "app.Wp13SubAction.cShootBase", "doEnter()" },
     rapid_shot = { "app.Wp13SubAction.cShootRapidBase", "doEnter()" },
+    step = { "app.Wp13Action.cShootStepDodgeBase", "doEnter()" },
+    step_exit = { "app.Wp13Action.cShootStepDodgeBase", "doExit()" },
     chaser = { "app.Wp13Action.cShootNormalVariableBase", "doEnter()" },
     rapid_chaser = { "app.Wp13Action.cShootRapidVariableBase", "doEnter()" },
     burst = { "app.Wp13Action.cShootRapidVariableBase", "doUpdate()" },
@@ -96,6 +99,22 @@ function rates.chaser(wp, p)
         and p.handling:call(wp.api.selected) == dragon
 end
 
+-- cShootStepDodgeBase saves the charge for Chaser Shot and clears it on exit (0x6046f9a, 0x5f1ce31).
+local function step(wp, p)
+    local d = wp.dragon
+    local full = d and d.full and not d.riding and core.same(d.handling, p.handling)
+        and p.handling:call(wp.api.selected) == dragon
+    bowgun.stop_charge(wp, p)
+    wp.dragon_fired = nil
+    wp.charged_step = full
+    wp.charged_chaser = full and p.handling:get_address() or nil
+    return full
+end
+
+local function step_exit(wp)
+    wp.charged_step = nil
+end
+
 local function intervals(_, action)
     action:set_field("_MaxIntervalTime", charged.RapidShootInterval)
     action:set_field("_MaxIntervalEndTime", charged.RapidShootEndInterval)
@@ -117,9 +136,13 @@ end
 function rates.install(wp)
     local costs = {}
 
+    function wp.step_recoil(context)
+        return costs[sdk.to_int64(context)] == step
+    end
+
     local function hook(class, method, check, apply)
         sdk.hook(sdk.find_type_definition(class):get_method(method), function(args)
-            if not (wp.dragon_fired or wp.charged_chaser or next(costs)) then
+            if not (wp.dragon_fired or wp.charged_chaser or wp.charged_step or check == step and wp.dragon or next(costs)) then
                 return
             end
 
@@ -129,7 +152,7 @@ function rates.install(wp)
                 and core.guard("Dragon Ammo", check, wp, p, action)
             local context, scope = sdk.to_int64(args[1]), thread.get_hook_storage()
             scope.context, scope.previous = context, costs[context]
-            costs[context] = local_charge or nil
+            costs[context] = local_charge and check or nil
 
             if local_charge and apply then
                 scope.player, scope.action = p, action
@@ -151,6 +174,8 @@ function rates.install(wp)
 
     hook("app.Wp13SubAction.cShootBase", API.shot, assign)
     hook("app.Wp13SubAction.cShootRapidBase", API.rapid_shot, assign, intervals)
+    hook("app.Wp13Action.cShootStepDodgeBase", API.step, step)
+    hook("app.Wp13Action.cShootStepDodgeBase", API.step_exit, step_exit)
     hook("app.Wp13Action.cShootNormalVariableBase", API.chaser, rates.chaser, volley)
     hook("app.Wp13Action.cShootRapidVariableBase", API.rapid_chaser, rates.chaser, volley)
     hook("app.Wp13Action.cShootRapidVariableBase", API.burst, rates.chaser)

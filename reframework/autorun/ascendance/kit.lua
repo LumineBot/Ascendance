@@ -276,7 +276,8 @@ end
 local weapon_indexes = {}
 
 function kit.game_window(p, name, owner)
-    local index = weapon_indexes[name]
+    local key = owner and owner .. "." .. name or name
+    local index = weapon_indexes[key]
 
     if not index then
         local constant = sdk.find_type_definition(owner or "app.motion_track.WpCancelBase"):get_field(name):get_data(nil)
@@ -286,7 +287,7 @@ function kit.game_window(p, name, owner)
             index:set_field(field, constant:get_field(field))
         end
 
-        weapon_indexes[name] = index
+        weapon_indexes[key] = index
     end
 
     return p.hunter:call(API.cancel_pre, index) == true, p.hunter:call(API.cancel_open, index, false) == true

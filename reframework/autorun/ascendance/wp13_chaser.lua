@@ -200,7 +200,7 @@ end
 function chaser.reset(wp)
     wp.chain, wp.blinks = 0, 0
     wp.upper, wp.variable, wp.burst, wp.upper_chaser = nil, nil, nil, nil
-    wp.charged_chaser = nil
+    wp.charged_chaser, wp.charged_step = nil, nil
     wp.blink_input = nil
 end
 
@@ -239,6 +239,8 @@ local function variable_command(wp, p, s)
         return ammo and ammo:call(API.loaded) > 0
     end
 end
+
+chaser.variable_command = variable_command
 
 -- cWp13CheckRapidShotBoostFullBodyShoot (0xfbbff7, 0xfbc011)
 local function block_switch(wp, p, s, work)
@@ -466,7 +468,7 @@ function chaser.enter(wp, p, s, old)
         wp.chain, wp.blinks, wp.variable = 0, 0, nil
     end
 
-    if s.just or s.burst or s.dodge or s.name and not s.blink then
+    if not wp.charged_step and (s.just or s.burst or s.dodge or s.name and not s.blink) then
         wp.charged_chaser = nil
     end
 end
@@ -559,7 +561,8 @@ function chaser.step(wp, p, s)
     end
 
     if wp.charged_chaser and (p.hurt or not p.drawn or not rates.chaser(wp, p)
-        or not (s.blink or s.variable or s.class == "cAddShootStart" or wp.dragon_fired and wp.upper == wp.dragon_fired.id)) then
+        or not (wp.charged_step or s.blink or s.variable or s.class == "cAddShootStart"
+            or wp.dragon_fired and wp.upper == wp.dragon_fired.id)) then
         wp.charged_chaser = nil
     end
 

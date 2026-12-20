@@ -2,6 +2,7 @@ local core = require("ascendance.core")
 local kit = require("ascendance.kit")
 local motions = require("ascendance.motions")
 local fx = require("ascendance.fx")
+local sound = require("ascendance.sound")
 local shell = require("ascendance.shell")
 local compress = require("ascendance.wp_gun_compress")
 local support = require("ascendance.wp_gun_support")
@@ -54,7 +55,7 @@ local slow = core.enum("app.PorterDef.MOVING_SLOW_DOWN_TYPE", "BOW_GUN_ON_AIM")
 local no_call = core.enum("app.HunterDef.CONTINUE_FLAG", "DISABLE_PORTER_CALL")
 local no_ride = core.enum("app.HunterDef.CONTINUE_FLAG", "DISABLE_PORTER_RIDE")
 local trigger = { core.enum("app.PlayerCommand.TYPE", "ATTACK_SP"), core.enum("app.PlayerCommand.TYPE", "ATTACK_SP_SUB") }
-local stance = kit.set("cIdle", "cIdleTurn", "cMove", "cMoveStop", "cMoveTurn", "cAimIdle", "cAimWalk", "cAimWalkStop")
+local force_dodge = core.enum("app.WeaponDef.CONTINUE_FLAG", "WP13_CAN_FORCE_DODGE")
 local owners = {}
 local before = core.enum("app.Hit.HIT_TIMING", "JUST_BEFORE")
 local after = core.enum("app.Hit.HIT_TIMING", "JUST_AFTER")
@@ -80,6 +81,10 @@ local function stop(wp, p)
 
     if d.effect then
         fx.stop(d.effect)
+    end
+
+    if d.sound then
+        sound.trigger(d.hunter, wp.data.effects.ADD_DRAGON_CHARGE.stop)
     end
 
     if p and p.motion and core.same(p.handling, d.handling) then
@@ -147,17 +152,22 @@ local function charging(wp, p, d)
         end
     end
 
+    if effect and effect.sound and d.sound == nil and not p.mute_weapon then
+        d.sound = sound.loop(d.hunter, effect.sound) or false
+    end
+
+    local value = d.elapsed / params.DragonChargetime
+
     if d.effect then
-        fx.set_value(d.effect, "Charge", d.elapsed / params.DragonChargetime)
+        fx.set_value(d.effect, "Charge", value)
+    end
+
+    if d.sound then
+        sound.loop_value(d.sound, effect.rtpc, value)
     end
 end
 
-function bowgun.step(wp, p, s)
-    local d = wp.dragon
-    if not d then
-        return
-    end
-
+function bowgun.charge_tick(wp, p, s, d)
     if not d.loop and motions.sub_over(p, d.slot, d.bank, d.upper) then
         if not play(wp, p, d, true) then
             stop(wp, p)
@@ -179,7 +189,7 @@ function bowgun.step(wp, p, s)
             stop(wp, p)
             return
         end
-    elseif d.born ~= kit.frame then
+    elseif not d.action and d.born ~= kit.frame then
         stop(wp, p)
         return
     end
@@ -187,6 +197,11 @@ function bowgun.step(wp, p, s)
     -- cDragonChargeStart.doUpdate, 0x665f8df.
     if not d.riding then
         p.hunter:call(API.command, aim_sub)
+
+        if p.weapon ~= heavy then
+            p.hunter:call(wp.api.flag, force_dodge)
+        end
+
         p.hunter:call(API.flag, no_call)
         p.hunter:call(API.flag, no_ride)
     else
@@ -201,14 +216,26 @@ function bowgun.step(wp, p, s)
     end
 end
 
-local function fire(wp, p, d, falling)
+function bowgun.step(wp, p, s)
+    local d = wp.dragon
+    if d and not d.action then
+        bowgun.charge_tick(wp, p, s, d)
+    end
+end
+
+function bowgun.fire(wp, p, d, falling)
+    if not d.action then
+        stop(wp, p)
+    end
+
     if falling and not d.riding then
         local id = wp.data.actions.cShootHighFly
-        stop(wp, p)
 
         if core.request_action(p.hunter, id[1], id[2]) then
+            stop(wp, p)
             p.handling:call(API.save, base)
             wp.dragon_fired = d.full and { frame = kit.frame, id = id[2], airborne = true } or nil
+            return true
         end
 
         return
@@ -225,11 +252,11 @@ local function fire(wp, p, d, falling)
     end
 
     local set = p.weapon == heavy and "app.Wp12SubAction.SetID" or "app.Wp13SubAction.SetID"
-    stop(wp, p)
-
     if core.request_sub(p.hunter, set, name) then
+        stop(wp, p)
         p.handling:call(API.save, sub)
         wp.dragon_fired = d.full and { frame = kit.frame, id = core.enum(set, name):get_field("_Index") } or nil
+        return true
     end
 end
 
@@ -244,12 +271,14 @@ function bowgun.update_shot(wp, p)
     end
 end
 
-local function start(wp, p, riding)
+function bowgun.start_charge(wp, p, riding, action)
     local hbg = p.weapon == heavy
 
     local d = {
         born = kit.frame,
+        hunter = p.hunter,
         handling = p.handling,
+        action = action,
         first = riding and (hbg and 549 or 547) or (hbg and 41 or 91),
         bank = riding and wp.data.main_bank or wp.data.bank,
         riding = riding,
@@ -270,8 +299,22 @@ local function start(wp, p, riding)
         return
     end
 
-    kit.take_out(p, trigger)
+    if not action then
+        kit.take_out(p, trigger)
+    end
+
     return true
+end
+
+function bowgun.can_charge(p)
+    if p.hunter:call(API.blocked, disable) then
+        return false
+    end
+
+    -- cWpGunCanDragonCharge (0x108a629). The ammo check requests a reload on empty.
+    local owner = p.weapon == heavy and "app.motion_track.Wp12Cancel" or "app.motion_track.Wp13Cancel"
+    local _, open = kit.game_window(p, "CancelIndex_Shoot", owner)
+    return open and p.handling:call(API.available)
 end
 
 function bowgun.commands(wp, p, s)
@@ -284,13 +327,18 @@ function bowgun.commands(wp, p, s)
     end
 
     local riding = p.hunter:call(API.riding)
+
+    if d and d.action then
+        return
+    end
+
     local held = core.keep(p, "KEEP_ATTACK_SP")
 
     if d then
         if riding ~= d.riding or not core.same(d.handling, p.handling) then
             stop(wp, p)
         elseif not held then
-            fire(wp, p, d, s.class == "cFall")
+            bowgun.fire(wp, p, d, s.class == "cFall")
             return true
         else
             kit.take_out(p, trigger)
@@ -304,22 +352,18 @@ function bowgun.commands(wp, p, s)
         return
     end
 
-    if not (held or core.command(p, "ATTACK_SP")) or p.hunter:call(API.blocked, disable)
-        or not p.handling:call(API.available) then
+    if wp.dragon_input or s.class == "cFall" or not (held or core.command(p, "ATTACK_SP")) then
         return
     end
 
-    local _, cancel = wp.tracks(p)
-    if s.class == "cFall" or not stance[s.class] and not wp.parts.open(p, cancel, "SHOOT") then
-        return
+    if bowgun.can_charge(p) then
+        return bowgun.start_charge(wp, p, false)
     end
-
-    return start(wp, p, false)
 end
 
 function bowgun.reset(wp, p)
     stop(wp, p)
-    wp.dragon_fired, wp.ride_start = nil, nil
+    wp.dragon_fired, wp.ride_start, wp.dragon_request = nil, nil, nil
 end
 
 -- Mounted Dragon uses cWpGunShootJudge (0x8d3de3), after Catch and Focus commands.
@@ -329,7 +373,7 @@ local function mounted(work)
     if wp and wp.ride_start == kit.frame and wp.ready and wp.player() and not kit.not_ours(p, work)
         and sdk.to_managed_object(work):call(API.layer) == sub then
         wp.ride_start = nil
-        return start(wp, p, true)
+        return bowgun.start_charge(wp, p, true)
     end
 end
 
@@ -410,6 +454,8 @@ function bowgun.install(wp)
         local weapon = p and owners[p.weapon]
         if weapon and weapon.ride_start == kit.frame then
             thread.get_hook_storage().ride_shot = args[3]
+        elseif weapon and weapon.dragon_table and core.same(weapon.dragon_table.work, sdk.to_managed_object(args[3])) then
+            thread.get_hook_storage().dragon = weapon
         elseif weapon and weapon.type == heavy and weapon.magazines then
             thread.get_hook_storage().air_shot = args[3]
         end
@@ -418,6 +464,10 @@ function bowgun.install(wp)
         local storage = thread.get_hook_storage()
         local work = storage.ride_shot
         if work and sdk.to_int64(retval) & 0xffffffff ~= 0 and core.guard("Mounted Dragon Ammo", mounted, work) then
+            return sdk.to_ptr(0)
+        elseif storage.dragon then
+            local wp = storage.dragon
+            core.guard("Dragon Ammo input", wp.dragon_input, wp.dragon_table, sdk.to_int64(retval) & 0xffffffff ~= 0)
             return sdk.to_ptr(0)
         elseif storage.air_shot then
             return core.guard("Airborne compressed ammo", compress.airborne, owners[heavy], storage.air_shot, retval) or retval

@@ -227,6 +227,8 @@
   natives/STM/Art/VFX/EffectEditor/Weapon/it12/11_it12_507.efx.5571972
   natives/STM/Art/VFX/EffectEditor/Weapon/it12/11_it12_510.efx.5571972
   natives/STM/Art/VFX/EffectEditor/Weapon/it12/11_it12_511.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/Weapon/it12/11_it12_512.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/Weapon/it12/11_it12_512_jimen.efx.5571972
   natives/STM/Art/VFX/EffectEditor/Weapon/it12/11_it12_600.efx.5571972
   natives/STM/Art/VFX/EffectEditor/Weapon/it12/11_it12_601.efx.5571972
   natives/STM/Art/VFX/EffectEditor/Weapon/it12/11_it12_601_hit.efx.5571972
@@ -276,6 +278,7 @@
 * natives/STM/Art/VFX/EffectProvider/Weapon/it11/EPVR_it11_arrowshell.pfb.18
 * natives/STM/Art/VFX/EffectProvider/Weapon/it12/EPVR_it12.pfb.18
 * natives/STM/Art/VFX/EffectProvider/Weapon/it12/EPVR_it12_wep.pfb.18
+* natives/STM/Art/VFX/EffectProvider/Weapon/it12/epvr_common_gunshell.pfb.18
 * natives/STM/Art/VFX/EffectProvider/Weapon/it12/epvr_it1299.pfb.18
   natives/STM/Art/VFX/EffectProvider/Weapon/it12/epvr_it12_gunshell2.pfb.18
 * natives/STM/Art/VFX/EffectProvider/Weapon/it13/EPVR_it13.pfb.18
@@ -1245,12 +1248,14 @@
   natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/Weapon/HunterWp13_2_00_00_TriggerInfoListData.user.3
   natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/Weapon/HunterWp13_Effect_2_00_00_TriggerInfoListData.user.3
   natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/Weapon/HunterWpCmn_2_00_00_TriggerInfoListData.user.3
+  natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/Weapon/HunterWp_Bowgun_Effect_2_00_00_TriggerInfoListData.user.3
   natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/Weapon/Wp07Shell/Wp07Shell_Shot_2_00_00_TriggerInfoListData.user.3
   natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/Weapon/Wp11Shell/Wp11Shell_Shot_2_00_00_TriggerInfoListData.user.3
 * natives/STM/Sound/UserData/11_TriggerInfoList/Hit/Wp10_Hit_TriggerInfoListData.user.3
 * natives/STM/Sound/UserData/11_TriggerInfoList/weapon/HunterWp08_Effect_TriggerInfoListData.user.3
 * natives/STM/Sound/UserData/11_TriggerInfoList/weapon/hunterwp00_effect_triggerinfolistdata.user.3
 * natives/STM/Sound/UserData/11_TriggerInfoList/weapon/hunterwp09_effect_triggerinfolistdata.user.3
+  natives/STM/Sound/UserData/12_Bank/2_00_00/Weapon/Gun/WpGun_Effect_2_00_00_m_BankListData.user.3
   natives/STM/Sound/UserData/12_Bank/2_00_00/Weapon/Wp00/Wp00_2_00_00_m_BankListData.user.3
   natives/STM/Sound/UserData/12_Bank/2_00_00/Weapon/Wp01/Wp01_2_00_00_m_BankListData.user.3
   natives/STM/Sound/UserData/12_Bank/2_00_00/Weapon/Wp02/Wp02_2_00_00_m_BankListData.user.3
@@ -1299,6 +1304,8 @@
   natives/STM/Sound/UserData/39_Shell/Weapon/Wp12_13/WpGunBoost_ShellTriggerListDataApp.user.3
   natives/STM/Sound/Wwise/Acc013_120_2_00_00.sbnk.1.x64
   natives/STM/Sound/Wwise/Acc013_121_2_00_00.sbnk.1.x64
+  natives/STM/Sound/Wwise/Bowgun_Cmn_Effect_2_00_00.sbnk.1.x64
+  natives/STM/Sound/Wwise/Bowgun_Cmn_Effect_2_00_00_m.sbnk.1.x64
 * natives/STM/Sound/Wwise/Bowgun_Shell.sbnk.1.x64
   natives/STM/Sound/Wwise/Bowgun_Shell_2_00_00.sbnk.1.x64
   natives/STM/Sound/Wwise/GUI_Cmn_2_00_00.sbnk.1.x64
@@ -2273,6 +2280,7 @@
   reframework/autorun/ascendance/wp13_counter_shot.lua
   reframework/autorun/ascendance/wp13_dash.lua
   reframework/autorun/ascendance/wp13_dodge.lua
+  reframework/autorun/ascendance/wp13_dragon.lua
   reframework/autorun/ascendance/wp13_guide.lua
   reframework/autorun/ascendance/wp13_hud.lua
   reframework/autorun/ascendance/wp13_kick.lua

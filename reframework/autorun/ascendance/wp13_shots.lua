@@ -70,7 +70,7 @@ local recoil = {
     },
 }
 
-local dragon_chaser = {
+local dragon_heavy = {
     [core.enum("app.WeaponGunDef.SHOOT_ACT_TYPE", "MIDDLE")] = core.enum("app.WeaponGunDef.SHOOT_ACT_TYPE", "BUST_HIGH"),
     [core.enum("app.WeaponGunDef.SHOOT_ACT_TYPE", "BUST_RAPID_MIDDLE")] = core.enum("app.WeaponGunDef.SHOOT_ACT_TYPE", "BUST_RAPID_HIGH"),
 }
@@ -319,9 +319,9 @@ function shots.install(wp)
 
             local map = recoil[kind]
 
-            if kind == dragon and wp.state and not wp.state.name then
-                local class = wp.state.class
-                map = class == "cAddShootStart" and dragon_chaser or airborne[class] and dragon_air
+            if kind == dragon then
+                local class = wp.state and not wp.state.name and wp.state.class
+                map = (class == "cAddShootStart" or wp.step_recoil(args[1])) and dragon_heavy or airborne[class] and dragon_air
             end
 
             if map then
@@ -347,7 +347,7 @@ function shots.install(wp)
             elseif id == dragon then
                 local s = wp.state
                 local variable = s and s.variable and s.category == 2 and s.index >= 9 and s.index <= 15
-                if variable and rates.chaser(wp, wp.player()) or not variable and wp.dragon_fired then
+                if wp.charged_step or variable and rates.chaser(wp, wp.player()) or not variable and wp.dragon_fired then
                     thread.get_hook_storage().index = 67
                 end
             end

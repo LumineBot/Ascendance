@@ -6,6 +6,7 @@ local fx = require("ascendance.fx")
 local sound = require("ascendance.sound")
 local weapon = require("ascendance.weapon")
 local bowgun = require("ascendance.wp_gun")
+local dragon = require("ascendance.wp13_dragon")
 local custom = require("ascendance.bowgun_custom")
 local counter = require("ascendance.wp13_counter")
 local ranged = require("ascendance.ranged_shells")
@@ -203,7 +204,7 @@ function wp.step(p, s)
 end
 
 function wp.commands(p, s)
-    bowgun.update_shot(wp, p)
+    dragon.poll(wp, p)
 
     if not (dodge.commands(wp, p, s) or kick.commands(wp, p, s) or dash.commands(wp, p, s)
         or counter.commands(wp, p, s) or chaser.commands(wp, p, s)) then
@@ -236,6 +237,7 @@ wp.charged_attribute = shots.charged_attribute
 function wp.hooks()
     ranged.hooks(wp)
     bowgun.install(wp)
+    dragon.install(wp)
     dash.install(wp)
     chaser.install(wp)
     rates.install(wp)

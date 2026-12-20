@@ -10,6 +10,11 @@ local API = core.api {
     lists = { "soundlib.SoundContainer", "get_AllTriggerInfoListData()" },
     triggers = { "soundlib.SoundTriggerInfoListData", "get_TriggerInfoList()" },
     id = { "soundlib.SoundTriggerInfo", "get_TriggerId()" },
+    play = { "soundlib.SoundContainer", "trigger(soundlib.SoundTriggerInfo)" },
+    contains = { "System.Collections.Generic.Dictionary`2<System.UInt32,soundlib.SoundManager.RequestInfo>", "ContainsKey(System.UInt32)" },
+    request = { "System.Collections.Generic.Dictionary`2<System.UInt32,soundlib.SoundManager.RequestInfo>", "get_Item(System.UInt32)" },
+    emitter = { "soundlib.SoundManager.RequestInfo", "get_GameObjId()" },
+    ended = { "soundlib.SoundManager.RequestInfo", "get_PlayEnded()" },
     load = { "soundlib.SoundContainer", "dynamicLoadContainerList(soundlib.SoundContainableUserData)" },
     call = { "app.HunterCharacter", "callSoundTrigger(System.UInt32)" },
     call_at = { "soundlib.SoundContainer", "trigger(System.UInt32, via.vec3, via.GameObject, System.UInt32, "
@@ -34,6 +39,7 @@ local CURVES = core.api {
 }
 
 local PARAMETERS = "soundlib.SoundSubManager`1<soundlib.SoundGameParameterManager>"
+local requests = sdk.find_type_definition("soundlib.SoundManager"):get_field("_RequestInfoDict")
 
 -- Sets a global sound parameter for a while, then back to its default. The beta has SoundApplyRtpcByTriggerParam
 -- for this, the base game does not.
@@ -247,14 +253,51 @@ local function known(container, wanted)
     for i = 0, lists and lists:call("get_Count") - 1 or -1 do
         local infos = lists:call("get_Item", i):call(API.triggers)
         for j = 0, infos and infos:get_size() - 1 or -1 do
-            local id = infos:get_element(j):call(API.id)
+            local info = infos:get_element(j)
+            local id = info:call(API.id)
             if wanted[id] then
-                found[id] = true
+                found[id] = info
             end
         end
     end
 
     return found
+end
+
+-- trigger(SoundTriggerInfo) returns the request id (base game 0x584daa4).
+function sound.loop(hunter, id)
+    local object = hunter:call(API.object)
+    local container = object and object:call(API.component, sdk.typeof("soundlib.SoundContainer"))
+    if not container then
+        return
+    end
+
+    local cache = core.same(hunter, sound.checked) and sound.infos
+    local info = cache and cache[id] or known(container, { [id] = true })[id]
+    if info then
+        if cache then
+            cache[id] = info
+        end
+
+        local request = container:call(API.play, info)
+        if request ~= 0xffffffff and request ~= -1 then
+            return request
+        end
+    end
+end
+
+function sound.loop_value(request, id, value)
+    local live = requests:get_data(nil)
+    local info = live and live:call(API.contains, request) and live:call(API.request, request)
+    if not info or info:call(API.ended) then
+        return
+    end
+
+    local emitter = info:call(API.emitter)
+    local manager = sdk.find_type_definition(PARAMETERS):get_method(API.parameters):call(nil)
+    if manager and emitter and emitter ~= 0 and emitter ~= -1 then
+        manager:call(API.set_parameter, emitter, id, value, false, 0.0, false)
+    end
 end
 
 -- `weapon` is the weapon's own list, { file, trigger }, and the bank list with its wave data, { media, bank }. The
@@ -283,8 +326,9 @@ function sound.update(p, weapon)
     sound.checked, sound.weapon = p.hunter, weapon
     local wanted, lists = {}, { { ROOT .. weapon.file, "soundlib.SoundTriggerInfoListData", weapon.trigger } }
 
-    if weapon.insect then
-        lists[#lists + 1] = { ROOT .. weapon.insect.file, "soundlib.SoundTriggerInfoListData", weapon.insect.trigger }
+    local extra = weapon.insect or weapon.bowgun
+    if extra then
+        lists[#lists + 1] = { ROOT .. extra.file, "soundlib.SoundTriggerInfoListData", extra.trigger }
     end
 
     for _, list in ipairs(LISTS) do
@@ -298,6 +342,7 @@ function sound.update(p, weapon)
     end
 
     local found = known(container, wanted)
+    sound.infos = found
 
     for _, list in ipairs(lists) do
         if list[3] and not found[list[3]] then
@@ -309,7 +354,7 @@ function sound.update(p, weapon)
     end
 
     if API.banks and API.bank_path then
-        for _, bank in ipairs({ weapon, weapon.insect }) do
+        for _, bank in ipairs({ weapon, extra }) do
             if not has_bank(container, bank.bank) then
                 local data = sdk.create_userdata("soundlib.SoundBankListData", ROOT .. bank.media)
                 if data then

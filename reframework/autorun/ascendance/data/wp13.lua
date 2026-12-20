@@ -26171,8 +26171,8 @@ return {
     ADD_DRAGON_CHARGE = {
       path = "Art/VFX/EffectEditor/Weapon/it12/11_it12_511.efx",
       joint = "VFX_Eject",
-      sound = nil,
-      stop = nil,
+      sound = 2764047733,
+      stop = 3267554360,
       group = nil,
       externs = {
         {
@@ -26183,6 +26183,7 @@ return {
           color = 4294967295,
         },
       },
+      rtpc = 3475156777,
     },
     EX_EQUIP26_WEAPON_OFF = {
       path = "Art/VFX/EffectEditor/Weapon/it13/11_it13_903.efx",
@@ -27301,6 +27302,12 @@ return {
     trigger = 1094463759,
     media = "12_Bank/2_00_00/Weapon/Wp13/Wp13_2_00_00_m_BankListData.user",
     bank = "Wp13_Cmn_2_00_00_m",
+    bowgun = {
+      file = "11_TriggerInfoList/2_00_00/Weapon/HunterWp_Bowgun_Effect_2_00_00_TriggerInfoListData.user",
+      trigger = 2764047733,
+      media = "12_Bank/2_00_00/Weapon/Gun/WpGun_Effect_2_00_00_m_BankListData.user",
+      bank = "Bowgun_Cmn_Effect_2_00_00_m",
+    },
   },
   gesture_ids = {70, 74},
   gesture_sounds = {
