@@ -21,6 +21,9 @@ local API = core.api {
     commands = { "app.cPlayerBTableCommandWork", "get_CommandResult()" },
     keep = { "app.cPlayerCommandResult", "checkKeepCommand(System.Int32)" },
     on = { "ace.Bitset", "isOn(System.Int32)" },
+    set = { "ace.Bitset", "set(System.Int32, System.Boolean)" },
+    power = { "app.btable.PlCommand.cWp12ShootPowerBulletJudge",
+        "judge(app.cPlayerBTableCommandWork, app.btable.PlCommand.cOptionArg)" },
     enter = { "app.Wp12SubAction.cLackOfEnergy", "doEnter()" },
     tick = { "app.Wp12SubAction.cLackOfEnergy", "doUpdate()" },
     update = { "app.WpCommonSubAction.c2LayerSingleMotionSubActionBase", "doUpdate()" },
@@ -522,10 +525,36 @@ function rail.step(wp, p, s)
     end
 end
 
+-- The beta's power shot judge (0x1079b89) omits the base game's trigger check at 0x7f98fba.
+local function allow_power(wp, p, work)
+    if work and core.same(work:call(API.owner), p.hunter) and available(wp, p) then
+        local keep = work:call(API.commands):get_field("_CommandResultKeep")
+        if keep:call(API.on, trigger) then
+            keep:call(API.set, trigger, false)
+            thread.get_hook_storage().rail_keep = keep
+        end
+    end
+end
+
 function rail.install(wp)
     function wp.after(p)
         after(wp, p)
     end
+
+    sdk.hook(sdk.find_type_definition("app.btable.PlCommand.cWp12ShootPowerBulletJudge"):get_method(API.power), function(args)
+        local p = wp.ready and wp.player()
+        if p then
+            core.guard("Wyvernrail power shot", allow_power, wp, p, sdk.to_managed_object(args[3]))
+        end
+    end, function(result)
+
+        local keep = thread.get_hook_storage().rail_keep
+        if keep then
+            keep:call(API.set, trigger, true)
+        end
+
+        return result
+    end)
 
     -- The base game's idle handler requests PartsOn every frame (0x56034b3).
     sdk.hook(sdk.find_type_definition("app.Weapon"):get_method(API.state), function(args)
