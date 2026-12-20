@@ -468,6 +468,7 @@
   natives/STM/GameDesign/Player/ActionData/Wp07/Shell/MainParam/Wp07_RS_PileShot.user.3
   natives/STM/GameDesign/Player/ActionData/Wp07/Shell/MainParam/Wp07_RS_Shot.user.3
 * natives/STM/GameDesign/Player/ActionData/Wp07/Shell/Wp07ShellList.user.3
+* natives/STM/GameDesign/Player/ActionData/Wp07/Shell/_Prefab/Wp07Shell.pfb.18
   natives/STM/GameDesign/Player/ActionData/Wp07/Shell/_Prefab/Wp07ShellOEM_Bomb.pfb.18
   natives/STM/GameDesign/Player/ActionData/Wp07/Shell/_Prefab/Wp07ShellOEM_Dragon.pfb.18
   natives/STM/GameDesign/Player/ActionData/Wp07/Shell/_Prefab/Wp07ShellOEM_Elec.pfb.18

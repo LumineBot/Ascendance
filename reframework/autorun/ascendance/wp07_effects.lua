@@ -7,8 +7,19 @@ local shells = require("ascendance.wp07_shells")
 local effects = {}
 
 local API = core.api {
+    late = { "app.cHunterWeaponHandlingBase", "lateUpdate()" },
     weapon = { "app.HunterCharacter", "get_Weapon()" },
     object = { "via.Component", "get_GameObject()" },
+    joint = { "via.Transform", "getJointByName(System.String)" },
+    valid = { "via.Joint", "get_Valid()" },
+    position = { "via.Joint", "get_Position()" },
+    rotation = { "via.Joint", "get_Rotation()" },
+    set_position = { "via.Joint", "set_Position(via.vec3)" },
+    set_rotation = { "via.Joint", "set_Rotation(via.Quaternion)" },
+    local_position = { "via.Joint", "get_LocalPosition()" },
+    local_rotation = { "via.Joint", "get_LocalRotation()" },
+    set_local_position = { "via.Joint", "set_LocalPosition(via.vec3)" },
+    set_local_rotation = { "via.Joint", "set_LocalRotation(via.Quaternion)" },
     motion = { "app.Weapon", "get_MotionComponent()" },
     supporter = { "app.HunterCharacter", "get_HunterMot()" },
     basic = { "app.HunterCharacter.cMotionSupporter", "get_BaseBasicMotionSeq()" },
@@ -16,20 +27,74 @@ local API = core.api {
     hunter_effect = { "app.HunterCharacter", "get_HunterEffect()" },
     pulse = { "app.cHunterEffect", "playWpEffect(app.EffectID_Common.ID, via.GameObject, app.cEffectOverwriteParams)" },
     loop = { "app.cHunterEffect", "playWpEffectLoop(app.EffectID_Common.ID, System.UInt64, via.GameObject, app.cEffectOverwriteParams)" },
+    progress = { "via.effect.script.CreatedEffectContainer", "setExternParameter(System.String, System.Single)" },
     loaded = { "app.cHunterWp07Handling", "get_LoadedAmmo()" },
     limit = { "app.cHunterWp07Handling", "get_LimitAmmo()" },
 }
 
+local ryuugeki = core.enum("app.EffectID_Common.ID", "PL_WP07_CHARGE_RYUUGEKI")
+
+local folded = kit.set("cRevolvingSteakStart", "cRevolvingSteakShoot", "cRevolvingSteakEnd",
+    "cBoostActionFinishParryJumpStart", "cBoostActionFinishParryJump", "cBoostActionFinishParryJumpAttack",
+    "cRevolvingSteakConstStart", "cRevolvingSteakConstShoot", "cPileShoot")
+
+local function weapon_object(p)
+    local source = p.hunter:call(API.weapon)
+    return source and source:call(API.object)
+end
+
+local function restore_muzzle(wp)
+    local saved = wp.muzzle
+    wp.muzzle = nil
+
+    if saved and saved.fire:call(API.valid) then
+        saved.fire:call(API.set_local_position, saved.position)
+        saved.fire:call(API.set_local_rotation, saved.rotation)
+    end
+end
+
+-- cHunterWp07Handling.doLateUpdate (0x1049630). The effects also bind VFX_Fire internally.
+local function align_muzzle(wp, p)
+    local object = weapon_object(p)
+    local saved = wp.muzzle
+    if saved and (not core.same(saved.object, object) or not saved.fire:call(API.valid) or not saved.pile:call(API.valid)) then
+        restore_muzzle(wp)
+        saved = nil
+    end
+
+    if not saved then
+        local transform = object and object:call(core.API.object_transform)
+        local fire = transform and transform:call(API.joint, "VFX_Fire")
+        local pile = transform and transform:call(API.joint, "VFX_Pile")
+        if not fire or not pile or not fire:call(API.valid) or not pile:call(API.valid) then
+            return
+        end
+
+        saved = {
+            object = object,
+            fire = fire,
+            pile = pile,
+            position = fire:call(API.local_position),
+            rotation = fire:call(API.local_rotation),
+        }
+
+        wp.muzzle = saved
+    end
+
+    saved.fire:call(API.set_position, saved.pile:call(API.position))
+    saved.fire:call(API.set_rotation, saved.pile:call(API.rotation))
+end
+
 local function play(wp, p, name)
     local effect = wp.data.effects[name]
-    local source = p.hunter:call(API.weapon)
-    local object = source and source:call(API.object)
+    local object = weapon_object(p)
     if object then
         return fx.play {
             parent = object:call(core.API.object_transform),
             kind = "weapon",
             path = effect.path:gsub("^@", ""),
             joint = effect.joint,
+            rotate = name == "ADD_BOOST_ACTION_DRILL" and { 0, 0, 180 } or nil,
             group = effect.group,
             filter_group = true,
             externs = effect.externs,
@@ -104,6 +169,15 @@ local function shell_effect(wp, p, s, owner, loop)
 end
 
 function effects.hooks(wp)
+    sdk.hook(sdk.find_type_definition("app.cHunterWeaponHandlingBase"):get_method(API.late), function(args)
+        if wp.state and folded[wp.state.name] then
+            local p = wp.player()
+            if p and core.same(p.handling, sdk.to_managed_object(args[2])) then
+                core.guard("Gunlance muzzle", align_muzzle, wp, p)
+            end
+        end
+    end)
+
     local function replace(method, id, loop)
         sdk.hook(sdk.find_type_definition("app.cHunterEffect"):get_method(method), function(args)
             local s = wp.state
@@ -126,29 +200,28 @@ end
 
 function effects.stop(wp)
     fx.stop(wp.stake_loop)
-    wp.stake_loop, wp.stake_effect = nil, nil
+    wp.stake_loop = nil
 end
 
 local function heat(wp)
     return math.min(1, (wp.heat or 0) / wp.data.param.HeatPileMax)
 end
 
-function effects.charge(wp, p, rate)
-    local name = rate and "CHARGE_RYUUGEKI" or "ADD_DRILL"
-    if wp.stake_effect ~= name then
-        effects.stop(wp)
-    end
-
+function effects.drill(wp, p)
     if not fx.alive(wp.stake_loop) then
-        wp.stake_effect = name
-        wp.stake_loop = play(wp, p, name)
+        wp.stake_loop = play(wp, p, "ADD_DRILL")
     end
 
-    if rate then
-        fx.set_value(wp.stake_loop, "ChargeRate", rate)
-    else
-        fx.set_value(wp.stake_loop, "HeatRate", heat(wp))
-        fx.switch(wp.stake_loop, "IsBoost", boost.active)
+    fx.set_value(wp.stake_loop, "HeatRate", heat(wp))
+    fx.switch(wp.stake_loop, "IsBoost", boost.active)
+end
+
+function effects.charge(p, rate)
+    local owner = p.hunter:call(API.hunter_effect)
+    local object = weapon_object(p)
+    local handle = owner and object and owner:call(API.loop, ryuugeki, 0, object, nil)
+    if handle then
+        handle:call(API.progress, "ChargeRate", rate)
     end
 end
 
@@ -183,6 +256,10 @@ local actions = {
 }
 
 function effects.enter(wp, s)
+    if not folded[s.name] then
+        restore_muzzle(wp)
+    end
+
     local name = s.name or s.class
     local row = actions[name]
 
@@ -286,6 +363,7 @@ function effects.update(wp, p, s)
 end
 
 function effects.reset(wp)
+    restore_muzzle(wp)
     effects.stop_shell(wp, core.player)
     effects.stop(wp)
 

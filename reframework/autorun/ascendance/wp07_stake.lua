@@ -20,6 +20,16 @@ local auger = "cBoostActionFinishStab"
 local follow = kit.set(start, rapid, finish, cannon, thrust)
 
 local API = core.api {
+    swing_enter = { "app.cWpAttackActionBase", "doEnter()" },
+    swing_update = { "app.cWpAttackActionBase", "doUpdate()" },
+    land_enter = { "app.PlayerCommonAction.cHunterActionSingleMotionBase", "doEnter()" },
+    land_update = { "app.PlayerCommonAction.cHunterActionSingleMotionBase", "doUpdate()" },
+    motion = { "app.HunterCharacter", "get_HunterMot()" },
+    basic = { "app.HunterCharacter.cMotionSupporter", "get_BaseBasicMotionSeq()" },
+    phase = { "app.motion_track.HunterBasic", "get_ActionPhase()" },
+    trigger = { "app.motion_track.HunterBasic", "get_ActionTrg1()" },
+    charging = { "app.motion_track.HunterBasic", "get_ActionFlag1()" },
+    shoot = { "app.motion_track.HunterBasic", "get_ShootTrg()" },
     post = { "app.cHunterWp07Handling", "doOnHit_AttackPost(app.HitInfo, System.Boolean)" },
     damage = { "app.HitInfo", "get_DamageOwner()" },
     position = { "app.HitInfo", "get_Position()" },
@@ -64,6 +74,9 @@ local API = core.api {
 }
 
 local press = core.enum("app.HunterDef.CONTINUE_FLAG", "DISABLE_PRESS")
+local first_phase = core.enum("app.HunterDef.ACTION_PHASE", "PHASE_1")
+local finished = core.enum("ace.ActionDef.UPDATE_RESULT", "END")
+local ongoing = core.enum("ace.ActionDef.UPDATE_RESULT", "CONTINUE")
 local control = core.enum("app.HunterDef.CONTINUE_FLAG", "DISABLE_CHARA_CTRL_OVERWRITE_POS")
 local replica = core.enum("app.HunterDef.CONTINUE_FLAG", "DISABLE_CHARA_CTRL_OVERWRITE_POS_REPLICA")
 local constrained = core.enum("app.HunterDef.CONTINUE_FLAG", "CONST_TO_EM")
@@ -137,7 +150,7 @@ local function can_attach(wp, p)
     return wp.target and p.handling:call(wp.api.ready) and not p.handling:call(wp.api.dull) and visible(wp.target)
 end
 
-local function mount(wp, p, s)
+local function prepare_mount(wp, p, starting)
     local target = wp.target
     if not visible(target) then
         return false
@@ -151,6 +164,13 @@ local function mount(wp, p, s)
         return false
     end
 
+    target.object = object
+    attachment.mark(p, target, starting)
+    return true
+end
+
+local function mount(wp, p, s)
+    local target = wp.target
     local transform = p.hunter:call(core.API.character_object):call(core.API.object_transform)
     local joint = transform:call(API.joint, "R_Wep")
     if not joint then
@@ -159,25 +179,26 @@ local function mount(wp, p, s)
 
     local pos = core.nullable_vec3(Vector3f.new(table.unpack(s.move.ConstOffsetPos)))
     local rot = core.nullable_vec3(Vector3f.new(table.unpack(s.move.ConstRotateRate)))
-    p.hunter:call(API.mount, joint, object, target.point, s.move.PhantomWarpTime, pos, rot, normal)
-    wp.attached, target.object = p.hunter, object
+    p.hunter:call(API.mount, joint, target.object, target.point, s.move.PhantomWarpTime, pos, rot, normal)
+    wp.attached = p.hunter
     p.hunter:call(API.option, freeze_x, true)
     p.hunter:call(API.option, freeze_z, true)
-    s.remaining = wp.data.param.RyuugekiShot_ChargeTime_Short
+    s.timer = wp.data.param.RyuugekiShot_ChargeTime - wp.data.param.RyuugekiShot_ChargeTime_Short
     s.rate = p.hunter:call(core.API.skill):call(API.rate)
     return true
 end
 
-local function release(wp)
+local function release(wp, shooting)
     local hunter, target = wp.attached, wp.target and wp.target.object
     if hunter then
-        wp.attached = nil
-
         if target and target:call(API.valid) then
             hunter:call(API.shock, target, true, core.nullable_vec3(), 0.0)
         end
 
-        hunter:call(API.release, 0.5, core.nullable_vec3())
+        if not shooting then
+            wp.attached = nil
+            hunter:call(API.release, 0.5, core.nullable_vec3())
+        end
     end
 
     clear_target(wp)
@@ -198,10 +219,7 @@ function stake.enter(wp, p, s, starting)
     if name == load then
         s.reload = true
     elseif name == attach then
-        s.attached = mount(wp, p, s)
-        if s.attached then
-            attachment.mark(p, wp.target, starting)
-        end
+        s.prepared = prepare_mount(wp, p, starting)
     elseif name == fire then
         s.airborne = true
     end
@@ -209,13 +227,10 @@ end
 
 function stake.exit(wp, p, old, s)
     if old.name == attach then
-        if not s or s.name ~= fire then
-            effects.stop(wp)
-        end
-
-        release(wp)
-    elseif old.name == fire then
         effects.stop(wp)
+        release(wp, s and s.name == fire)
+    elseif old.name == fire and wp.attached then
+        release(wp)
     elseif old.name == rapid and s and s.name == rapid then
         clear_target(wp)
     elseif old.name == finish and old.fired or old.name == cannon then
@@ -223,17 +238,26 @@ function stake.exit(wp, p, old, s)
     end
 end
 
-local function detach(s, entry, frame)
-    s.detached = true
-    s.fall = kit.key_at(entry and entry.phase, frame) == "PHASE_1"
+-- ConstStart keeps the constraint through the motion change to ConstShoot (0x8a3f538, 0x836ddb5).
+local function entered(wp, p, s)
+    if s.name == attach then
+        s.attached = s.prepared and mount(wp, p, s)
+    else
+        release(wp)
+        p.hunter:call(API.posture, -1.0)
+        weapon.jump(p, s.move.JumpParam)
+    end
 end
 
-local function charging(wp, p, s)
-    local entry, _, flags = wp.tracks(p)
+local function detach(s, seq)
+    s.detached = true
+    s.fall = seq:call(API.phase) == first_phase
+    return finished
+end
 
-    if not s.attached or not valid(wp.target) or not p.hunter:call(API.constraint)
-        or s.component and s.component:call(API.buried) then
-        return detach(s, entry, p.frame)
+local function charging(wp, p, s, seq, ended)
+    if s.detached then
+        return finished
     end
 
     p.hunter:call(wp.api.fly)
@@ -243,63 +267,82 @@ local function charging(wp, p, s)
     p.hunter:call(API.hunter, replica)
     p.hunter:call(API.hunter, constrained)
 
-    if wp.fired(p, s, "ActionTrg1") then
+    if not s.attached or not valid(wp.target) or not p.hunter:call(API.constraint)
+        or s.component and s.component:call(API.buried) then
+        return detach(s, seq)
+    end
+
+    if seq:call(API.trigger) then
         p.hunter:call(API.shock, wp.target.object, false, core.nullable_vec3(core.position(p.hunter)), s.move.ShockAbsoberDisableRadius)
     end
 
-    if not s.fired then
-        if wp.fired(p, s, "ShootTrg") then
-            effects.stop(wp)
-            shells.pile(wp, p)
-            s.fired = true
-        else
-            effects.charge(wp, p)
-        end
+    local full = wp.data.param.RyuugekiShot_ChargeTime
+
+    if seq:call(API.charging) then
+        s.timer = s.timer + p.handling:call(core.API.elapsed) * s.rate
+        effects.charge(p, s.timer / full)
     end
 
-    if kit.in_window(flags, "ActionFlag1", p.frame, wp.filters) then
-        s.remaining = math.max(0, s.remaining - (p.seconds or 0) * s.rate)
-        effects.charge(wp, p, 1 - s.remaining / wp.data.param.RyuugekiShot_ChargeTime)
+    -- ConstStart.doUpdate (0x8a3f26b, 0x8a3f36c) hands off to the shell on ShootTrg.
+    if seq:call(API.shoot) then
+        effects.stop(wp)
+        shells.pile(wp, p)
+        s.fired = true
+    elseif not s.fired then
+        effects.drill(wp, p)
     end
 
-    if s.motion == 24 and motions.over(p) then
+    if s.motion == 25 then
+        s.charged = s.timer >= full
+    elseif ended then
         wp.play(p, s, 25)
     end
 
     if attachment.occupied(p, wp.target.enemy, wp.target.index, true) then
-        detach(s, entry, p.frame)
+        return detach(s, seq)
     end
+
+    return ongoing
 end
 
-local function shooting(wp, p, s)
-    if s.motion == 28 then
-        return
+local function shooting(wp, p, s, seq, ended)
+    if not s.fired then
+        effects.charge(p, 1.0)
+
+        if seq:call(API.shoot) then
+            p.handling:call(API.fire)
+            shells.heat(wp, p, 1)
+            s.fired = true
+        end
     end
 
-    if s.fresh then
-        p.hunter:call(API.posture, -1.0)
-        weapon.jump(p, s.move.JumpParam, nil, true)
+    if seq:call(API.trigger) then
+        shells.blast(wp)
+    end
+
+    if s.motion == 28 then
+        return ended and finished or ongoing
     elseif weapon.landed(p) then
         wp.play(p, s, 28)
-        return
+    else
+        p.hunter:call(wp.api.fly)
+
+        if s.motion == 26 and ended then
+            wp.play(p, s, 27)
+        end
     end
 
-    p.hunter:call(wp.api.fly)
+    return ongoing
+end
 
-    if not s.fired then
-        effects.charge(wp, p, 1.0)
+local function update(wp, p, s, ended)
+    local seq = p.hunter:call(API.motion):call(API.basic)
+
+    if s.name == attach then
+        return charging(wp, p, s, seq, ended)
     end
 
-    if not s.fired and wp.fired(p, s, "ShootTrg") then
-        effects.stop(wp)
-        p.handling:call(API.fire)
-        shells.heat(wp, p, 1)
-        s.fired = true
-    end
-
-    if s.motion == 26 and motions.over(p) then
-        wp.play(p, s, 27)
-    end
+    return shooting(wp, p, s, seq, ended)
 end
 
 local function aim(wp, p)
@@ -346,10 +389,6 @@ function stake.step(wp, p, s)
         if s.fresh then
             weapon.multiply(p, p.hunter:call(core.API.skill):call(API.reload))
         end
-    elseif name == attach and not s.detached then
-        charging(wp, p, s)
-    elseif name == fire then
-        shooting(wp, p, s)
     end
 end
 
@@ -367,13 +406,27 @@ local function after_reload(wp, p)
     end
 end
 
+-- updateCommand (0x54cc87f) masks both single presses even during pre-cancel.
+local function point_blank(wp, p)
+    local mount = wp.input(p, "ATTACK_SP_00_01", "REVOLVING_STEAK_CONST_START")
+    if mount or wp.kept.ATTACK_SP_00_01 then
+        wp.kept.ATTACK_00, wp.kept.ATTACK_01 = nil, nil
+        return mount, true
+    end
+end
+
 local function burst(wp, p, s)
     if not p.handling:call(wp.api.dull) then
-        if p.handling:call(wp.api.loaded) and wp.input(p, "ATTACK_01", "REVOLVING_STEAK_SHOOT") then
+        local mount, masked = point_blank(wp, p)
+        if mount and can_attach(wp, p) then
+            return wp.start(p, attach, wp.priority)
+        end
+
+        if not masked and p.handling:call(wp.api.loaded) and wp.input(p, "ATTACK_01", "REVOLVING_STEAK_SHOOT") then
             return wp.start(p, rapid, wp.priority)
         end
 
-        if wp.input(p, "ATTACK_00", "PILE_SHOOT") then
+        if not masked and wp.input(p, "ATTACK_00", "PILE_SHOOT") then
             if p.handling:call(wp.api.pile) then
                 return wp.start(p, finish, wp.priority)
             end
@@ -391,9 +444,9 @@ end
 
 local function on_thrust(wp, p, loaded)
     -- Wp07_Pack.table_906e6363 and Wp07.table_47315458 share the R2 + △ + ○ press.
-    local spin = wp.input(p, "ATTACK_01", "REVOLVING_STEAK_START")
-    local mount = wp.input(p, "ATTACK_SP_00_01", "REVOLVING_STEAK_CONST_START")
-    local shoot = wp.input(p, "ATTACK_00", "PILE_SHOOT")
+    local mount, masked = point_blank(wp, p)
+    local spin = not masked and wp.input(p, "ATTACK_01", "REVOLVING_STEAK_START")
+    local shoot = not masked and wp.input(p, "ATTACK_00", "PILE_SHOOT")
     if not (spin or mount or shoot) then
         return
     end
@@ -433,15 +486,17 @@ function stake.commands(wp, p, s)
     if name == load then
         return after_reload(wp, p)
     elseif name == attach then
-        if s.detached and s.fall then
-            return wp.parts.ask_for(p, "cFall", wp.priority)
-        elseif s.detached or s.motion == 25 and s.remaining <= 0 then
+        if s.charged or s.detached and not s.fall then
             return wp.start(p, fire, wp.priority)
+        elseif s.detached then
+            return wp.parts.ask_for(p, "cFall", wp.priority)
         end
 
         return true
     elseif name == fire then
         return s.motion ~= 28
+    elseif name == start or name == rapid then
+        return burst(wp, p, s)
     elseif not follow[name] then
         return
     end
@@ -456,10 +511,6 @@ function stake.commands(wp, p, s)
 
     if loaded and wp.input(p, "ATTACK_SP_00_01", "REVOLVING_STEAK_CONST_START") and can_attach(wp, p) then
         return wp.start(p, attach, wp.priority)
-    end
-
-    if name == start or name == rapid then
-        return burst(wp, p, s)
     elseif (name == finish or name == cannon) and not loaded
         and wp.input(p, "ATTACK_00", "REVOLVING_STEAK_FULLRELOAD_ATTACK") then
         return wp.start(p, load, wp.priority)
@@ -495,6 +546,43 @@ function stake.guide(wp, p, s)
 end
 
 function stake.hooks(wp)
+    local function before(args)
+        local s = wp.state
+        if s and (s.name == attach or s.name == fire) and core.same(s.action, sdk.to_managed_object(args[2])) then
+            thread.get_hook_storage().point_blank = s
+        end
+    end
+
+    local function after_enter(result)
+        local s = thread.get_hook_storage().point_blank
+        local p = s and s == wp.state and wp.player()
+        if p then
+            core.guard("Point Blank entry", entered, wp, p, s)
+        end
+
+        return result
+    end
+
+    local function after_update(result)
+        local s = thread.get_hook_storage().point_blank
+        local p = s and s == wp.state and wp.player()
+        if p then
+            local status = core.guard("Point Blank update", update, wp, p, s, sdk.to_int64(result) == finished)
+            if status ~= nil then
+                return sdk.to_ptr(status)
+            end
+        end
+
+        return result
+    end
+
+    local swing = sdk.find_type_definition("app.cWpAttackActionBase")
+    local land = sdk.find_type_definition("app.PlayerCommonAction.cHunterActionSingleMotionBase")
+    sdk.hook(swing:get_method(API.swing_enter), before, after_enter)
+    sdk.hook(land:get_method(API.land_enter), before, after_enter)
+    sdk.hook(swing:get_method(API.swing_update), before, after_update)
+    sdk.hook(land:get_method(API.land_update), before, after_update)
+
     sdk.hook(sdk.find_type_definition(wp.owner):get_method(API.post), function(args)
         local p, s = wp.player(), wp.state
         if p and s and (follow[s.name or s.class] or s.name == auger and sdk.to_int64(args[4]) & 1 == 0)

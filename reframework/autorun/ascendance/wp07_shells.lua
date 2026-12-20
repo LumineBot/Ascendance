@@ -167,6 +167,14 @@ function shells.pile(wp, p)
     wp.shot = nil
 end
 
+-- ConstShoot.doUpdate (0x836df40) clears the active RS_PILE_CONST lifetime limit.
+function shells.blast(wp)
+    local row = wp.pile_const
+    if row and stakes[row.shot:get_address()] == row and active(row) then
+        shell.set_time(row.object, nil, 0.0)
+    end
+end
+
 function shells.rapid(wp, p)
     if p.handling:call(wp.api.loaded) and not p.handling:call(wp.api.dull) then
         wp.shot = 83
@@ -220,6 +228,12 @@ local function index(wp, p, id, args)
         weapon:call(API.create, 77 + id - 9, info, nil)
         shells.heat(wp, p, 3)
     elseif id == 15 and wp.shot == 80 then
+        -- shootRevolvingSteakPileShell (0xbf74cc9).
+        local info = sdk.to_managed_object(args[4])
+        if info and info:get_type_definition():is_a("app.cShellShootingInfo") then
+            info:set_field("StartJointName", sdk.create_managed_string("VFX_Pile"))
+        end
+
         return 80
     elseif id >= 0 and id < 3 and wp.shot == 83 then
         core.guard("Rapid Burst muzzle", muzzle, sdk.to_managed_object(args[2]), sdk.to_managed_object(args[4]), true)
