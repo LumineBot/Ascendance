@@ -1,5 +1,6 @@
 local core = require("ascendance.core")
 local kit = require("ascendance.kit")
+local motions = require("ascendance.motions")
 local fx = require("ascendance.fx")
 local sound = require("ascendance.sound")
 local status = require("ascendance.status")
@@ -34,9 +35,11 @@ local API = core.api {
     restore = { "app.cWeaponKireaji", "resetKireaji()" },
     sharpen = { "app.cWeaponKireaji", "healKireaji(System.Int32)" },
     potion = { "app.cHunterHealth", "beginPotionHeal(app.PlayerDef.cContinuousHealParam, System.Int32, System.Single)" },
+    timing = { "app.PlayerDef.cContinuousHealParam", "setOverwriteData(System.Single, System.Single, System.Single, System.Single, System.Single)" },
     finish = { "app.cHunterHealth", "endPotionHeal(System.Int32, app.HunterCharacter)" },
     flag = { "app.HunterCharacter", "onHunterContinueFlag(app.HunterDef.CONTINUE_FLAG)" },
     table_flag = { "app.HunterCharacter", "onHunterBTableCommandFlag(app.HunterDef.BTABLE_COMMAND_FLAG)" },
+    set = { "System.Collections.BitArray", "Set(System.Int32, System.Boolean)" },
 }
 
 local param, ids = data.param, data.guide.ids
@@ -70,12 +73,20 @@ local heal = { [1] = "0000", [119] = "0000", [2] = "0001", [197] = "0001", [11] 
     [174] = "0201", [200] = "0201", [177] = "0204", [203] = "0204" }
 local critical = { [167] = "0194", [168] = "0195", [169] = "0196", [125] = "0152", [175] = "0202", [201] = "0202" }
 local whet = { [270] = param.ItemAttackKireajiFish_HealValue, [683] = param.ItemAttackKireajiFishGR_HealValue }
-local sub = {}
+local draw = core.enum("app.motion_track.HunterCommonCancel.TYPE", "WP_ON")
+local force_draw = core.enum("app.WeaponDef.CONTINUE_FLAG", "FORCE_WP_ON")
+local sub, common = {}, {}
 
-for _, name in ipairs({ "USE_DRINK_ITEM", "NO_USE_DRINK_ITEM", "USE_TABLET_ITEM", "NO_USE_TABLET_ITEM", "USE_POWDER_ITEM" }) do
-    local class = name:lower():gsub("^%l", string.upper):gsub("_(%l)", string.upper)
-    sub[data.actions["sub_c" .. class][2]] = { guide = ids["WP01_EXP_" .. name] }
+local function register(action, index, guide)
+    local row = { guide = guide }
+    sub[action[2]], common[index] = row, row
 end
+
+register(data.actions.sub_cUseDrinkItem, core.enum("app.PlayerCommonSubAction.ID", "USE_DRINK_ITEM"), ids.WP01_EXP_USE_DRINK_ITEM)
+register(data.actions.sub_cNoUseDrinkItem, core.enum("app.PlayerCommonSubAction.ID", "NO_USE_DRINK_ITEM"), ids.WP01_EXP_NO_USE_DRINK_ITEM)
+register(data.actions.sub_cUseTabletItem, core.enum("app.PlayerCommonSubAction.ID", "USE_TABLET_ITEM"), ids.WP01_EXP_USE_TABLET_ITEM)
+register(data.actions.sub_cNoUseTabletItem, core.enum("app.PlayerCommonSubAction.ID", "NO_USE_TABLET_ITEM"), ids.WP01_EXP_NO_USE_TABLET_ITEM)
+register(data.actions.sub_cUsePowderItem, core.enum("app.PlayerCommonSubAction.ID", "USE_POWDER_ITEM"), ids.WP01_EXP_USE_POWDER_ITEM)
 
 local toishi = { guide = ids.WP01_EXP_USE_ITEM_TOISHI }
 
@@ -174,23 +185,66 @@ local function coat(p, use)
 end
 
 local function current(p, s)
-    if not p.drawn then
-        return
-    end
-
-    if s.class == "cUseItemToishi" then
+    if p.drawn and s.class == "cUseItemToishi" or not p.drawn and s.category == 0 and s.index == 179 then
         return toishi, p.hunter:call(core.API.base_controller):call(core.API.action_object)
     end
 
     local category, index = core.live_action(p.hunter, true)
-    if category == 2 and sub[index] then
-        return sub[index], p.hunter:call(core.API.sub_controller):call(core.API.action_object)
+    local row = p.drawn and category == 2 and sub[index] or not p.drawn and category == 0 and common[index]
+    if row then
+        return row, p.hunter:call(core.API.sub_controller):call(core.API.action_object)
+    end
+end
+
+-- checkItemAttackOnUpdate (0xd3d3150). The sublayer's _Wp01ItemAttack windows match _BOOST_ITEM_ATTACK.
+local function draw_window(p)
+    local layer = motions.sub_layer(p, 0)
+    if not layer or layer:call(core.API.layer_bank) ~= 2 then
+        return false
+    end
+
+    local motion = layer:call(core.API.layer_motion)
+    local frame = layer:call(core.API.layer_frame)
+    local cancel = data.common_cancel[2][motion]
+    local span = cancel and cancel.BOOST_ITEM_ATTACK and cancel.BOOST_ITEM_ATTACK[1]
+    if not span or frame < span[1] or frame > span[2] or frame == span[2] and frame < layer:call(core.API.layer_end) then
+        return false
+    end
+
+    -- plc_ItemUse_202 opens draw at frame 0. The base game opens pre-draw at 19 and draw at 34.
+    if motion >= 202 and motion <= 204 and frame < 34 then
+        local tracks = p.hunter:get_field("_HunterMotionSupporter"):get_field("_CommonCancelMotionSeq")
+        local seq = tracks and tracks:get_size() > 1 and tracks:get_element(1)
+        if seq and seq:get_type_definition():is_a("app.motion_track.HunterCommonCancel") then
+            if frame < 19 then
+                seq:get_field("_PreCancelFlags"):call(API.set, draw, true)
+            end
+
+            seq:get_field("_CancelFlags"):call(API.set, draw, true)
+        end
+    end
+
+    return true
+end
+
+local function start(wp, p, use, sheathed)
+    if not use.spent and available(p, use.id) then
+        if sheathed then
+            p.hunter:call(wp.api.flag, force_draw)
+        end
+
+        return wp.start(p, "cBoostItemAttack", "attack guard aim walk whetstone", { use = use })
     end
 end
 
 function item.commands(wp, p, s)
     if s.name or wp.pending then
         return
+    end
+
+    -- checkItemAttackOnWpOn (0x5cf2010) runs after the normal or moving draw starts.
+    if s.draw_item then
+        return start(wp, p, s.draw_item, true)
     end
 
     local row, action = current(p, s)
@@ -229,6 +283,20 @@ function item.commands(wp, p, s)
         wp.using = use
     end
 
+    if not p.drawn then
+        if row == toishi then
+            -- checkItemAttackCommand (0xd490cc0), _Wp01ItemAttack spans plc_ItemUse_330 only.
+            if p.bank == 2 and p.motion_id == 330 and p.frame >= 0 and p.frame <= 77
+                and action:get_field("_Phase") == 0 and core.command(p, "ATTACK_00_DELAY") then
+                return start(wp, p, use, true)
+            end
+        else
+            use.decided = available(p, id) and draw_window(p)
+        end
+
+        return
+    end
+
     -- cWp01CanItemAttack.executeNormal (0x1a2eed0).
     local _, cancel = wp.tracks(p)
     local open = wp.parts.open(p, cancel, "BOOST_ITEM_ATTACK")
@@ -237,8 +305,8 @@ function item.commands(wp, p, s)
         use.pushed = use.pushed or core.command(p, "ATTACK_00") or core.command(p, "ATTACK_SP_00")
     end
 
-    if open and use.pushed and available(p, id) then
-        return wp.start(p, "cBoostItemAttack", "attack guard aim walk whetstone", { use = use })
+    if open and use.pushed then
+        return start(wp, p, use)
     end
 end
 
@@ -250,6 +318,13 @@ function item.enter(wp, p, s)
     if s.name == "cBoostItemAttack" then
         s.use = s.options.use
         wp.using = nil
+    elseif wp.using and wp.using.decided then
+        -- checkItemAttackOnExit (0xd3d32b0) discards the item on every other transition.
+        if s.class == "cWpOn" or s.class == "cWpMoveOn" then
+            s.draw_item = wp.using
+        else
+            wp.using = nil
+        end
     end
 end
 
@@ -481,6 +556,11 @@ function item.install(wp)
         local p = wp.player()
         local use = wp.consuming or wp.using or wp.pending and wp.pending.options.use
         if p and use and sdk.to_int64(args[3]) == use.id and core.same(p.hunter:call(API.extend), sdk.to_managed_object(args[2])) then
+            -- Whetstone skips resetKireaji (base game 0x8a8dad5). The beta heals directly at 0xcddefb.
+            if use == wp.consuming and not use.spent and use.row == toishi and use.id == 20 then
+                p.handling:call(API.sharpness):call(API.sharpen, param.ItemAttackToishi_HealValue)
+            end
+
             use.spent = true
             wp.used_action = use.action
         end
@@ -488,17 +568,29 @@ function item.install(wp)
 
     sdk.hook(sdk.find_type_definition("app.cHunterHealth"):get_method(API.potion), function(args)
         local p, use = wp.player(), wp.consuming
-        if p and use and heal[use.id] and core.same(p.hunter:call(core.API.health), sdk.to_managed_object(args[2])) then
+        if p and use and use.kind == "DRINK" and heal[use.id]
+            and core.same(p.hunter:call(core.API.health), sdk.to_managed_object(args[2])) then
             use.potion = sdk.to_int64(args[4])
             local ratio = param["ItemAttackEnchant_" .. heal[use.id]].UseHealRate
             args[5] = sdk.float_to_ptr(sdk.to_float(args[5]) * ratio)
+            use.potion_context = sdk.to_int64(args[1])
+        end
+    end)
+
+    -- Zero both stage times after Speed Eating for the instant heal (base game 0x4696882, beta 0x5c1eda6).
+    sdk.hook(sdk.find_type_definition("app.PlayerDef.cContinuousHealParam"):get_method(API.timing), function(args)
+        local use = wp.consuming
+        if use and use.potion_context == sdk.to_int64(args[1]) then
+            use.potion_context = nil
+            args[6] = sdk.float_to_ptr(0.0)
+            args[7] = sdk.float_to_ptr(0.0)
         end
     end)
 
     sdk.hook(sdk.find_type_definition("app.cWeaponKireaji"):get_method(API.restore), function(args)
         local p, use = wp.player(), wp.consuming
-        if p and use and use.row == toishi and core.same(p.handling:call(API.sharpness), sdk.to_managed_object(args[2])) then
-            p.handling:call(API.sharpness):call(API.sharpen, whet[use.id] or param.ItemAttackToishi_HealValue)
+        if p and use and whet[use.id] and core.same(p.handling:call(API.sharpness), sdk.to_managed_object(args[2])) then
+            p.handling:call(API.sharpness):call(API.sharpen, whet[use.id])
             return sdk.PreHookResult.SKIP_ORIGINAL
         end
     end)
