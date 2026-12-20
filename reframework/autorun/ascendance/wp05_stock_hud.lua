@@ -16,7 +16,7 @@ local API = core.api {
         .. "System.Func`1<app.GUIUtilApp.ComparisonResultType>, app.ColorPreset.TYPE)" },
 }
 
-local parry = core.enum("app.Wp05Def.WP05_MUSIC_SKILL_TYPE", "SP_PARRY_SOUND_ATTACK")
+local invalid = core.enum("app.Wp05Def.WP05_MUSIC_SKILL_TYPE", "INVALID")
 local normal = core.enum("app.ColorPreset.TYPE", "MAX")
 local full = core.enum("app.ColorPreset.TYPE", "TXT_Max")
 local empty = core.enum("app.ColorPreset.TYPE", "TXT_Sub")
@@ -57,7 +57,7 @@ local function update(screen, p, count)
         stock_hud.reset()
     end
 
-    if screen:get_field("_UISpMusicStockBuffer") ~= parry then
+    if screen:get_field("_UISpMusicStockBuffer") == invalid then
         if hud and hud.value then
             hud.state:call(API.state, "HIDDEN")
             hud.value = nil
@@ -89,13 +89,13 @@ function stock_hud.hooks(wp, count)
     sdk.hook(td:get_method(API.update), function(args)
         local p = wp.player()
         if p then
-            core.guard("Offset Melody HUD", update, sdk.to_managed_object(args[2]), p, count)
+            core.guard("Special melody HUD", update, sdk.to_managed_object(args[2]), p, count)
         end
     end)
 
     sdk.hook(td:get_method(API.reset), function(args)
         if hud and hud.owner == sdk.to_int64(args[2]) then
-            core.guard("Offset Melody HUD", stock_hud.reset)
+            core.guard("Special melody HUD", stock_hud.reset)
         end
     end)
 end

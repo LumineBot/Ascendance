@@ -19,27 +19,33 @@ function special.count(p)
         return 0
     end
 
-    return skill == parry and spare[h:get_address()] and 2 or 1
+    return spare[h:get_address()] == skill and 2 or 1
 end
 
--- playTone (0xeb1f02) gives Offset Melody two uses. The HUD previews notes on a separate buffer.
+-- #18 extends playTone's second use (0xeb1f02) to all special melodies.
 local function stock(h, song)
     if song:get_field("_IsPlayable") then
-        spare[h:get_address()] = song:get_field("_MusicSkillID") == parry or nil
+        spare[h:get_address()] = song:get_field("_MusicSkillID")
     end
 end
 
 local function before_use(wp, receiver, exit)
     local p = wp.player()
-    if not p or not spare[p.handling:get_address()] then
+    if not p then
         return
     end
 
     local h = p.handling
+    local skill = spare[h:get_address()]
+    if not skill or exit and skill ~= parry then
+        return
+    end
+
     local owner = exit and wp.action(p, "cSpParrySoundAttack") or h
-    if core.same(owner, receiver) and h:get_field("_SpMusicStockBuff") == parry then
+    if core.same(owner, receiver) and h:get_field("_SpMusicStockBuff") == skill then
         local state = thread.get_hook_storage()
         state.horn = h
+        state.skill = skill
         state.row = h:get_field("_SpMusicStockBuff_MusicDataIdBuff")
     end
 end
@@ -49,7 +55,7 @@ local function after_use(state)
     local h = state.horn
     if h and h:get_field("_SpMusicStockBuff") == empty then
         h:set_field("_SpMusicStockBuff_MusicDataIdBuff", state.row)
-        h:set_field("_SpMusicStockBuff", parry)
+        h:set_field("_SpMusicStockBuff", state.skill)
         spare[h:get_address()] = nil
     end
 end
