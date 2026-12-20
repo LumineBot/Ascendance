@@ -41,6 +41,8 @@ local wp = weapon.new(data, {
         cBoostSwordEnergySlashCharge = { "cSwordSlash1", "cAxeVSlash" },
         cBoostSwordEnergySlash = swords,
         cBoostSwordEnergySlashNoCharge = swords,
+        -- Stationary Full Release keeps this action through the morph back to sword.
+        cBoostSuperDischargeSlash = swords,
         cAxeSuperDischargeEnd = swords,
     },
     clips = {
@@ -217,6 +219,7 @@ function wp.charge_master(s, args)
 end
 
 function wp.hooks()
+    axe.install(wp)
     driver.install(wp)
     shell.install(wp)
     hud.install(wp)
