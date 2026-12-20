@@ -49,6 +49,11 @@ Alternatively, Disable the mod from *Script Generated UI → Ascendance* in the 
 Boost has no manual off in the beta: it ends when its timer runs out.  
 These buttons can be re-mapped from the REFramework menu: *Script Generated UI → Ascendance*.
 
+## Contributing
+
+Please note that the repository is strictly for backporting Ascendance beta content as accurate and usable as possible.  
+Therefore, please refrain from raising a pull request to add or implement arbitrary content or content from other series.  
+
 ## License
 
 Public domain.
