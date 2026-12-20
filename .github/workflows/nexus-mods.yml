@@ -60,7 +60,16 @@ jobs:
 
       - name: Package tagged commit
         if: steps.download.outputs.matches != 'true'
-        run: bash .github/package.sh "$ARCHIVE"
+        run: |
+          set -euo pipefail
+          git archive -o "$ARCHIVE" HEAD -- natives reframework modinfo.ini ascendance_files.txt
+          unzip -tq "$ARCHIVE"
+
+          {
+            unzip -p "$ARCHIVE" ascendance_files.txt | sed '/^#/d; s/^[* ] //'
+            echo ascendance_files.txt
+          } | sort > "$RUNNER_TEMP/expected-files.txt"
+          unzip -Z1 "$ARCHIVE" | sed '/\/$/d' | sort | diff -u "$RUNNER_TEMP/expected-files.txt" -
 
       - name: Update Ascendance Backport
         uses: Nexus-Mods/upload-action@98532f7670c27cbecc78fae03fa3e278147827e2 # v1.0.0-beta.11

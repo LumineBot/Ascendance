@@ -58,7 +58,16 @@ jobs:
           fi
 
       - name: Package release
-        run: bash .github/package.sh "$ARCHIVE"
+        run: |
+          set -euo pipefail
+          git archive -o "$ARCHIVE" HEAD -- natives reframework modinfo.ini ascendance_files.txt
+          unzip -tq "$ARCHIVE"
+
+          {
+            unzip -p "$ARCHIVE" ascendance_files.txt | sed '/^#/d; s/^[* ] //'
+            echo ascendance_files.txt
+          } | sort > "$RUNNER_TEMP/expected-files.txt"
+          unzip -Z1 "$ARCHIVE" | sed '/\/$/d' | sort | diff -u "$RUNNER_TEMP/expected-files.txt" -
 
       - name: Push version and create draft
         run: |
