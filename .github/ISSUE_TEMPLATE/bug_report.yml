@@ -4,8 +4,8 @@ body:
   - type: checkboxes
     id: duplicate
     attributes:
-      label: Check on the [existing open issues](https://github.com/LumineBot/Ascendance-Backport/issues?q=is%3Aissue+state%3Aopen)
-      description: Have you check if the bug has been reported already?
+      label: Check on the existing open issues
+      description: Have you check if the bug has been reported already? (Check it [here](https://github.com/LumineBot/Ascendance-Backport/issues?q=is%3Aissue+state%3Aopen))
       options:
         - label: I didn't found existing bug report for my issue
           required: true
