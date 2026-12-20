@@ -19,7 +19,7 @@ The following has been fully or partially backported:
 > Light Bowgun and Heavy Bowgun magazines and compressed ammo's availability are added by the mod based on the pattern observed in the beta client. 
 > This is because the beta client does not include such data apart from the playable weapons.
 >
-> Multiplayer is completely untested yet.
+> Multiplayer is work to certain extent. See [#8](https://github.com/LumineBot/Ascendance-Backport/issues/8).
 
 ## Install
 
