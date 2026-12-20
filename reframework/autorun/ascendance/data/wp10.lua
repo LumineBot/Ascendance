@@ -17183,6 +17183,18 @@ return {
       [22295] = {16, 32},
       [-1303595904] = {455, 56},
     },
+    kind = "Wp10",
+    resource = "Ascendance/Player/Wp10/actionguidedata_wp10.user",
+    aim_resource = "Ascendance/Player/Wp10/actionguidedata_wp10markingshellaim.user",
+    actions = {
+      [2015] = {-448700960, 21577},
+      [2016] = {-448700960, 21577},
+      [2017] = {-448700960, 21577},
+      [2018] = {-448700960, 21577},
+      [2019] = {461101504, 9764},
+      [2020] = {461101504, 9764},
+      [2031] = {569344320, 25885},
+    },
   },
   combo = {
     rows = {

@@ -22840,7 +22840,14 @@ return {
       [8482] = {5, 2, 7, 7, 7, 7, 7, 7, 7},
       [24479] = {7, 7, 5, 2, 7},
     },
-    lookup = "get_ActionGuideData_Wp01()",
+    kind = "Wp01",
+    resource = "Ascendance/Player/Wp01/actionguidedata_wp01.user",
+    actions = {
+      [1004] = {-1979692928, 24479},
+      [1005] = {-1979692928, 24479},
+      [1041] = {-432023520, 28085},
+      [1047] = {-1, 16435},
+    },
   },
   combo = {
     rows = {

@@ -11,8 +11,6 @@ local API = core.api {
     log = { "app.cGUIActionGuideController", "getCamouflageViewParam_Wp10(app.ACTION_GUIDE_PL_PARAM)" },
     timer = { "app.cHunterWp10Handling", "get_ChargeTimer()" },
     combo = { "app.user_data.cActionGuideDataSetting", "get_ActionGuideData_Wp10Cobmo()" },
-    sub_info = { "app.HunterCharacter", "get_CurrentSubActionInfo()" },
-    sub_set = { "app.HunterCharacter.cCurSubActionInfo", "set_ActionGuideID(System.Int32)" },
 }
 
 -- getTransitionActions_ROD returns a managed array through the hook (base 0x5d0a182).
@@ -236,14 +234,8 @@ return function(wp)
             return nil
         end
 
-        if wp.sub_boost and API.sub_info and API.sub_set then
-            local info = p.hunter:call(API.sub_info)
-            if info then
-                info:call(API.sub_set, ids.WP10_EXP_BOOST_INSECT_ATTACK)
-            end
-        end
-
-        return current(wp, p, state)
+        local id, call = current(wp, p, state)
+        return id, call, wp.sub_boost and ids.WP10_EXP_BOOST_INSECT_ATTACK or nil
     end
 
     install_slots(wp)

@@ -135,8 +135,8 @@ local function take(weapon)
     end
 
     if current then
-        core.guard("button guide reset", guide.reset)
         core.guard("weapon change", current.leave)
+        core.guard("button guide reset", guide.reset)
     end
 
     current, kit.current = weapon, weapon and weapon.parts

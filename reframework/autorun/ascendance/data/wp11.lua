@@ -14448,7 +14448,10 @@ return {
       [16762] = {7, 7, 7, 5, 2, 7, 7, 7},
       [18798] = {7, 7, 7, 5, 2, 7, 7, 7, 7, 7},
     },
-    lookup = "get_ActionGuideData_Wp11()",
+    kind = "Wp11",
+    resource = "Ascendance/Player/Wp11/actionguidedata_wp11.user",
+    actions = {
+    },
   },
   combo = {
     rows = {
