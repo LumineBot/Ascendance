@@ -100,17 +100,26 @@ local function end_loop(wp, p, handle, name)
     end
 end
 
-local function loop(wp, p, handle, name)
+local function loop(wp, p, handle, name, body)
     if fx.alive(handle) then
         return handle
     end
 
-    handle = power.effect(wp, p, name)
+    handle = power.effect(wp, p, name, body)
     if handle then
         handle.loop = true
     end
 
     return handle
+end
+
+function power.rush(wp, p, active)
+    if active and not p.mute_body then
+        wp.rush_loop = loop(wp, p, wp.rush_loop, "ADD_BOOST_RUSH_ADD", true)
+    elseif wp.rush_loop then
+        end_loop(wp, p, wp.rush_loop, "ADD_BOOST_RUSH_ADD")
+        wp.rush_loop = nil
+    end
 end
 
 local function end_stance(wp, p)
@@ -591,6 +600,7 @@ function power.install(wp)
 end
 
 function power.reset(wp, p)
+    power.rush(wp, p, false)
     status.reset()
     wp.guarding = false
     end_stance(wp, p)

@@ -11,6 +11,7 @@ local API = core.api {
     clear = { "app.HunterCharacter", "offHunterBTableCommandFlag(app.HunterDef.BTABLE_COMMAND_FLAG)" },
     add = { "app.cHunterWp06Handling", "rushLevelAdd()" },
     sub = { "app.cHunterWp06Handling", "rushLevelSub()" },
+    effect = { "app.cHunterWp06Handling", "callRushAddEffect()" },
     strong = { "app.cHunterWp06Handling", "set_IsStrongRush(System.Boolean)" },
     stop = { "app.cHunterWp06Handling", "requestRushToGuard()" },
     status = { "app.HunterCharacter", "get_HunterStatus()" },
@@ -40,6 +41,7 @@ local API = core.api {
 
 local sub = core.enum("app.AppActionDef.LAYER", "SUB")
 local guard = core.enum("app.HunterDef.STATUS_FLAG", "GUARD")
+local damage = core.enum("app.HunterDef.ACTION_ATTR", "DAMAGE")
 local moment = core.enum("app.HunterDef.BTABLE_COMMAND_FLAG", "WP06_RUSH_LEVEL_MAX_MOMENT")
 local dodge = core.enum("app.HunterStaminaUseTrigger.TYPE_Fixed", "STEP_DODGE")
 local neutral = core.enum("app.PlayerCommand.TYPE", "DODGE_NEUTRAL")
@@ -104,6 +106,7 @@ function rush.enter(wp, p, s, old)
         wp.single_motion(p, s, 24)
     elseif class == "cStrongStinger" and boosted(p, old) then
         s.finisher = true
+        s.rush_effect = true
         wp.replace(s, wp.action(p, class), "_Motion", wp.motion(21))
     elseif class == "cSlopeRushStart" and s.boosted then
         wp.single_motion(p, s, 22)
@@ -235,14 +238,22 @@ function rush.step(wp, p, s)
         guard_step(wp, p, s)
     elseif thrust[s.class] then
         s.rush_start = thrust_start(wp, p, s)
-    elseif s.fresh and s.finisher and s.class == "cStrongStinger" then
-        power.effect(wp, p, "ADD_BOOST_RUSH_ADD", true)
+    elseif s.rush_effect and p.bank == wp.data.bank and p.motion_id == 21 and wp.fired(p, s, "ActionTrg1") then
+        s.rush_effect = false
     elseif boost.active and (sliding[s.class] or air[s.class] or s.class == "cLandingToRush")
         and p.handling:get_field("_RushLevel") ~= 1 then
         if p.drawn and (sliding[s.class] or air[s.class]) then
             p.handling:call(API.add)
         elseif s.class == "cLandingToRush" and p.hunter:call(API.motion):call(API.basic):call(API.trigger) then
             p.handling:call(API.add)
+        end
+    end
+
+    -- cHunterWp06Handling.doUpdate clears the rush on damage before updating effects (0x2e203c).
+    if p.bank == wp.data.bank and p.motion_id == 20 or boost.active and p.handling:get_field("_RushLevel") == 1 then
+        local action = p.hunter:call(core.API.base_controller):call(core.API.action_object)
+        if action and action:get_type_definition():is_a("app.cHunterActionBase") and action:call(core.API.is_attr, damage) then
+            reset_level(p)
         end
     end
 end
@@ -475,8 +486,26 @@ function rush.guide(wp, p, s)
     end
 end
 
+-- callRushAddEffect (0x2e2a86) and cStrongStinger (0x1064e48) renew the same loop.
+local function effect(wp, p, s)
+    local active = boost.active and p.handling:get_field("_RushLevel") == 1
+    power.rush(wp, p, s.rush_effect or active and not reset_on_exit[s.class])
+
+    if active then
+        return sdk.PreHookResult.SKIP_ORIGINAL
+    end
+end
+
 function rush.install(wp)
-    sdk.hook(sdk.find_type_definition(wp.owner):get_method(API.sub), function(args)
+    local handling = sdk.find_type_definition(wp.owner)
+    sdk.hook(handling:get_method(API.effect), function(args)
+        local p, s = wp.player(), wp.state
+        if p and wp.ready and s and core.same(p.handling, sdk.to_managed_object(args[2])) then
+            return core.guard("Lance rush effect", effect, wp, p, s)
+        end
+    end)
+
+    sdk.hook(handling:get_method(API.sub), function(args)
         local p, s = wp.player(), wp.state
         if p and s and step[s.class] and core.same(p.handling, sdk.to_managed_object(args[2])) and boosted(p, s) then
             return sdk.PreHookResult.SKIP_ORIGINAL
