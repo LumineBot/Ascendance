@@ -1,0 +1,67 @@
+name: Prepare release
+run-name: Prepare release ${{ inputs.version }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version (e.g. 0.9.21)
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency: prepare-release
+
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ inputs.version }}
+      ARCHIVE: Ascendance-Backport-${{ inputs.version }}.zip
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check version
+        run: |
+          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ || ${#VERSION} -gt 30 ]]; then
+            echo "::error::Enter a version like 0.9.21."
+            exit 1
+          fi
+
+          tag=$(git ls-remote --tags origin "refs/tags/$VERSION")
+          releases=$(gh api --paginate 'repos/{owner}/{repo}/releases?per_page=100' --jq '.[].tag_name')
+          if [[ -n "$tag" ]] || grep -Fxq "$VERSION" <<< "$releases"; then
+            echo "::error::A tag or release already exists for $VERSION."
+            exit 1
+          fi
+
+      - name: Draft release notes
+        run: |
+          previous=$(gh release view --json tagName --jq .tagName)
+          echo "**Full Changelog**: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/$previous...$VERSION" > notes.md
+          echo >> notes.md
+          gh api --paginate "repos/{owner}/{repo}/compare/$previous...$GITHUB_SHA" \
+            --jq '.commits[] | select(.parents | length == 1) | "- " + (.commit.message | split("\n")[0])' >> notes.md
+
+      - name: Update modinfo.ini
+        run: |
+          test "$(grep -c '^version=' modinfo.ini)" -eq 1
+          if ! grep -Fxq "version=$VERSION" modinfo.ini; then
+            sed -i "s/^version=.*/version=$VERSION/" modinfo.ini
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Bump version to $VERSION" -- modinfo.ini
+          fi
+
+      - name: Package release
+        run: bash .github/package.sh "$ARCHIVE"
+
+      - name: Push version and create draft
+        run: |
+          git push origin HEAD:refs/heads/main
+          gh release create "$VERSION" "$ARCHIVE" --draft --target "$(git rev-parse HEAD)" \
+            --title "$VERSION" --notes-file notes.md

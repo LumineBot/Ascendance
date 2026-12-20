@@ -1,0 +1,76 @@
+name: Publish to Nexus Mods
+
+on:
+  release:
+    types: [released]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nexus-mods
+  queue: max
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      FILE_ID: '8650317'
+      ARCHIVE: Ascendance-Backport-${{ github.event.release.tag_name }}.zip
+    steps:
+      - name: Check Nexus Mods versions
+        id: release
+        shell: bash
+        env:
+          NEXUSMODS_API_KEY: ${{ secrets.NEXUSMODS_API_KEY }}
+        run: |
+          : "${NEXUSMODS_API_KEY:?Set the NEXUSMODS_API_KEY repository secret.}"
+          version="${GITHUB_REF_NAME#v}"
+          if [[ ! "$version" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]{0,29}$ ]]; then
+            echo "::error::The tag cannot be used in the Nexus Mods version and file name."
+            exit 1
+          fi
+
+          versions=$(curl --fail --silent --show-error --retry 3 \
+            -H "apikey: $NEXUSMODS_API_KEY" "https://api.nexusmods.com/v3/mod-files/$FILE_ID/versions" \
+            | jq -er '.data.versions[].version')
+          if grep -Fxq -- "$version" <<< "$versions"; then
+            echo "::error::Version $version is already on Nexus Mods. Check its changelog before retrying."
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Download release ZIP
+        id: download
+        if: contains(github.event.release.assets.*.name, env.ARCHIVE)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --pattern "$ARCHIVE"
+          unzip -tq "$ARCHIVE"
+          # git archive stores the commit SHA in the ZIP comment.
+          if [[ "$(unzip -z "$ARCHIVE" | tail -n 1)" == "$GITHUB_SHA" ]]; then
+            echo "matches=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.download.outputs.matches != 'true'
+        with:
+          persist-credentials: false
+
+      - name: Package tagged commit
+        if: steps.download.outputs.matches != 'true'
+        run: bash .github/package.sh "$ARCHIVE"
+
+      - name: Update Ascendance Backport
+        uses: Nexus-Mods/upload-action@98532f7670c27cbecc78fae03fa3e278147827e2 # v1.0.0-beta.11
+        with:
+          api_key: ${{ secrets.NEXUSMODS_API_KEY }}
+          file_id: ${{ env.FILE_ID }}
+          mod_id: '30034706306597'
+          filename: ${{ env.ARCHIVE }}
+          display_name: Ascendance Backport ${{ steps.release.outputs.version }}
+          description: 'IMPORTANT: If you have previous version installed, please uninstall them first.'
+          version: ${{ steps.release.outputs.version }}
+          update_mod_version: true
+          changelog: ${{ github.event.release.body }}
