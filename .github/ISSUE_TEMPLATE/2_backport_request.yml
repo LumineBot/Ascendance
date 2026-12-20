@@ -1,0 +1,38 @@
+
+name: Backport request
+about: Suggest an idea of content to backport
+title: ''
+body:
+  - type: checkboxes
+    id: duplicate
+    attributes:
+      label: Check on the existing open issues
+      description: Have you check if similar request has been requested already? (Check it [here](https://github.com/LumineBot/Ascendance-Backport/issues?q=is%3Aissue+state%3Aopen))
+      options:
+        - label: I didn't found existing similar request
+          required: true
+
+  - type: checkboxes
+    id: backport
+    attributes:
+      label: Backport content
+      description: Have you confirmed that the content or feature that being requested exists in Ascendance beta?
+      options:
+        - label: I confirmed that my proposal is to backport existing content or feature and not a new feature or backport from other series
+          required: true
+
+  - type: textarea
+    id: content
+    attributes:
+      label: Content to backport
+      description: Provide the details what content or feature that you would like to see.
+    validations:
+      required: true
+      
+  - type: upload
+    id: screenshots
+    attributes:
+      label: Upload screenshots or video clip
+      description: If applicable, add screenshots or video clip to help elaborate the details.
+    validations:
+      required: false
