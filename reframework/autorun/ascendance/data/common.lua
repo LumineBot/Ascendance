@@ -442,6 +442,8 @@ return {
         },
       },
     },
+    kind = "Common",
+    resource = "Ascendance/Player/actionguidedatacommon.user",
   },
   play_guide = {
     tabs = {

@@ -6,6 +6,11 @@ local motions = require("ascendance.motions")
 local axe = {}
 
 local API = core.api {
+    update = { "app.cWpAttackActionBase", "doUpdate()" },
+    finish = { "app.Wp09Action.cAxeFinishDischargeSlash", "doUpdate()" },
+    super = { "app.Wp09Action.cAxeSuperDischargeSlash", "doUpdate()" },
+    lever = { "app.motion_track.HunterBasic", "get_ActionTrg3()" },
+    previous = { "via.motion.TreeLayer", "get_PrevFrame()" },
     status = { "app.HunterCharacter", "get_HunterStatus()" },
     skills = { "app.cHunterStatus", "get_HunterSkill()" },
     reload_rate = { "app.cHunterSkill", "getSkillReloadUpMotionSpeed()" },
@@ -14,7 +19,6 @@ local API = core.api {
     motion = { "app.HunterCharacter", "get_HunterMot()" },
     basic = { "app.HunterCharacter.cMotionSupporter", "get_BaseBasicMotionSeq()" },
     branch = { "app.motion_track.HunterBasic", "get_ActionBTableTrg()" },
-    turn_info = { "app.cHunterBaseActionBase", "get_StartTurnInfo()" },
     direction = { "app.cHunterActionArg", "get_ActionInputWorldDir()" },
     rotate = { "app.HunterCharacter", "startAngleYRotator(System.Single, System.Single, "
         .. "app.mcAngleYRotator.SET_TYPE, via.curve.EaseType, System.Boolean)" },
@@ -28,7 +32,8 @@ local API = core.api {
 local hit = core.enum("app.HunterDef.PARRY_STATE", "HIT")
 local success = core.enum("app.HunterDef.PARRY_STATE", "SUCCESS")
 local saw = core.enum("app.Wp09Def.AXE_SAW_HIT_STOP_STATE", "HIT")
-local no_turn = core.enum("app.HunterDef.ACTION_START_TURN_TYPE", "NONE")
+local ended = core.enum("ace.ActionDef.UPDATE_RESULT", "END")
+local ongoing = core.enum("ace.ActionDef.UPDATE_RESULT", "CONTINUE")
 local offset = kit.set("cAxeDischargeSlash", "cAxeDischargeSlash2")
 local regular = kit.set("cAxeFinishDischargeSlash", "cAxeSuperDischargeSlash")
 local full = kit.set("cBoostSuperDischargeSlash", "cBoostSuperDischargeSlashMove")
@@ -124,8 +129,8 @@ function axe.enter(wp, p, s, old)
         local morph = old and (old.name == "cAxeSuperDischargeQuickReload"
             or full[s.name] and old.class == "cAxeDischargeStart_2")
         s.transform = morph and p.hunter:call(wp.api.has, wp.transform)
-    elseif s.name == "cAxeSuperDischargeEnd" and old and old.tail then
-        wp.replace(s, s.action:call(API.turn_info), "_StartTurnType", no_turn)
+    elseif s.name == "cAxeSuperDischargeEnd" and old then
+        s.follow = old.follow
     end
 end
 
@@ -156,12 +161,59 @@ function axe.recover(wp, p, s)
     end
 end
 
-local function finish(wp, p, s)
-    if s.tail then
-        s.done = motions.over(p)
-    elseif wp.fired(p, s, "ActionTrg2") then
-        p.handling:call(wp.api.change, wp.sword)
+-- cAxeSuperDischargeEnd.doUpdate (0xcd20c44) continues into 520 on the same action.
+local function continue_recovery(wp, p, s)
+    wp.play(p, s, wp.data.main_bank << 12 | 520)
+    s.tail = false
+    return true
+end
+
+-- Both SAED routes start EX46 at the previous layer frame (0xc200af3, 0x1adc1a7).
+local function windup(wp, p, s)
+    if p.layer:call(core.API.layer_bank) ~= wp.data.main_bank or p.layer:call(core.API.layer_motion) ~= 519 then
+        return
     end
+
+    if not p.hunter:call(API.motion):call(API.basic):call(API.lever) then
+        return
+    end
+
+    s.lever_checked = true
+    local arg = p.hunter:call(core.API.hunter_context):call(core.API.action_arg)
+    if not arg:call(core.API.input_on) or s.class == "cAxeFinishDischargeSlash" and not forward(p) then
+        motions.set(p, wp.motion(46), p.layer:call(API.previous), true)
+    end
+end
+
+function axe.install(wp)
+    local function check_lever(args)
+        local p, s = wp.player(), wp.state
+        if p and s and not s.name and regular[s.class] and not s.lever_checked
+            and core.same(wp.action(p, s.class), sdk.to_managed_object(args[2])) then
+            core.guard("SAED windup", windup, wp, p, s)
+        end
+    end
+
+    sdk.hook(sdk.find_type_definition("app.Wp09Action.cAxeFinishDischargeSlash"):get_method(API.finish), check_lever)
+    sdk.hook(sdk.find_type_definition("app.Wp09Action.cAxeSuperDischargeSlash"):get_method(API.super), check_lever)
+
+    sdk.hook(sdk.find_type_definition("app.cWpAttackActionBase"):get_method(API.update), function(args)
+        local s = wp.state
+        if s and s.tail and core.same(s.action, sdk.to_managed_object(args[2])) then
+            thread.get_hook_storage().tail = s
+        end
+    end, function(result)
+
+        local s = wp.state
+        if s and s.tail and thread.get_hook_storage().tail == s and sdk.to_int64(result) == ended then
+            local p = wp.player()
+            if p and core.guard("Full Discharge recovery", continue_recovery, wp, p, s) then
+                return sdk.to_ptr(ongoing)
+            end
+        end
+
+        return result
+    end)
 end
 
 local function discharge(wp, p, s)
@@ -208,24 +260,21 @@ function axe.step(wp, p, s)
     elseif full[s.name] then
         discharge(wp, p, s)
     elseif s.name == "cAxeSuperDischargeEnd" then
-        finish(wp, p, s)
-    elseif regular[s.class] then
-        -- 0xc200974 and 0x1adc0f0 choose the stationary motion on different inputs.
-        if p.bank == wp.data.main_bank and p.motion_id == 519 and wp.fired(p, s, "ActionTrg3") then
-            if not kit.steering(p) or s.class == "cAxeFinishDischargeSlash" and not forward(p) then
-                wp.play(p, s, 46, p.frame)
-            end
+        if not s.tail and not regular[s.class] and wp.fired(p, s, "ActionTrg2") then
+            p.handling:call(wp.api.change, wp.sword)
         end
     end
 end
 
-local function recovery(wp, p, s)
-    if kit.phase_now(wp.tracks(p), p.frame) == "PHASE_3" then
-        if wp.input(p, "ATTACK_00", "AXE_00_COMBO") then
-            return wp.ask(p, follow[weapon.direction(p)] or "cAxeUSlash")
-        end
-    elseif wp.input(p, "ATTACK_00_01", "SWORD_SHIELD_ATTACK") then
-        return wp.ask(p, "cSwordDashSlash")
+local function recovery(wp, p, s, tail)
+    if kit.press("ATTACK_00").pushed then
+        s.follow = follow[weapon.direction(p)]
+    end
+
+    local flag = s.follow and "AXE_MOVE_SLASH" or "AXE_00_COMBO"
+    local _, cancel = wp.tracks(p)
+    if wp.parts.taken(p, "ATTACK_00", wp.parts.pre_open(p, cancel, flag), not tail and wp.parts.open(p, cancel, flag)) then
+        return wp.ask(p, s.follow or "cAxeUSlash")
     end
 end
 
@@ -257,15 +306,17 @@ function axe.commands(wp, p, s)
             end
         end
 
+        recovery(wp, p, s, true)
+
         if s.done then
             return wp.begin(p, "cAxeSuperDischargeEnd", { motion = wp.data.main_bank << 12 | 520 })
         end
     elseif s.name == "cAxeSuperDischargeEnd" then
-        if s.tail and s.done then
-            return wp.begin(p, "cAxeSuperDischargeEnd", { motion = wp.data.main_bank << 12 | 520 })
+        if s.tail or kit.phase_now(wp.tracks(p), p.frame) == "PHASE_3" then
+            return recovery(wp, p, s, s.tail)
+        elseif wp.input(p, "ATTACK_00_01", "SWORD_SHIELD_ATTACK") then
+            return wp.ask(p, "cSwordDashSlash")
         end
-
-        return recovery(wp, p, s)
     end
 end
 

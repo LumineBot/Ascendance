@@ -167,6 +167,12 @@ function wp.handling(p, s)
     shield.update(wp, p, s)
 end
 
+function wp.after(p)
+    if wp.shell_glow and wp.shell_glow.frame ~= kit.frame then
+        effects.stop_shell(wp, p)
+    end
+end
+
 function wp.dash(p, front)
     local _, cancel = wp.tracks(p)
     if p.commands and parts.open(p, cancel, "DASH_SLASH") and p.commands:call(core.API.check_normal, front and forward or moving) then
@@ -264,6 +270,7 @@ function wp.hooks()
     shells.hooks(wp)
     stake.hooks(wp)
     charge.hooks(wp)
+    effects.hooks(wp)
 end
 
 function wp.reset(p)

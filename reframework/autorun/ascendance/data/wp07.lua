@@ -24041,7 +24041,14 @@ return {
       [1497865856] = {7, 7, 5, 2, 7, 7, 7, 7},
       [32602] = {7, 2, 7, 7, 7},
     },
-    lookup = "get_ActionGuideData_Wp07()",
+    kind = "Wp07",
+    resource = "Ascendance/Player/Wp07/actionguidedata_wp07.user",
+    actions = {
+      [2003] = {1671040640, 6240},
+      [2004] = {1671040640, 6240},
+      [2005] = {1671040640, 6240},
+      [2031] = {1088001664, 14041},
+    },
   },
   combo = {
     rows = {

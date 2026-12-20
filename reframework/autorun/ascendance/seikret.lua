@@ -363,7 +363,8 @@ local function walk_tick(s)
             return 0
         elseif reached and idle(s) then
             s.stage = "stand"
-            return 1
+            -- The beta client ends the walk action here (cPorterOffWeaponChangeMove.doUpdate, 0x14c9d5d20).
+            return 0
         end
 
         stop(core.player)

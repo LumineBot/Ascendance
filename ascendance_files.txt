@@ -63,6 +63,8 @@
   natives/STM/Art/VFX/EffectEditor/Weapon/it02/11_it02_505.efx.5571972
   natives/STM/Art/VFX/EffectEditor/Weapon/it02/11_it02_506.efx.5571972
 * natives/STM/Art/VFX/EffectEditor/Weapon/it02/11_it02_900.efx.5571972
+* natives/STM/Art/VFX/EffectEditor/Weapon/it03/11_it03_003.efx.5571972
+* natives/STM/Art/VFX/EffectEditor/Weapon/it03/11_it03_006.efx.5571972
   natives/STM/Art/VFX/EffectEditor/Weapon/it03/11_it03_500.efx.5571972
   natives/STM/Art/VFX/EffectEditor/Weapon/it03/11_it03_501.efx.5571972
   natives/STM/Art/VFX/EffectEditor/Weapon/it03/11_it03_502.efx.5571972
@@ -291,26 +293,43 @@
   natives/STM/Ascendance/Player/Common/plcEX_BaseMove.motbank.4
   natives/STM/Ascendance/Player/Common/plcEX_BaseMove.motlist.992
   natives/STM/Ascendance/Player/Common/plcEX_Gesture.motlist.992
+  natives/STM/Ascendance/Player/Wp00/actionguidedata_wp00.user.3
   natives/STM/Ascendance/Player/Wp00/wp00_ascendance.motbank.4
+  natives/STM/Ascendance/Player/Wp01/actionguidedata_wp01.user.3
   natives/STM/Ascendance/Player/Wp01/wp01_ascendance.motbank.4
   natives/STM/Ascendance/Player/Wp01/wp01_heal.efx.5571972
+  natives/STM/Ascendance/Player/Wp02/actionguidedata_wp02.user.3
   natives/STM/Ascendance/Player/Wp02/wp02_ascendance.motbank.4
+  natives/STM/Ascendance/Player/Wp03/actionguidedata_wp03.user.3
   natives/STM/Ascendance/Player/Wp03/wp03_ascendance.motbank.4
+  natives/STM/Ascendance/Player/Wp04/actionguidedata_wp04.user.3
   natives/STM/Ascendance/Player/Wp04/wp04_ascendance.motbank.4
+  natives/STM/Ascendance/Player/Wp05/actionguidedata_wp05.user.3
   natives/STM/Ascendance/Player/Wp05/wp05_ascendance.motbank.4
+  natives/STM/Ascendance/Player/Wp06/actionguidedata_wp06.user.3
   natives/STM/Ascendance/Player/Wp06/wp06_ascendance.motbank.4
+  natives/STM/Ascendance/Player/Wp07/actionguidedata_wp07.user.3
   natives/STM/Ascendance/Player/Wp07/wp07_ascendance.motbank.4
+  natives/STM/Ascendance/Player/Wp08/actionguidedata_wp08.user.3
+  natives/STM/Ascendance/Player/Wp08/wp08_00.motlist.992
   natives/STM/Ascendance/Player/Wp08/wp08_ascendance.motbank.4
+  natives/STM/Ascendance/Player/Wp09/actionguidedata_wp09.user.3
   natives/STM/Ascendance/Player/Wp09/wp09_ascendance.motbank.4
+  natives/STM/Ascendance/Player/Wp10/actionguidedata_wp10.user.3
+  natives/STM/Ascendance/Player/Wp10/actionguidedata_wp10markingshellaim.user.3
   natives/STM/Ascendance/Player/Wp10/wp10_ascendance.motbank.4
+  natives/STM/Ascendance/Player/Wp11/actionguidedata_wp11.user.3
   natives/STM/Ascendance/Player/Wp11/wp11_ascendance.motbank.4
   natives/STM/Ascendance/Player/Wp12/11_hit_elem_dragon.efx.5571972
   natives/STM/Ascendance/Player/Wp12/11_hit_elem_elec.efx.5571972
   natives/STM/Ascendance/Player/Wp12/11_hit_elem_fire.efx.5571972
   natives/STM/Ascendance/Player/Wp12/11_hit_elem_ice.efx.5571972
   natives/STM/Ascendance/Player/Wp12/11_hit_elem_water.efx.5571972
+  natives/STM/Ascendance/Player/Wp12/actionguidedata_wp12.user.3
   natives/STM/Ascendance/Player/Wp12/wp12_ascendance.motbank.4
+  natives/STM/Ascendance/Player/Wp13/actionguidedata_wp13.user.3
   natives/STM/Ascendance/Player/Wp13/wp13_ascendance.motbank.4
+  natives/STM/Ascendance/Player/actionguidedatacommon.user.3
   natives/STM/Ascendance/Porter/pt00EX_Base.motbank.4
   natives/STM/Ascendance/Porter/pt00EX_Base.motlist.992
   natives/STM/GameDesign/Accessory/_Prefab/Player/Acc012_020.pfb.18
@@ -487,7 +506,6 @@
   natives/STM/GameDesign/Player/ActionData/Wp09/Shell/MainParam/Wp09_BoostSwordEnhanceBin_Const_2.user.3
   natives/STM/GameDesign/Player/ActionData/Wp09/Shell/MainParam/Wp09_BoostSwordEnhanceBin_Const_3.user.3
 * natives/STM/GameDesign/Player/ActionData/Wp09/Shell/Wp09ShellList.user.3
-* natives/STM/GameDesign/Player/ActionData/Wp09/action/wp09_actionparam.user.3
 * natives/STM/GameDesign/Player/ActionData/Wp09/action/wp09common_actionparam.user.3
 * natives/STM/GameDesign/Player/ActionData/Wp09/camera/attachparam/wp09cameraattachparam.user.3
 * natives/STM/GameDesign/Player/ActionData/Wp09/camera/shake/wp09_csk.user.3
@@ -602,7 +620,6 @@
 * natives/STM/GameDesign/Player/ActionData/Wp12/Shell/Wp12ShellList.user.3
   natives/STM/GameDesign/Player/ActionData/Wp12/Shell/_Prefab/WpEX12ShellOEM.pfb.18
 * natives/STM/GameDesign/Player/ActionData/Wp12/action/wp12_actionparam.user.3
-* natives/STM/GameDesign/Player/ActionData/Wp12/action/wp12common_actionparam.user.3
 * natives/STM/GameDesign/Player/ActionData/Wp12/camera/attachparam/wp12cameraattachparam.user.3
 * natives/STM/GameDesign/Player/ActionData/Wp12/globalparam/wp12globalactionparam.user.3
   natives/STM/GameDesign/Player/ActionData/Wp13/Collision/Collider/Wo13_Shell.rcol.38
@@ -733,64 +750,48 @@
 * natives/STM/GameDesign/Player/ActionData/wpcommon/camera/camerarecoilparamlist.user.3
 * natives/STM/GameDesign/Player/accessory/hunteraccessory.user.3
 * natives/STM/GameDesign/common/basictutorial.user.3
-* natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp00.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp00always.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp00combodetail.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp00name.user.3
-* natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp01.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp01always.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp01combodetail.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp01name.user.3
-* natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp02.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp02always.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp02combodetail.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp02name.user.3
-* natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp03.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp03always.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp03combodetail.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp03name.user.3
-* natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp04.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp04always.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp04combodetail.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp04name.user.3
-* natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp05.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp05always.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp05combodetail.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp05name.user.3
-* natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp06.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp06always.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp06combodetail.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp06name.user.3
-* natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp07.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp07always.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp07combodetail.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp07name.user.3
-* natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp08.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp08always.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp08combodetail.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp08name.user.3
-* natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp09.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp09always.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp09combodetail.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp09name.user.3
-* natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp10.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp10always.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp10combodetail.user.3
-* natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp10markingshellaim.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp10name.user.3
-* natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp11.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp11always.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp11combodetail.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp11name.user.3
-* natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp12.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp12always.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp12combodetail.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp12name.user.3
-* natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp13.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp13always.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp13combodetail.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp13name.user.3
-* natives/STM/GameDesign/common/player/actionguide/actionguidedatacommon.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidenamedatacommon.user.3
 * natives/STM/GameDesign/common/weapontutorial.user.3
   natives/STM/GameDesign/gui/common/_prefab/actionguidancegaugetexture/actionguidancegaugetex0023.pfb.18
@@ -1019,7 +1020,6 @@
   natives/STM/Motion/Player/Weapon/Wp07/wpEX07_00/wpEX07_00_mct.user.3
   natives/STM/Motion/Player/Weapon/Wp07/wpEX07_00/wpEX07_00_mex.user.3
 * natives/STM/Motion/Player/Weapon/Wp08/wp08.motbank.4
-* natives/STM/Motion/Player/Weapon/Wp08/wp08_00/wp08_00.motlist.992
 * natives/STM/Motion/Player/Weapon/Wp08/wp08_00/wp08_00_mct.user.3
 * natives/STM/Motion/Player/Weapon/Wp08/wp08_mcb.user.3
 * natives/STM/Motion/Player/Weapon/Wp08/wp08_meb.user.3

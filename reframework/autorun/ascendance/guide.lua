@@ -7,6 +7,7 @@ local guide = {}
 local API = core.api {
     update = { "app.cGUIActionGuideController", "update()" },
     guide = { "app.user_data.VariousDataManagerSetting", "get_ActionGuideSetting()" },
+    refresh = { "app.GUIActionGuideParamGetter", "updateCommonFilterDataList()" },
     view = { "app.cGUIActionGuideController", "updateActionGuideViewParam()" },
     training_refresh = { "app.GUI600100", "updateDispActionName()" },
     hud_refresh = { "app.GUI020014", "updateDispActionName(app.ACTION_GUIDE_PL_PARAM)" },
@@ -14,6 +15,7 @@ local API = core.api {
     info = { "app.HunterCharacter", "get_CurrentActionInfo()" },
     sub_info = { "app.HunterCharacter", "get_CurrentSubActionInfo()" },
     prev_info = { "app.HunterCharacter", "get_PrevActionInfo()" },
+    prev_id = { "app.HunterCharacter.cPrevActionInfo", "get_ActionGuideID()" },
     prev_set = { "app.HunterCharacter.cPrevActionInfo", "set_ActionGuideID(System.Int32)" },
     sub_get = { "app.HunterCharacter.cCurSubActionInfo", "get_ActionGuideID()" },
     sub_set = { "app.HunterCharacter.cCurSubActionInfo", "set_ActionGuideID(System.Int32)" },
@@ -21,9 +23,11 @@ local API = core.api {
     set_id = { "app.HunterCharacter.cCurActionInfo", "set_ActionGuideID(System.Int32)" },
     own_id = { "app.cHunterBaseActionBase", "get_ActionGuideID()" },
     action = { "ace.cActionController", "get_CurrentAction()" },
+    previous = { "ace.cActionController", "get_PrevAction()" },
     lit = { "app.GUI020014", "isSelectActionGuide(app.ACTION_GUIDE_PL_PARAM, app.ACTION_GUIDE_VIEW_PARAM)" },
     play_guide_tab = { "app.GUI600200PartsContentsList", "setupTab(System.Int32, System.Int32)" },
     action_exit = { "app.HunterCharacter", "doBaseActionExit(ace.ACTION_ID, System.Boolean)" },
+    weapon_change = { "app.HunterCharacter", "changeWeaponResetPrevActionID()" },
     flag_off = { "app.HunterCharacter", "offHunterContinueFlag(app.HunterDef.CONTINUE_FLAG)" },
 }
 
@@ -132,11 +136,69 @@ local function sheathed(controller, info, sub)
 end
 
 local cache
+local refresh_common = API.refresh and sdk.find_type_definition("app.GUIActionGuideParamGetter"):get_method(API.refresh)
+
+local function restore_ids(p)
+    for _, entry in pairs(cache.moves) do
+        local action, ids = entry.action, entry.ids
+        if action:call(API.own_id) == ids[2] then
+            action:set_field("_ActionGuideID", ids[1])
+        end
+
+        action:release()
+    end
+
+    if not p or p.hunter:get_address() ~= cache.hunter then
+        return
+    end
+
+    local hunter = p.hunter
+    local controller = hunter:call(core.API.base_controller)
+    local action = controller and controller:call(API.action)
+    local current = action and hunter:call(API.info)
+    local id = current and current:call(API.get_id)
+    local move = action and cache.moves[action:get_address()]
+    if id and (move and move.ids[2] == id or swapped == action:get_address() and id == cache.current
+        or cache.carrier == action:get_address() and id == cache.carrier_id) then
+        current:call(API.set_id, action:call(API.own_id))
+    end
+
+    local previous = hunter:call(API.prev_info)
+    local prior = previous and previous:call(API.prev_id)
+    local last = controller and controller:call(API.previous)
+    local entry = last and cache.moves[last:get_address()]
+    local saved = prior == cache.written and cache.previous or prior
+    if entry and saved == entry.ids[2] then
+        saved = entry.ids[1]
+    end
+
+    if saved and saved ~= prior then
+        previous:call(API.prev_set, saved)
+    end
+end
 
 function guide.reset()
     if not cache then
         return
     end
+
+    core.guard("button guide ids", restore_ids, core.player)
+    swapped = nil
+
+    for _, entry in ipairs(cache.tables) do
+        if core.same(cache.owner:get_field(entry.field), entry.rows) then
+            cache.owner:set_field(entry.field, entry.base)
+
+            if entry.field == "_ActionGuideData_Common" then
+                refresh_common:call(nil)
+            end
+        end
+
+        entry.base:release()
+        entry.rows:release()
+    end
+
+    cache.owner:release()
 
     for id, lists in pairs(cache.actions) do
         cache.dict:call("set_Item", id, lists.original)
@@ -150,33 +212,107 @@ function guide.reset()
     cache = nil
 end
 
--- getTransitionActions_TWIN_SWORD (base 0x5d02b0d) skips invalid stance actions before numbering views.
-local function select_rows(weapon)
-    local rules = weapon.guide_rules
-    if not rules or not rules.row_masks then
+local function load_rows(owner, rules)
+    local name = string.format("app.user_data.ActionGuideData_%s", rules.kind)
+    local field = "_ActionGuideName_" .. rules.kind
+    local names = owner:get_field(field)
+    local rows = names and sdk.create_userdata(name, rules.resource)
+    if rows and rows:get_field("_Values") then
+        rows:call("init(" .. name .. "Name)", names)
+        return rows
+    end
+end
+
+local function prepare(rules, hunter)
+    local manager = sdk.get_managed_singleton("app.VariousDataManager")
+    local setting = manager and manager:call(PLAY.settings)
+    local owner = setting and setting:call(API.guide)
+    if not owner or not refresh_common then
         return
+    end
+
+    local tables = {}
+
+    local function add(field, rows)
+        local base = owner:get_field(field)
+        if base and rows and rows:get_field("_Values") then
+            tables[#tables + 1] = { field = field, base = base, rows = rows }
+            return true
+        end
+    end
+
+    local data = load_rows(owner, rules)
+    local dict = data and data:get_field("ActionGuideIDToTransitionActionList")
+    if not dict or dict:call("get_Count") == 0 or not add("_ActionGuideData_" .. rules.kind, data)
+        or not add("_ActionGuideData_Common", load_rows(owner, common)) then
+        return
+    end
+
+    if rules.aim_resource then
+        local aim = sdk.create_userdata("app.user_data.ActionGuideData_Wp10MarkingShellAim", rules.aim_resource)
+        if not add("_ActionGuideMarkingShellAim_Wp10", aim) then
+            return
+        end
+    end
+
+    for _, entry in ipairs(tables) do
+        entry.base:add_ref()
+        entry.rows:add_ref()
+    end
+
+    cache = {
+        owner = owner:add_ref(),
+        hunter = hunter:get_address(),
+        tables = tables,
+        rules = rules,
+        dict = dict:add_ref(),
+        actions = {},
+        moves = {},
+    }
+end
+
+local function activate(hunter)
+    for _, entry in ipairs(cache.tables) do
+        cache.owner:set_field(entry.field, entry.rows)
+    end
+
+    -- getTransitionActions_Common (0x5d0069d) reads a filtered copy.
+    refresh_common:call(nil)
+    local controller = hunter:call(core.API.base_controller)
+    local current = controller and controller:call(API.action)
+    local info = current and hunter:call(API.info)
+
+    for key, ids in pairs(cache.rules.actions) do
+        local action = core.action(hunter, key // 1000, key % 1000)
+        if action and action:call(API.own_id) == ids[1] then
+            cache.moves[action:get_address()] = { action = action:add_ref(), ids = ids }
+            action:set_field("_ActionGuideID", ids[2])
+
+            if info and core.same(current, action) and info:call(API.get_id) == ids[1] then
+                info:call(API.set_id, ids[2])
+            end
+        end
+    end
+end
+
+-- getTransitionActions_TWIN_SWORD (base 0x5d02b0d) skips invalid stance actions before numbering views.
+local function select_rows(weapon, hunter)
+    local rules = weapon.guide_rules
+    if not cache or cache.stale or cache.rules ~= rules or cache.hunter ~= hunter:get_address() then
+        guide.reset()
+        prepare(rules, hunter)
+
+        if not cache then
+            return
+        end
     end
 
     local bit = weapon.trigger_row and 4 or boost.active and 2 or 1
-    if cache and cache.rules == rules and cache.bit == bit then
-        return
+    if cache.bit == bit then
+        return true
     end
 
-    if not cache or cache.rules ~= rules then
-        guide.reset()
-        local manager = sdk.get_managed_singleton("app.VariousDataManager")
-        local setting = manager and manager:call(PLAY.settings)
-        local owner = setting and setting:call(API.guide)
-        local data = owner and owner:call(rules.lookup)
-        local dict = data and data:get_field("ActionGuideIDToTransitionActionList")
-        if not dict or dict:call("get_Count") == 0 then
-            return
-        end
-
-        cache = { rules = rules, dict = dict:add_ref(), actions = {} }
-    end
-
-    for id, masks in pairs(rules.row_masks) do
+    for id, masks in pairs(rules.row_masks or {}) do
         local lists = cache.actions[id]
         if not lists then
             local original = cache.dict:call("get_Item", id)
@@ -200,12 +336,20 @@ local function select_rows(weapon)
         cache.dict:call("set_Item", id, lists[bit])
     end
 
+    if not cache.bit then
+        activate(hunter)
+    end
+
     cache.bit = bit
+    return true
 end
 
 -- Read the live action. Even one frame of the carrier's id adds a training log entry.
 local function swap(controller, p, weapon)
-    core.guard("guide rows", select_rows, weapon)
+    if not core.guard("guide rows", select_rows, weapon, p.hunter) then
+        guide.reset()
+        return
+    end
 
     local hunter = p.hunter
     local info = hunter:call(API.info)
@@ -214,22 +358,37 @@ local function swap(controller, p, weapon)
         return
     end
 
-    local sub = API.sub_info and API.sub_get and API.sub_set and hunter:call(API.sub_info)
-    local want, call = weapon.guide_id(p, core.live_action(hunter))
+    local state = weapon.state
+    if state and state.move and core.same(state.action, action) then
+        cache.carrier, cache.carrier_id = action:get_address(), state.move.ActionGuideID
+    end
 
+    local sub = API.sub_info and API.sub_get and API.sub_set and hunter:call(API.sub_info)
+    local want, call, sub_guide = weapon.guide_id(p, core.live_action(hunter))
+    local replacement = want and -1 or sub_guide
+    if sub and replacement then
+        local id = sub:call(API.sub_get)
+        if id ~= replacement then
+            local saved = thread.get_hook_storage()
+            saved.sub, saved.id, saved.written = sub, id, replacement
+            sub:call(API.sub_set, replacement)
+        end
+    end
 
     if want then
+        cache.current = want
         info:call(API.set_id, want)
         local previous = API.prev_info and API.prev_set and hunter:call(API.prev_info)
         if previous then
-            previous:call(API.prev_set, weapon.guide_prev and weapon.guide_prev() or want)
-        end
+            local id = weapon.guide_prev and weapon.guide_prev() or want
 
-        local sub_id = sub and sub:call(API.sub_get)
-        if sub_id and sub_id ~= -1 then
-            local saved = thread.get_hook_storage()
-            saved.sub, saved.id = sub, sub_id
-            sub:call(API.sub_set, -1)
+            local prior = previous:call(API.prev_id)
+            if prior ~= cache.written then
+                cache.previous = prior
+            end
+
+            cache.written = id
+            previous:call(API.prev_set, id)
         end
 
         controller:set_field("_ProgramCallActionGuideID", call or -1)
@@ -251,7 +410,7 @@ local function swap(controller, p, weapon)
 end
 
 local function restore_sub(saved)
-    if saved.sub:call(API.sub_get) == -1 then
+    if saved.sub:call(API.sub_get) == saved.written then
         saved.sub:call(API.sub_set, saved.id)
     end
 end
@@ -433,13 +592,34 @@ function guide.install(weapon_of)
         return retval
     end)
 
+    -- updateRegularWp (0x8b056d1) also rebuilds actions for two weapons of the same type.
+    if API.weapon_change then
+        sdk.hook(sdk.find_type_definition("app.HunterCharacter"):get_method(API.weapon_change), function(args)
+            if cache and cache.hunter == sdk.to_managed_object(args[2]):get_address() then
+                cache.stale = true
+            end
+        end)
+    end
+
     -- The beta turns the use-previous-id flags off when an action ends, right after it becomes the previous action
     -- (doBaseActionExit, beta 0x8503e2 to 0x85041c). The base game keeps the flag to the end of the frame.
     if API.action_exit and API.flag_off and USE_PREV then
         sdk.hook(sdk.find_type_definition("app.HunterCharacter"):get_method(API.action_exit), function(args)
             local p = core.cfg.enabled and core.player
-            hunter_out = p and weapon_of(p) and sdk.to_managed_object(args[2]):get_address() == p.hunter:get_address()
-                and p.hunter or nil
+            local weapon = p and weapon_of(p)
+            hunter_out = weapon and core.same(sdk.to_managed_object(args[2]), p.hunter) and p.hunter or nil
+            if hunter_out and cache and cache.hunter == hunter_out:get_address() then
+                swapped, cache.previous, cache.written, cache.carrier = nil, nil, nil, nil
+                local state = weapon.state
+                if state and state.move and state.changes then
+                    for _, change in ipairs(state.changes) do
+                        if change[2] == "_ActionGuideID" then
+                            cache.previous, cache.written = change[3], state.move.ActionGuideID
+                            break
+                        end
+                    end
+                end
+            end
         end, function(retval)
 
             if hunter_out then

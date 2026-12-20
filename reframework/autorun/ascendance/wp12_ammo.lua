@@ -88,7 +88,8 @@ local function artian_rounds(stock)
 
         for index = start, last do
             local row = stock:get_element(index)
-            local count, rank = row:call(API.capacity), row:call(API.level)
+            local count = row and row:call(API.capacity) or 0
+            local rank = row and row:call(API.level)
             if count > 0 and (rank > level or rank == level and count > capacity) then
                 pick, level, capacity = index, rank, count
             end
@@ -155,7 +156,9 @@ local function setup(wp, p, info, hunter, hand)
 
             if crafted then
                 -- getShellNum (0x3ea93a, 0x3eaaa3) adds reinforcement but skips the ordinary round's performance bonus.
-                count = numbers:get_element(index) + count - crafted:get_element(index):call(API.capacity)
+                local pair = numbers:read_dword(0x20 + (index // 2) * 4)
+                local base_count = (pair >> ((index % 2) * 16)) & 0xffff
+                count = base_count + count - crafted:get_element(index):call(API.capacity)
             end
 
             local limit = (count + 1) // 2

@@ -75,7 +75,7 @@ function shells.info(p)
     return data.param.ShellTypes[1 + p.handling:call(API.kind)]
 end
 
-local function attribute(p)
+function shells.attribute(p)
     local power = p.hunter:call(core.API.hunter_context):call(API.status):call(API.attack)
     return power:get_field("_WeaponAttrType"), power
 end
@@ -208,7 +208,7 @@ end
 -- Wp07ShellList stores normal, wide and long, then the three child shells.
 local function index(wp, p, id, args)
     if id >= 3 and id <= 8 then
-        local attr = attribute(p)
+        local attr = shells.attribute(p)
         if attr >= 2 and attr <= 9 then
             return 29 + (attr - 2) * 6 + id - 3
         end
@@ -290,7 +290,7 @@ local function charged(p, attack, info, level)
         return
     end
 
-    local attr, power = attribute(p)
+    local attr, power = shells.attribute(p)
     if elements[attr] then
         attack:set_field("_AttackAttr", elements[attr])
         local add = power:call(API.attr) * info.EXP_ChargeShot_AttrRate

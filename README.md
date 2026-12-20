@@ -2,6 +2,10 @@
 
 Backports content from the *Monster Hunter Wilds: Ascendance* beta client to the base game as a REFramework mod.  
 
+> [!IMPORTANT]
+> This mod is still heavily work in progress and may contains bug.  
+> Please check the [existing open issues](https://github.com/LumineBot/Ascendance-Backport/issues?q=is%3Aissue+state%3Aopen) before [filing a bug report](https://github.com/LumineBot/Ascendance-Backport/issues/new?template=bug_report.yml).
+
 ## Features
 
 The following has been fully or partially backported:
@@ -25,7 +29,7 @@ The following has been fully or partially backported:
 4. Settings are under *Script Generated UI → Ascendance* in the REFramework menu. Make sure it is enabled.
 
 Alternatively, use [Fluffy Mod Manager](https://www.fluffyquack.com/) to install/uninstall the mod if you prefer it.  
-Tested with Game Ver. 1.043.00.00. The mod may or may not break with other version.
+Tested with Game Ver. 1.043.00.00 and [REFramework Nightly 01470](https://github.com/praydog/REFramework-nightly/releases/tag/nightly-01470-dc8a6f97ff939b69c6605fb3d76cbfeb9b72d0fd). The mod may or may not break with other version.
 
 ## Uninstall
 
@@ -44,6 +48,11 @@ Alternatively, Disable the mod from *Script Generated UI → Ascendance* in the 
 
 Boost has no manual off in the beta: it ends when its timer runs out.  
 These buttons can be re-mapped from the REFramework menu: *Script Generated UI → Ascendance*.
+
+## Contributing
+
+Please note that the repository is strictly for backporting Ascendance beta content as accurate and usable as possible.  
+Therefore, please refrain from raising a pull request to add or implement arbitrary content or content from other series.  
 
 ## License
 

@@ -14395,7 +14395,14 @@ return {
       [30327] = {7, 7, 7, 4, 7},
       [6659] = {7, 7, 7, 5, 2, 7, 7, 7, 7, 7, 7},
     },
-    lookup = "get_ActionGuideData_Wp05()",
+    kind = "Wp05",
+    resource = "Ascendance/Player/Wp05/actionguidedata_wp05.user",
+    actions = {
+      [2018] = {-787884800, 10166},
+      [2019] = {2056927744, 25824},
+      [2020] = {800331776, 9336},
+      [2026] = {-466143936, 30327},
+    },
   },
   combo = {
     rows = {

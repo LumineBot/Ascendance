@@ -1,0 +1,84 @@
+name: Bug report
+description: Report a problem with the Ascendance backport.
+labels: ["bug", "triage"]
+body:
+  - type: checkboxes
+    id: duplicate
+    attributes:
+      label: Check on the existing open issues
+      description: Have you check if the bug has been reported already? (Check it [here](https://github.com/LumineBot/Ascendance-Backport/issues?q=is%3Aissue+state%3Aopen))
+      options:
+        - label: I didn't found existing bug report for my issue
+          required: true
+
+  - type: input
+    id: mod-version
+    attributes:
+      label: Ascendance mod version or commit hash
+    validations:
+      required: true
+
+  - type: input
+    id: reframework-version
+    attributes:
+      label: REFramework version
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: loose-file
+    attributes:
+      label: Loose File Loader
+      description: Have you enabled Loose File Loader? (REFramework menu (`Insert` key) -> LooseFileLoader -> Enable Loose File Loader)
+      options:
+        - label: I have enabled Loose File Loader
+          required: true
+
+  - type: checkboxes
+    id: uninstall
+    attributes:
+      label: Uninstall Other Mods
+      description: Have you tried to uninstall other mods?
+      options:
+        - label: I do not have other mods installed or I have tried uninstall other mods
+          required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the steps in order, including which weapon you used if relevant.
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened?
+      description: Describe what happened when you do the steps above.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+      description: Describe what the beta client would do when you did the steps above.
+    validations:
+      required: true
+      
+  - type: upload
+    id: screenshots
+    attributes:
+      label: Upload screenshots or video clip
+      description: If applicable, add screenshots or video clip to help explain your problem.
+    validations:
+      required: false
+
+  - type: upload
+    id: logs
+    attributes:
+      label: Upload logs and/or crash dump
+      description: Provide logs and/or crash dumps to help the investigation (such as `re2_framework_log.txt`, `reframework_faulty_files.txt`, `reframework_loose_files.txt`, and `reframework_crash.dmp`)
+    validations:
+      required: false

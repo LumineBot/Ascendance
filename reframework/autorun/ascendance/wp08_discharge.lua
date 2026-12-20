@@ -7,6 +7,16 @@ local data = require("ascendance.data.wp08")
 local discharge = {}
 
 local API = core.api {
+    request = { "app.cHunterContext", "get_CameraRequest()" },
+    rotate = { "app.cHunterCameraRequest", "requestLStickRotate(app.CAMERA_LSTICK_ROTATION_RATE)" },
+    camera_update = { "app.CameraMainAction.cWpConstEnemyBase", "update()" },
+    character = { "app.cCameraActionBase", "get_Character()" },
+    controller = { "app.cCameraActionBase", "get_PlCam()" },
+    recenter = { "app.cCameraActionBase", "requestRotation(via.vec2)" },
+    rotating = { "app.PlayerCameraController", "checkContinueFlag(app.PlayerCameraController.CONTINUE_FLAG)" },
+    seed = { "app.PlayerCameraController", "overwriteRotationDegree(via.vec2, System.Boolean)" },
+    angle = { "app.PlayerCameraController", "get_RotationDegree()" },
+    apply = { "app.cCameraParamArgument_AttachObject", "applyToCameraParam(ace.cCameraParam)" },
     enemy = { "app.cHunterWp08Handling", "get_DischargeConstEmUniqueIndex()" },
     occupied = { "app.cHunterWp08Handling", "checkOtherPlayerConstSamePos(System.Boolean)" },
     find = { "app.EnemyManager", "findEnemy_UniqueIndex(System.Int32)" },
@@ -31,6 +41,7 @@ local API = core.api {
 }
 
 local keep = core.enum("app.WeaponDef.CONTINUE_FLAG", "WP08_KEEP_SWORD_AWAKEN")
+local rotate = core.enum("app.PlayerCameraController.CONTINUE_FLAG", "ROTATE_OPERATION")
 local blast = core.enum("app.HunterDef.NEXT_MARKED_VALUE_TYPE", "WP08_DISCHARGE_BLAST_TO_SWITCH")
 local attack = core.enum("app.Wp08Action.cWpFlyOn.PHASE", "ATTACK")
 local hyper = core.enum("app.HunterDef.STATUS_FLAG", "HYPER_ARMOR")
@@ -101,6 +112,10 @@ function discharge.enter(wp, p, s, old)
             wp.replace(s, param, "_GravityRate", jump.GravityRate)
         elseif s.class == "cSwordDischargeConst" then
             s.enemy = p.handling:call(API.enemy)
+            -- cSwordDischargeConst.doUpdate (0x9055222).
+            s.rotation = ValueType.new(sdk.find_type_definition("app.CAMERA_LSTICK_ROTATION_RATE"))
+            s.rotation:set_field("Base", 1.0)
+            s.rotation:set_field("Vertical", 1.0)
         elseif s.class == release and old
             and (old.class == "cSwordDischargeStabFinish" or old.class == "cSwordDischargeStabAimFinish") then
             -- cSwordDischargeSwitchFinishStart._BlastToChargeTime (0x60c61d3, 0x60c6461).
@@ -198,7 +213,9 @@ local function thrust(wp, p, s)
 end
 
 function discharge.step(wp, p, s)
-    if s.name == ambush then
+    if s.rotation then
+        p.hunter:call(core.API.hunter_context):call(API.request):call(API.rotate, s.rotation)
+    elseif s.name == ambush then
         boost.hold(500)
         wp.flag(p, keep)
 
@@ -318,7 +335,60 @@ local function protected(p, condition, id)
     return id <= frozen and core.same(condition:call(API.owner), p.hunter:call(API.status))
 end
 
+-- cWp08ConstStab.enter (0xb22ea3e) enables manual rotation on the first camera input (0x905ae75).
+local function unlock_camera(wp, p, action)
+    if not action:get_type_definition():is_a("app.CameraMainAction.cWp08ConstStab") or not core.same(action:call(API.character), p.hunter) then
+        return
+    end
+
+    local direct = action:get_field("_DirectCam")
+    if wp.free_camera and core.same(direct, wp.free_camera.direct) then
+        return
+    end
+
+    wp.free_camera = nil
+    local controller = action:call(API.controller)
+    if controller:call(API.rotating, rotate) then
+        local argument = action:get_field("_Argument")
+        controller:call(API.seed, argument:get_field("RotationDegree"), false)
+        wp.free_camera = { action = action, controller = controller, direct = direct, argument = argument }
+    end
+end
+
+-- The base game clones _Argument at 0x58a31db before applying it to both camera attachments.
+local function apply_rotation(camera, copy)
+    local angle = camera.controller:call(API.angle)
+    camera.argument:set_field("RotationDegree", angle)
+    copy:set_field("RotationDegree", angle)
+end
+
 function discharge.hooks(wp)
+    sdk.hook(sdk.find_type_definition("app.CameraMainAction.cWpConstEnemyBase"):get_method(API.camera_update), function(args)
+        local p = wp.player()
+        if p and wp.ready then
+            core.guard("Zero Sum Discharge camera", unlock_camera, wp, p, sdk.to_managed_object(args[2]))
+        end
+    end)
+
+    sdk.hook(sdk.find_type_definition("app.cCameraParamArgument_AttachObject"):get_method(API.apply), function(args)
+        local camera = wp.free_camera
+        if camera and wp.player() and core.same(camera.direct, sdk.to_managed_object(args[3])) then
+            core.guard("Zero Sum Discharge rotation", apply_rotation, camera, sdk.to_managed_object(args[2]))
+        end
+    end)
+
+    -- cWpConstEnemyBase.exit (0x905afab) only recenters when the camera stayed locked.
+    sdk.hook(sdk.find_type_definition("app.cCameraActionBase"):get_method(API.recenter), function(args)
+        local camera = wp.free_camera
+        if camera and core.same(camera.action, sdk.to_managed_object(args[2])) then
+            wp.free_camera = nil
+
+            if wp.player() then
+                return sdk.PreHookResult.SKIP_ORIGINAL
+            end
+        end
+    end)
+
     sdk.hook(sdk.find_type_definition(wp.owner):get_method(API.occupied), function(args)
         local p = wp.player()
         if p and wp.ready and core.same(p.handling, sdk.to_managed_object(args[2])) then

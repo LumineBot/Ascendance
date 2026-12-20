@@ -80,6 +80,11 @@ local function preload()
     end
 
     for _, weapon in ipairs(weapons) do
+        local resource = weapon.data and weapon.data.resource
+        if resource and resource.main then
+            list[#list + 1] = { "via.motion.MotionListResource", resource.main }
+        end
+
         for _, curves in pairs(weapon.data and weapon.data.sound_curves or {}) do
             for _, place in ipairs(curves.own) do
                 if place.asset then
@@ -130,8 +135,8 @@ local function take(weapon)
     end
 
     if current then
-        core.guard("button guide reset", guide.reset)
         core.guard("weapon change", current.leave)
+        core.guard("button guide reset", guide.reset)
     end
 
     current, kit.current = weapon, weapon and weapon.parts

@@ -134,7 +134,7 @@ end
 function wp.before_inputs(p, s)
     custom.update(p)
     bowgun.update_shot(wp, p)
-    ammo.update(wp, p, s)
+    core.guard("Compression ammo", ammo.update, wp, p, s)
 end
 
 function wp.commands(p, s)

@@ -19536,7 +19536,14 @@ return {
       [4101] = {4},
       [3021] = {5, 2, 7, 5, 2, 7, 7, 7, 7, 2, 7, 7, 7, 7, 7},
     },
-    lookup = "get_ActionGuideData_Wp09()",
+    kind = "Wp09",
+    resource = "Ascendance/Player/Wp09/actionguidedata_wp09.user",
+    actions = {
+      [2013] = {869165568, 11867},
+      [2027] = {2109388160, 25454},
+      [2028] = {2109388160, 17},
+      [2033] = {181561280, 12658},
+    },
   },
   combo = {
     rows = {
