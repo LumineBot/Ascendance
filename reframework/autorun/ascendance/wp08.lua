@@ -437,6 +437,7 @@ function wp.reset(p)
     end
 
     original = nil
+    wp.free_camera = nil
     wp.reinforce = false
     phial.reset()
 end
