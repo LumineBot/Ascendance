@@ -164,7 +164,7 @@ function charge.glow(p)
         local started = wp00.glow ~= nil -- a loop that ended early, its sound has played
 
         wp00.glow = fx.play { path = e.path, parent = object:call(core.API.object_transform), joint = e.joint,
-            offset = e.offset, rotate = e.rotate, scale = e.scale }
+            offset = e.offset, rotate = e.rotate, scale = e.scale, wait_idle = true }
 
         local kind = math.min(wp00.charge.kind and 5 or p.handling:get_field("_ChargeType"), 6)
         if not started and e.sounds[kind] then

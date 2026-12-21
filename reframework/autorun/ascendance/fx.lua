@@ -187,7 +187,7 @@ function fx.play(spec)
         return nil
     end
 
-    local handle = { spec = spec, age = 0 }
+    local handle = { spec = spec, age = 0, wait_idle = spec.wait_idle }
     fx.live[#fx.live + 1] = handle
     return handle
 end
@@ -309,7 +309,14 @@ function fx.update(dt)
         end
 
         local ok, state = pcall(function() return handle.player:call(API.state) end)
-        if not ok or (not fresh and state == FINISHED) or (handle.stopped or 0) > 5
+        local done = state == FINISHED
+
+        if handle.wait_idle and handle.stopping then
+            -- Finished ends emission. CreatedEffectContainer waits for Idle (base game 0x9c26970, beta 0x54346f9).
+            done = state == IDLE and not handle.waiting
+        end
+
+        if not ok or (not fresh and done) or (handle.stopped or 0) > 5
             or (handle.age > 60 and not handle.loop) then
             destroy(handle)
             table.remove(fx.live, i)
