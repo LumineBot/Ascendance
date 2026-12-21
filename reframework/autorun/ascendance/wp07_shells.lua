@@ -231,7 +231,8 @@ local function index(wp, p, id, args)
         -- shootRevolvingSteakPileShell (0xbf74cc9).
         local info = sdk.to_managed_object(args[4])
         if info and info:get_type_definition():is_a("app.cShellShootingInfo") then
-            info:set_field("StartJointName", sdk.create_managed_string("VFX_Pile"))
+            -- shootPileShell borrows VFX_Fire (0x818ad00). set_field releases the old joint name.
+            info:add_ref():set_field("StartJointName", sdk.create_managed_string("VFX_Pile"))
         end
 
         return 80
