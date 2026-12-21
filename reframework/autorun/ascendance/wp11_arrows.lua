@@ -300,7 +300,7 @@ function arrows.reset()
 end
 
 function arrows.hooks(wp)
-    sdk.hook(sdk.find_type_definition("app.HunterCharacter"):get_method(API.root_delta), function(args)
+    core.shared_pre("app.HunterCharacter", API.root_delta, function(args)
         local yaw = wp.state and wp.state.root_yaw
         if yaw and yaw ~= 0 then
             local p = wp.player()
@@ -338,7 +338,7 @@ function arrows.hooks(wp)
         return retval
     end)
 
-    sdk.hook(sdk.find_type_definition("app.Weapon"):get_method(API.create), function(args)
+    core.shared_pre("app.Weapon", API.create, function(args)
         local p = wp.player()
         if not p or not wp.state then
             return

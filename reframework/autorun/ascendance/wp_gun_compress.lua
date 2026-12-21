@@ -196,13 +196,13 @@ local function cluster(wp, hashes, param)
                 return sdk.PreHookResult.SKIP_ORIGINAL
             end
         end
-    end, function(retval) return retval end)
+    end)
 
     sdk.hook(pellet:get_method(API.launch), function(args)
         if wp.player() then
             return core.guard("Compressed Cluster child", launch, child, param, args)
         end
-    end, function(retval) return retval end)
+    end)
 end
 
 function compress.install(wp)

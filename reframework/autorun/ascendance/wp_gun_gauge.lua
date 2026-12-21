@@ -32,7 +32,12 @@ local function energy(screen, gun, active)
     local info = gun:call(API.energy)
     local level = screen:get_field("_EnelgyAmmoGauge")
     local current = info:call(API.current)
-    if current >= 100 and level:call(API.value) < 100 and not screen:get_field("isOpen") then
+    if active and current < 100 then
+        return
+    end
+
+    local displayed = level:call(API.value)
+    if current >= 100 and displayed < 100 and not screen:get_field("isOpen") then
         local full = core.find_control(screen:get_field("_AmmoPanel"), "PNL_Gauge_FullEffects")
         if full and full:call(API.playing) == "DISABLE" then
             play:call(nil, full, "FADE_IN", false)
@@ -40,8 +45,15 @@ local function energy(screen, gun, active)
     end
 
     if not active then
-        level:call(API.set_value, current)
-        screen:get_field("_EnelgyAmmoCostGauge"):call(API.set_value, info:call(API.using))
+        if displayed ~= current then
+            level:call(API.set_value, current)
+        end
+
+        local cost = screen:get_field("_EnelgyAmmoCostGauge")
+        local using = info:call(API.using)
+        if cost:call(API.value) ~= using then
+            cost:call(API.set_value, using)
+        end
     end
 end
 
@@ -82,8 +94,7 @@ function gauge.light(args)
 end
 
 function gauge.install()
-    local sight = sdk.find_type_definition("app.GUI020019")
-    sdk.hook(sight:get_method(API.heavy), function(args)
+    core.shared_pre("app.GUI020019", API.heavy, function(args)
         refresh(args, true)
     end)
 end

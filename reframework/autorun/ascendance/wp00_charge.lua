@@ -562,7 +562,7 @@ end
 function charge.install_tackle()
     -- at the fourth level the beta plays the effect of tackle_glow instead
     if API.body_effect and THIRD_LEVEL_TACKLE then
-        sdk.hook(sdk.find_type_definition("app.cHunterEffect"):get_method(API.body_effect), function(args)
+        core.shared_pre("app.cHunterEffect", API.body_effect, function(args)
             local p = core.player
             if not p or not wp00.charge.lv4 or kit.current ~= parts or not core.cfg.enabled
                 or (sdk.to_int64(args[3]) & 0xFFFFFFFF) ~= THIRD_LEVEL_TACKLE then
@@ -573,7 +573,7 @@ function charge.install_tackle()
             if own and own:get_address() == sdk.to_managed_object(args[2]):get_address() then
                 return sdk.PreHookResult.SKIP_ORIGINAL -- cTackle does not use the container it returns
             end
-        end, function(retval) return retval end)
+        end)
     end
 end
 

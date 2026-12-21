@@ -474,7 +474,7 @@ function hits.install()
     end
 
     if API.body_effect and MIKIRI then
-        sdk.hook(sdk.find_type_definition("app.cHunterEffect"):get_method(API.body_effect), function(args)
+        core.shared_pre("app.cHunterEffect", API.body_effect, function(args)
             local p = core.player
             if not p or (sdk.to_int64(args[3]) & 0xFFFFFFFF) ~= MIKIRI then
                 return
@@ -489,7 +489,7 @@ function hits.install()
 
     if BURST.create_shell and BURST.weapon then
         -- the Instant's delayed slashes have their own shells
-        sdk.hook(sdk.find_type_definition("app.Weapon"):get_method(BURST.create_shell), function(args)
+        core.shared_pre("app.Weapon", BURST.create_shell, function(args)
             local p = core.player
             local to = wp03.instant and p and INSTANT_SHELL[sdk.to_int64(args[3]) & 0xFFFFFFFF]
             if not to then

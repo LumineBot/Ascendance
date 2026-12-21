@@ -41,10 +41,6 @@ local visible, ring = false, false
 local previous, owner
 local shown, reading
 
-local function pass(result)
-    return result
-end
-
 local function fill(screen, name, ammo)
     local gauge = screen:call(API.param, name)
     if gauge and gauge:call(API.valid) then
@@ -311,7 +307,7 @@ return function(wp)
     sdk.hook(td:get_method(API.setup), function(args)
         shown = nil
         core.guard("dash setup", update, sdk.to_managed_object(args[3]), nil, true)
-    end, pass)
+    end)
 
     sdk.hook(td:get_method(API.change), function(args)
         if sdk.to_int64(args[3]) & 0xffffffff ~= wp.type then
@@ -321,7 +317,7 @@ return function(wp)
                 core.guard("dash reset", reset, args)
             end
         end
-    end, pass)
+    end)
 
     sdk.hook(td:get_method(API.update), function(args)
         if visible or wp.dash or wp.counter or shown then
@@ -356,15 +352,15 @@ return function(wp)
     end)
 
     -- updateHeavyBowgunAmmo also disables the Driver ring on HUD open (0x81a49d).
-    sdk.hook(sight:get_method(API.heavy), function(args)
+    core.shared_pre("app.GUI020019", API.heavy, function(args)
         if ring then
             core.guard("Driver ammo", dash_gauge, wp, sdk.to_managed_object(args[2]))
         end
-    end, pass)
+    end)
 
     sdk.hook(sight:get_method(API.category), function(args)
         if (wp.dash or ring) and core.guard("dash reticle", reticle, wp, sdk.to_managed_object(args[2])) then
             return sdk.PreHookResult.SKIP_ORIGINAL
         end
-    end, pass)
+    end)
 end

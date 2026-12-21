@@ -667,11 +667,11 @@ function wp00.install()
                 end
 
                 wp00.awarded = true
-            end, function(retval) return retval end)
+            end)
     end
 
     if API.root_delta and VEC3 then
-        sdk.hook(sdk.find_type_definition("app.HunterCharacter"):get_method(API.root_delta), function(args)
+        core.shared_pre("app.HunterCharacter", API.root_delta, function(args)
             local push, p = wp00.push, core.player
             if push and p and sdk.to_managed_object(args[2]):get_address() == p.hunter:get_address() then
                 for axis, more in pairs(push) do

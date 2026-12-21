@@ -390,7 +390,7 @@ local function shared_hooks()
 
     local id = sdk.find_type_definition("ace.ACTION_ID")
     if id and API.enter then
-        sdk.hook(sdk.find_type_definition("app.HunterCharacter"):get_method(API.enter), function(args)
+        core.shared_pre("app.HunterCharacter", API.enter, function(args)
             local wp = owners[kit.current]
             local p = wp and wp.player()
             if p and wp.ready and core.same(p.hunter, sdk.to_managed_object(args[2])) then
@@ -402,7 +402,7 @@ local function shared_hooks()
 
     local function bind(owner, method, full)
         if method then
-            sdk.hook(sdk.find_type_definition(owner):get_method(method), function(args)
+            core.shared_pre(owner, method, function(args)
                 local wp = owners[kit.current]
                 local p = wp and wp.player()
                 if p and wp.ready and wp.state and core.guard("follow-up", request, wp, p, args, full) then

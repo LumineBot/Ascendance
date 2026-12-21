@@ -83,6 +83,21 @@ local ARRAY_DATA = 0x20 -- offset of the first element in a managed array
 local swapped -- address of the action whose guide id was replaced
 local hunter_out -- the player's hunter while one of its actions ends
 
+local guid_offset
+
+local function bind_key(keys, all, slot, name)
+    local number = name and core.mouse_keys()[name]
+    local key = number and all:get_element(number)
+    local to = ARRAY_DATA + slot * GUID_SIZE
+
+    for k = 0, GUID_SIZE - 8, 8 do
+        local value = key and key:read_qword(guid_offset + k) or 0
+        if keys:read_qword(to + k) ~= value then
+            keys:write_qword(to + k, value)
+        end
+    end
+end
+
 -- Puts the player's Boost keys into the spare rows (core.KEY_ROW). Resetting the key settings empties them.
 function guide.bind_keys()
     local inputs = sdk.get_managed_singleton("app.GameInputManager")
@@ -96,30 +111,15 @@ function guide.bind_keys()
     end
 
     local cfg = core.cfg
-    local from = sdk.find_type_definition("ace.user_data.RawKeyDefinition.cData"):get_field("_InstanceGuid")
+    guid_offset = guid_offset or sdk.find_type_definition("ace.user_data.RawKeyDefinition.cData"):get_field("_InstanceGuid")
         :get_offset_from_base()
 
-    local wanted = {
-        [core.KEY_ROW.action] = { cfg.key_boost_action, cfg.key_boost_action_2 },
-        [core.KEY_ROW.toggle] = { cfg.key_boost_toggle, cfg.key_boost_toggle_2 },
-    }
-
-    for index, names in pairs(wanted) do
-        local keys = rows:call("get_Item", index):call(KEYS.keys)
-
-        for slot, name in ipairs(names) do
-            local number = name and core.mouse_keys()[name]
-            local key = number and all:get_element(number)
-            local to = ARRAY_DATA + (slot - 1) * GUID_SIZE
-
-            for k = 0, GUID_SIZE - 4, 4 do
-                local value = key and key:read_dword(from + k) or 0
-                if keys:read_dword(to + k) ~= value then
-                    keys:write_dword(to + k, value)
-                end
-            end
-        end
-    end
+    local action = rows:call("get_Item", core.KEY_ROW.action):call(KEYS.keys)
+    local toggle = rows:call("get_Item", core.KEY_ROW.toggle):call(KEYS.keys)
+    bind_key(action, all, 0, cfg.key_boost_action)
+    bind_key(action, all, 1, cfg.key_boost_action_2)
+    bind_key(toggle, all, 0, cfg.key_boost_toggle)
+    bind_key(toggle, all, 1, cfg.key_boost_toggle_2)
 end
 
 -- With enough gauge the beta's guide of a sheathed hunter has a row for Boost in place of crouching

@@ -557,8 +557,7 @@ function commands.install()
         if API[key] then
             local owner = key == "request" and "app.btable.PlCommand.cRequestAction"
                 or "app.btable.PlCommand.cRequestActionFull"
-            sdk.hook(sdk.find_type_definition(owner):get_method(API[key]),
-                function(args) return refuse(args, field) end, function(retval) return retval end)
+            core.shared_pre(owner, API[key], function(args) return refuse(args, field) end)
         end
     end
 
