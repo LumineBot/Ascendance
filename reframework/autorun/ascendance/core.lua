@@ -241,6 +241,7 @@ end
 
 core.same = same
 
+local frame_seconds = API.frame_seconds and sdk.find_type_definition("ace.WorkRate"):get_method(API.frame_seconds)
 local last_clock
 
 -- The frame's seconds times the world's speed, the clock of the beta's command rows and gauge (0x61eb9a0).
@@ -249,7 +250,7 @@ function core.delta_time()
     local dt = last_clock and now - last_clock or 0
     last_clock = now
 
-    local game = API.frame_seconds and sdk.find_type_definition("ace.WorkRate"):get_method(API.frame_seconds):call(nil)
+    local game = frame_seconds and frame_seconds:call(nil)
     return type(game) == "number" and game or math.min(dt, 0.1)
 end
 

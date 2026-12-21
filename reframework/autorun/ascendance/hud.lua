@@ -288,7 +288,7 @@ local function action_icons(manager)
     return icons
 end
 
-local function draw_guides(weapon)
+local function draw_guides(weapon, refresh)
     local manager = sdk.get_managed_singleton("app.GUIManager")
     if not manager then
         return
@@ -309,11 +309,22 @@ local function draw_guides(weapon)
     end
 
     for i, row in ipairs(guides) do
-        draw_keys(row.slots, row.plus, keys[i], icons, device ~= PAD and i == 2 and spec.hold_key[weapon] == true)
+        local patterns = keys[i]
+        local held = device ~= PAD and i == 2 and spec.hold_key[weapon] == true
+        local changed = refresh or not row.patterns or row.icons ~= icons or row.held ~= held
 
-        -- empty in the beta too
-        if row.text and GUIDE.message then
-            row.text:call(GUIDE.message, "")
+        for n = 1, #row.slots do
+            changed = changed or row.patterns[n] ~= patterns[n]
+        end
+
+        if changed then
+            draw_keys(row.slots, row.plus, patterns, icons, held)
+
+            if row.text and GUIDE.message then
+                row.text:call(GUIDE.message, "")
+            end
+
+            row.patterns, row.icons, row.held = patterns, icons, held
         end
     end
 end
@@ -580,6 +591,15 @@ local function boost_action(row)
     return true
 end
 
+-- No Boost Action prompt while riding, on a wall, or during a slinger pull (isBoostActionAvailable, beta 0x167f30).
+local function stuck(p)
+    local current = core.API.action_object and p.hunter:call(core.API.base_controller):call(core.API.action_object)
+    return (API.restricted and p.hunter:call(API.restricted) == true)
+        or (API.riding and p.hunter:call(API.riding) == true)
+        or (API.stand_state and WALL and p.hunter:call(API.stand_state) == WALL)
+        or (current ~= nil and SLINGER_PULL[current:get_type_definition():get_full_name()] == true)
+end
+
 local function update(dt, p, row)
     local need, max = boost.need(), boost.max()
     set("set_float", "Gauge_Max", max)
@@ -651,26 +671,22 @@ local function update(dt, p, row)
     local bar = item_bar()
 
     if guides then
+        local mode_state, action_state = sent.State_Guide00, sent.State_Guide01
         local usable = boost.gauge >= need and not boost.active and not p.camp
+        local action = not p.camp and not bar and boost.available("ACTION") and not stuck(p)
         set("set_state", "State_Guide00", usable and "FADE_IN" or "FADE_OUT")
-        -- no Boost Action prompt while riding, when the hunter cannot act (e.g. knocked down), on a wall, or pulling
-        -- with the slinger (isBoostActionAvailable, beta 0x167f30)
-        local current = core.API.action_object and p.hunter:call(core.API.base_controller):call(core.API.action_object)
-        local stuck = (API.restricted and p.hunter:call(API.restricted) == true)
-            or (API.riding and p.hunter:call(API.riding) == true)
-            or (API.stand_state and WALL and p.hunter:call(API.stand_state) == WALL)
-            or (current ~= nil and SLINGER_PULL[current:get_type_definition():get_full_name()] == true)
-        local action = boost.available("ACTION") and not p.camp and not bar and not stuck
-        local was = sent.State_Guide01
 
         if not action then
             set("set_state", "State_Guide01", "FADE_OUT")
-        elseif was ~= "FADE_IN" and was ~= "FADE_IN2" then
+        elseif action_state ~= "FADE_IN" and action_state ~= "FADE_IN2" then
             -- FADE_IN2 right after the item bar closed
             set("set_state", "State_Guide01", hud.bar and "FADE_IN2" or "FADE_IN")
         end
 
-        core.guard("gauge guides", draw_guides, p.weapon)
+        if usable or action then
+            local refresh = mode_state ~= sent.State_Guide00 or action_state ~= sent.State_Guide01
+            core.guard("gauge guides", draw_guides, p.weapon, refresh)
+        end
     end
 
     hud.bar = bar

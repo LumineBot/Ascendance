@@ -310,9 +310,23 @@ local function update_help(detail)
     end
 end
 
+local locale_installed = false
+
+-- getOptionValue runs for every option, including camera and input settings.
+function settings.apply_locale_effects()
+    if core.cfg.enabled and core.cfg.locale_effects and not locale_installed then
+        locale_installed = true
+
+        core.guard("locale effects", function()
+            require("ascendance.settings_effects").install_locale()
+        end)
+    end
+end
+
 local function override(row, enabled, batch)
     if row.override and core.cfg.enabled and core.cfg[row.override] ~= enabled then
         core.cfg[row.override] = enabled
+        settings.apply_locale_effects()
 
         if not batch then
             core.save_config()
@@ -390,6 +404,8 @@ function settings.install()
     core.guard("settings effects", function()
         require("ascendance.settings_effects").install(available)
     end)
+
+    settings.apply_locale_effects()
 
     core.guard("settings controls", function()
         require("ascendance.settings_controls").install()

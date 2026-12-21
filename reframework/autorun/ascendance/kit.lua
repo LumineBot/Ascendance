@@ -2264,9 +2264,10 @@ end
 
 local function keys_of(input)
     local all = input and input:get_type_definition():is_a("ace.cGameInput") and input:get_field("_Keys")
+    local count = all and all:get_size() or 0
 
     return function(index)
-        return all and index and index < all:get_size() and all:get_element(index) or nil
+        return all and index and index < count and all:get_element(index) or nil
     end
 end
 
@@ -2278,16 +2279,23 @@ local function read_presses(controller)
     end
 
     local key_at = keys_of(controller:get_field("_MergedVirtualInput"))
+    local triggered, reserved, active = {}, {}, {}
 
     -- went down in this update, in its delay, down at all
     local function state(index)
-        local key = key_at(index)
-        if not key or key:get_type_definition():get_full_name() ~= "app.cLaggedKey" then
+        if not index then
             return false, false, false
         end
 
-        local down, late = key:get_field("_OnTrigger") == true, key:get_field("_OnReserve") == true
-        return down, late, down or late or key:get_field("_On") == true
+        if triggered[index] == nil then
+            local key = key_at(index)
+            local lagged = key ~= nil and key:get_type_definition():get_full_name() == "app.cLaggedKey"
+            triggered[index] = lagged and key:get_field("_OnTrigger") == true
+            reserved[index] = lagged and key:get_field("_OnReserve") == true
+            active[index] = triggered[index] or reserved[index] or lagged and key:get_field("_On") == true
+        end
+
+        return triggered[index], reserved[index], active[index]
     end
 
     for command, keys in pairs(PRESSES) do
@@ -2308,7 +2316,14 @@ local function read_presses(controller)
         local waiting = first_late or second_late or hold_late
         local started = presses.started[command] or pushed
 
-        presses.next[command] = { pushed = pushed, waiting = waiting, reported = keys.new and started and not waiting }
+        local reported = keys.new and started and not waiting
+        local last = presses.now[command]
+        if last and last.pushed == pushed and last.waiting == waiting and last.reported == reported then
+            presses.next[command] = last
+        else
+            presses.next[command] = { pushed = pushed, waiting = waiting, reported = reported }
+        end
+
         presses.started[command] = started and waiting
     end
 end

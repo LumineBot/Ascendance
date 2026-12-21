@@ -146,6 +146,14 @@ local function take(weapon)
     end
 end
 
+local function clear_display()
+    if hud.object then
+        hud.destroy()
+    end
+
+    fx.clear()
+end
+
 local function remove()
     local p = core.player
     core.guard("Seikret reset", seikret.reset, p)
@@ -154,9 +162,47 @@ local function remove()
     core.guard("key delays", kit.restore_lags)
     core.guard("bracer", bracer.destroy, p and p.hunter)
     core.guard("health and stamina", hud.health_stamina, 0)
-    hud.destroy()
-    fx.clear()
+    clear_display()
     core.player, pending = nil, nil
+end
+
+local function update()
+    pending = nil
+    local dt = core.delta_time()
+    local p = core.snapshot()
+    local weapon = p and weapon_of(p) or nil
+    take(weapon)
+
+    if not weapon then -- no hunter, or a weapon that is not supported yet
+        core.guard("Seikret reset", seikret.reset, p)
+        core.guard("key delays", kit.restore_lags)
+
+        if p then
+            core.guard("boost", boost.update, dt, p) -- Boost and the gauge go on with every weapon
+            hud.hide()
+        else
+            clear_display()
+        end
+
+        if bracer.object then
+            bracer.destroy(p and p.hunter)
+        end
+
+        return
+    end
+
+    if not core.preloaded() then
+        preload()
+    end
+
+    core.poll_input()
+    core.guard("command masks", kit.tick, p)
+    core.guard("key delays", kit.key_lags, p)
+    core.guard("key icons", guide.bind_keys)
+    core.guard("boost", boost.update, dt, p)
+    p.clock = dt
+    pending = { weapon = weapon, dt = p.seconds or dt } -- actions count the hunter's own time, hit stop included
+    late_dt = dt
 end
 
 re.on_pre_application_entry("UpdateBehavior", function()
@@ -166,46 +212,7 @@ re.on_pre_application_entry("UpdateBehavior", function()
     end
 
     core.guard("health and stamina", hud.health_stamina, core.cfg.health_stamina_display)
-
-    core.guard("update", function()
-        pending = nil
-        local dt = core.delta_time()
-        local p = core.snapshot()
-        local weapon = p and weapon_of(p) or nil
-        take(weapon)
-
-        if not weapon then -- no hunter, or a weapon that is not supported yet
-            core.guard("Seikret reset", seikret.reset, p)
-            core.guard("key delays", kit.restore_lags)
-
-            if p then
-                core.guard("boost", boost.update, dt, p) -- Boost and the gauge go on with every weapon
-                hud.hide()
-            else
-                hud.destroy()
-                fx.clear()
-            end
-
-            if bracer.object then
-                bracer.destroy(p and p.hunter)
-            end
-
-            return
-        end
-
-        if not core.preloaded() then
-            preload()
-        end
-
-        core.poll_input()
-        core.guard("command masks", kit.tick, p)
-        core.guard("key delays", kit.key_lags, p)
-        core.guard("key icons", guide.bind_keys)
-        core.guard("boost", boost.update, dt, p)
-        p.clock = dt
-        pending = { weapon = weapon, dt = p.seconds or dt } -- actions count the hunter's own time, hit stop included
-        late_dt = dt
-    end)
+    core.guard("update", update)
 end)
 
 re.on_pre_application_entry("LateUpdateBehavior", function()
@@ -386,6 +393,7 @@ re.on_draw_ui(function()
     end
 
     if changed then
+        settings.apply_locale_effects()
         core.save_config()
     end
 

@@ -111,7 +111,7 @@ local function effect_hook(type_name, method)
     end)
 end
 
-local function install_effects()
+function effects.install_locale()
     effect_hook("app.cHunterEffect", API.buff)
     effect_hook("app.cHunterSkill", API.skill)
     effect_hook("app.cHunterWp10Handling", API.extract)
@@ -130,8 +130,6 @@ local function install_effects()
 end
 
 function effects.install(available)
-    install_effects()
-
     if API.charm_update and API.hunter and API.mesh and API.holder and API.master and API.area and API.in_town and API.hide then
         sdk.hook(sdk.find_type_definition("app.WeaponCharm"):get_method(API.charm_update), function(args)
             if core.cfg and core.cfg.enabled and core.cfg.other_player_pendants == 1 then
