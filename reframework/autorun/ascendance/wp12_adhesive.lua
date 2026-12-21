@@ -7,6 +7,8 @@ local adhesive = {}
 local API = core.api {
     enough = { "app.cHunterWp12Handling", "checkEnoughEnergy(app.Wp12Def.ENERGY_BULLET_TYPE)" },
     energy = { "app.Wp12Def.cEnergyBulletInfo", "get_CurrentEnergy()" },
+    power = { "app.Wp12Def.cEnergyBulletInfo", "get_PowerEnergyShellType()" },
+    param = { "app.cHunterWp12Handling", "get_Wp12Param()" },
     cost = { "app.cHunterWp12Handling", "setUsingEnergy(System.Single)" },
     start = { "app.Wp12Action.cEnergyGrenadeStart", "doEnter()" },
     charge = { "app.Wp12Action.cEnergyGrenadeCharge", "doEnter()" },
@@ -59,9 +61,25 @@ local blast = core.enum("app.WeaponGunDef.SHELL_PARAM_TYPE", "ENERGY_GRENADE_BLA
 local custom = core.enum("app.AppShellDef.CUSTOM_INDEX", "INDEX_1")
 local failure = core.enum("app.Hit.RESULT", "FAILURE")
 local power = core.enum("app.Wp12Def.ENERGY_BULLET_TYPE", "POWER")
+local counter = core.enum("app.BowgunEnergyShellType.POWER", "ESP_000")
 local none = core.enum("ace.ShellDef.ShellDestroyRequestType", "NONE")
 local lifespan = core.enum("ace.ShellDef.ShellDestroyRequestType", "LIFESPAN")
 local by_col, by_gun, attached = {}, {}, {}
+
+-- checkEnoughEnergy (0x2e3225) reserves Wyvernrail's charge before checking the counter.
+local function check_power(wp, p, cost)
+    local rail = wp.rail
+
+    if wp.adhesive_enabled(p) then
+        thread.get_hook_storage().enough = p.handling:get_field("_EnergyBulletInfo"):call(API.energy) >= cost
+    elseif rail and rail.charging and core.same(rail.handling, p.handling) then
+        local info = p.handling:get_field("_EnergyBulletInfo")
+        if info:call(API.power) == counter then
+            local data = p.handling:call(API.param):get_field("_ParryBullet_BasicData")
+            thread.get_hook_storage().enough = info:call(API.energy) - rail.cost >= data:get_field("_MinUseEnergy")
+        end
+    end
+end
 
 -- checkEnoughEnergy (0x2e3259), cEnergyGrenadeStart and cEnergyGrenadeCharge (0x78884aa, 0xa5a5d4c).
 local function energy_hooks(wp)
@@ -69,8 +87,8 @@ local function energy_hooks(wp)
 
     sdk.hook(sdk.find_type_definition(wp.owner):get_method(API.enough), function(args)
         local p = sdk.to_int64(args[3]) & 0xffffffff == power and wp.player()
-        if p and core.same(p.handling, sdk.to_managed_object(args[2])) and wp.adhesive_enabled(p) then
-            thread.get_hook_storage().enough = p.handling:get_field("_EnergyBulletInfo"):call(API.energy) >= cost
+        if p and core.same(p.handling, sdk.to_managed_object(args[2])) then
+            core.guard("Ignition power shot energy", check_power, wp, p, cost)
         end
     end, function(result)
 
