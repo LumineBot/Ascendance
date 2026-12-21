@@ -21,7 +21,6 @@ local WP = base.API
 local API = core.api {
     update = { "app.cHunterWp00Handling", "doUpdate()" },
     gimmick_end = { "app.cHunterWp00Handling", "endWpGimmickChargeLv_Type0304()" },
-    weapon = { "app.HunterCharacter", "get_Weapon()" },
     grounded = { "app.CharacterBase", "get_Landed()" },
     set_grounded = { "app.CharacterBase", "set_Landed(System.Boolean)" },
     fly_strike_enter = { "app.Wp00Action.cPenetrateSlashFly", "doEnter()" },
@@ -332,22 +331,6 @@ local function raise_flags(p, wp)
         status(STAMINA_STOP)
     elseif name == "walk_slash" and API.on_flag and DISABLE_AIM_TURN and kit.steering(p) then
         p.hunter:call(API.on_flag, DISABLE_AIM_TURN)
-    end
-
-    -- The beta's fourth level sets parts bit 0x20 instead of the third's 0x10 (updateChargeParts, beta 0xc2f7f30), and
-    -- no Great Sword condition reads it (cWp00CommonCondition.updateWp 0x1044d50).
-    local weapon = wp00.charge.lv4 and wp:get_field("_EffectChargeLevel") == 3
-        and API.weapon and p.hunter:call(API.weapon)
-    local kind = weapon and weapon:get_type_definition()
-    local parts_bits = kind and kind:is_a("app.Weapon") and kind:get_field("_CustomPartsConditionType")
-
-    if parts_bits then
-        local at = parts_bits:get_offset_from_base()
-        local bits = weapon:read_byte(at)
-
-        if bits & 0x10 ~= 0 then
-            weapon:write_byte(at, bits & ~0x10 | 0x20)
-        end
     end
 end
 
