@@ -1377,6 +1377,7 @@
 * natives/STM/Sound/Wwise/Wp10_Insect_Cmn_Effect.sbnk.1.x64
   natives/STM/Sound/Wwise/Wp10_Insect_Cmn_Effect_2_00_00.sbnk.1.x64
 * natives/STM/Sound/Wwise/Wp10_Insect_Cmn_m.sbnk.1.x64
+* natives/STM/Sound/Wwise/Wp10_Shell.sbnk.1.x64
 * natives/STM/Sound/Wwise/Wp11_Cmn.sbnk.1.x64
   natives/STM/Sound/Wwise/Wp11_Cmn_2_00_00.sbnk.1.x64
   natives/STM/Sound/Wwise/Wp11_Cmn_2_00_00_m.sbnk.1.x64
