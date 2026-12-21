@@ -588,15 +588,16 @@ function wp00.install()
 
     if handling and API.update and WP.charge_rate and WP.seconds
         and WP.get_overheat and WP.set_overheat and charge.OPTIONAL then
-        local p
-
         sdk.hook(handling:get_method(API.update), function(args)
-            p = own(args[2])
+            local p = own(args[2])
 
             if p then
+                thread.get_hook_storage().wp00 = p
                 core.guard("weapon update", before_update, p, p.handling)
             end
         end, function(retval)
+
+            local p = thread.get_hook_storage().wp00
 
             if p then
                 core.guard("weapon update", after_update, p, p.handling)
