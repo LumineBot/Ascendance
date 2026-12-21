@@ -23,6 +23,12 @@ local API = core.api {
     flag = { "app.HunterCharacter", "onWeaponContinueFlag(app.WeaponDef.CONTINUE_FLAG)" },
     hunter_flag = { "app.HunterCharacter", "onHunterContinueFlag(app.HunterDef.CONTINUE_FLAG)" },
     fly = { "app.HunterCharacter", "toFly()" },
+    follow = { "app.Wp07_Pack_Export", "table_3e8fbe2a_1261_474c_b569_81c9a19a8616(ace.btable.cCommandWork, ace.btable.cOperatorWork)" },
+    shoot = { "app.Wp07_Pack_Export", "table_a2b3704e_a8ce_48ff_8fe5_1f8dcba92c1f(ace.btable.cCommandWork, ace.btable.cOperatorWork)" },
+    owner = { "app.cPlayerBTableCommandWork", "get_Character()" },
+    execute = { "app.cPlayerBTableCommandWork", "get_ExecuteMode()" },
+    scan = { "app.cPlayerBTableCommandWork", "get_PrevPrepareScanSetting()" },
+    scan_id = { "app.cPlayerBTableManager.cPrepareScanSetting", "get_ScanActionID()" },
 }
 
 local wp = weapon.new(data, {
@@ -62,6 +68,7 @@ local no_aim_turn = core.enum("app.HunterDef.CONTINUE_FLAG", "DISABLE_AIM_TURN")
 local perfect = kit.set("cGuardReaction_Tech", "cGuardReaction_TechMiddle")
 local forward = core.enum("app.PlayerCommand.TYPE", "ATTACK_00_FRONT")
 local moving = core.enum("app.PlayerCommand.TYPE", "ATTACK_00_LSTICK")
+local prepare = core.enum("app.HunterDef.BTABLE_EXECUTE_MODE", "PREPARE_ACTION")
 local keep = kit.set("cVerticalSlash", "cStab2", "cGuardStab1", "cGuardStab2", "cFullBurst", "cJumpSlash", "cJumpSlashLand")
 local burst = kit.set("cBulletFire", "cBulletFireReload")
 
@@ -264,7 +271,36 @@ function wp.guide(p, s)
     end
 end
 
+-- Wp07.table_a2c0ccc0 (0x5c42bcf) tries shelling after Wide Sweep, before the common follow-ups.
+local function after_burst(p, args)
+    local work = sdk.to_managed_object(args[3])
+    if not core.same(work:call(API.owner), p.hunter) then
+        return
+    end
+
+    local scan = work:call(API.execute) == prepare and work:call(API.scan)
+    local category, index = core.optional_action(scan and scan:call(API.scan_id))
+    if not category then
+        category, index = core.live_action(p.hunter)
+    end
+
+    if wp.class(category, index) == "cFullBurst" then
+        return sdk.to_managed_object(args[2]):call(API.shoot, work, sdk.to_managed_object(args[4]))
+    end
+end
+
 function wp.hooks()
+    sdk.hook(sdk.find_type_definition("app.Wp07_Pack_Export"):get_method(API.follow), function(args)
+        local p = wp.player()
+        if p and core.guard("Full Burst follow-up", after_burst, p, args) then
+            thread.get_hook_storage().fired = true
+            return sdk.PreHookResult.SKIP_ORIGINAL
+        end
+    end, function(result)
+
+        return thread.get_hook_storage().fired and sdk.to_ptr(1) or result
+    end)
+
     shield.reactions(wp)
     assault.hooks(wp)
     shells.hooks(wp)
