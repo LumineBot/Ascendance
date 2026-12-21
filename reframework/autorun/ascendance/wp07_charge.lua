@@ -37,9 +37,9 @@ local turn_rate = core.enum("app.HunterDef.MINI_COMPONENT_AFTER_ACTION", "TURN_R
 local walk = core.enum("app.PlayerCommand.TYPE", "WALK")
 local phase = core.enum("app.Wp07Action.cShootChargeBase.PHASE", "CHARGE")
 local set_blend = sdk.find_type_definition("app.CharacterUtil"):get_method(API.blend)
-local layer = ValueType.new(sdk.find_type_definition("System.Nullable`1<System.UInt32>"))
-layer:set_field("_HasValue", true)
-layer:set_field("_Value", 0)
+local blend_key = ValueType.new(sdk.find_type_definition("System.Nullable`1<System.UInt32>"))
+blend_key:set_field("_HasValue", true)
+blend_key:set_field("_Value", 0xF0FACA9D) -- CharacterCommonVariables.Blend_2 (cShootChargeBase.doUpdate, 0x5f1840a)
 
 local function aim(p)
     return core.command(p, "AIM") or p.hunter:call(core.API.hunter_context):call(API.aim)
@@ -141,7 +141,7 @@ function charge.step(wp, p, s)
 
         -- cHunterWp07Handling.doSetup, setDampingParamByReachTime(0.3, 0.99).
         s.blend = s.target + (s.blend - s.target) * 0.01 ^ ((p.seconds or 0) / 0.3)
-        set_blend:call(nil, p.motion, s.blend, layer)
+        set_blend:call(nil, p.motion, s.blend, blend_key)
     end
 end
 
