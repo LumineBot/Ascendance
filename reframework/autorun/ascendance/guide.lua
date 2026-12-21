@@ -563,7 +563,22 @@ local function adjust_rows(controller, p, rules, param, program)
     return adjusted
 end
 
-function guide.install(weapon_of)
+-- Older installations can still override the base game's guide tables.
+local function hide_added(param, added)
+    local views = param and param:get_field("ActionGuideID") ~= -1 and param:get_field("TransitionActionParams")
+    for i = 0, views and views:get_size() - 1 or -1 do
+        local view = views:get_element(i)
+        local id = view and view:get_field("ActionGuideID")
+        if id and id ~= -1 then
+            local ids = added[number(view:get_field("ParamType"))]
+            if ids and ids[id] then
+                view:set_field("ViewType", 0)
+            end
+        end
+    end
+end
+
+function guide.install(weapon_of, weapons)
     local controller = sdk.find_type_definition("app.cGUIActionGuideController")
     local shapes = sdk.find_type_definition("app.ACTION_GUIDE_PL_PARAM")
         and sdk.find_type_definition("app.ACTION_GUIDE_VIEW_PARAM") and sdk.find_type_definition("app.PlayerKey.PAD")
@@ -572,12 +587,39 @@ function guide.install(weapon_of)
         return
     end
 
+    local added = { [COMMON] = { [common.toggle] = true } }
+
+    for _, rows in pairs(common.conditional) do
+        for _, row in ipairs(rows) do
+            if row.when == "boost" then
+                added[COMMON][row.transition] = true
+            end
+        end
+    end
+
+    for _, weapon in ipairs(weapons) do
+        local ids = {}
+
+        for _, id in pairs(weapon.guide_rules.ids) do
+            ids[id] = true
+        end
+
+        added[weapon.guide_type] = ids
+    end
+
+    local function disabled(object)
+        hide_added(object:get_field("_CurrentActionGuideParam"), added)
+        hide_added(object:get_field("_CurrentProgramCallActionGuideParam"), added)
+    end
+
     local function hook(method, fn, post)
         sdk.hook(controller:get_method(method), function(args)
             local p = core.cfg.enabled and core.player
             local weapon = p and weapon_of(p)
             if weapon and weapon.guide_id then
                 core.guard("button guide", fn, sdk.to_managed_object(args[2]), p, weapon)
+            elseif method == API.view and not core.cfg.enabled then
+                core.guard("button guide", disabled, sdk.to_managed_object(args[2]))
             end
         end, post)
     end

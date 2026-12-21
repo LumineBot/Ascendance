@@ -50,7 +50,7 @@ for _, weapon in ipairs(weapons) do
     core.guard("install", weapon.install)
 end
 
-core.guard("install", guide.install, weapon_of)
+core.guard("install", guide.install, weapon_of, weapons)
 core.guard("install", guide.light_rows, weapon_of)
 core.guard("install", guide.label_tabs, common.play_guide.tabs)
 core.guard("install", guide.caption_media, common.play_guide)
