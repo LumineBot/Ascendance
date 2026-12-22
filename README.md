@@ -22,7 +22,7 @@ The following has been fully or partially backported:
 > Multiplayer is work to certain extent. See [#8](https://github.com/LumineBot/Ascendance-Backport/issues/8).
 
 > [!NOTE]
-> If this mod affect your game performance, change Garbage Collection Type from `Full` to `Step` in REFramework → ScriptRunner.  
+> If this mod affect your game performance, change Garbage Collection Type from `Full` to `Step` in REFramework → ScriptRunner.
 > See [#33](https://github.com/LumineBot/Ascendance-Backport/issues/33).
 
 ## Install
