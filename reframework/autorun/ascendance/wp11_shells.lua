@@ -41,6 +41,10 @@ local API = core.api {
     acceleration = { "app.cShellminiParamMoveAccel", "get_Acceleration()" },
     effect = { "app.mcShellCallEffect",
         "callShellExEffect(app.AppShellDef.EX_EFFECT_TYPE, via.vec3, via.Quaternion, app.cEffectOverwriteParams, System.Boolean, System.UInt32)" },
+    common = { "app.mcShellCallEffect",
+        "setCommonEffectExternParameter(app.AppShellDef.COMMON_EFFECT_TYPE, System.String, System.Single)" },
+    extra = { "app.mcShellCallEffect",
+        "setExEffectExternParameter(app.AppShellDef.EX_EFFECT_TYPE, System.String, System.Single)" },
     color = { "app.EffectUtil", "setHitmarkColor(via.effect.script.CreatedEffectContainer, System.Int32, System.Boolean)" },
     owner = { "app.HitInfo", "get_DamageOwner()" },
     body = { "app.HitInfo", "get_DamageObj()" },
@@ -56,12 +60,15 @@ local API = core.api {
     holder = { "app.cEnemyManageInfo", "get_Context()" },
     context = { "app.cEnemyContextHolder", "get_Em()" },
     ready = { "app.cEnemyContext", "checkFlagBit(app.EnemyDef.FLAG_BIT)" },
-    id = { "app.cDamageParamEm", "get_EmID()" },
+    id = { "app.cEnemyContext", "get_EmID()" },
     add_layer = { "app.HitController", "addCollisionLayer(app.CollisionFilter.LAYER)" },
     use_layer = { "ace.ColliderPool", "useLayer(System.Int32)" },
     receive = { "app.mcShellColHit", "evDamageProcess(app.HitInfo)" },
+    message = { "app.HunterCharacter", "receiveGameMessage(ace.cGameMessage)" },
+    result = { "app.game_message.cMsgParrySuccess", "get_State()" },
+    sender = { "ace.cGameMessage", "get_SendGameObject()" },
+    flag = { "app.HunterCharacter", "checkWeaponContinueFlag(app.WeaponDef.CONTINUE_FLAG)" },
     state = { "app.cHunterWeaponHandlingBase", "get_ParryState()" },
-    target = { "app.cHunterWeaponHandlingBase", "get_ParryTarget()" },
     key = { "app.TargetAccessKeyUtil", "makeTargetAccessKey(via.GameObject)" },
 }
 
@@ -81,6 +88,8 @@ local homing = core.enum("app.Wp11Def.CHARGE_LV", "HOMING")
 local uncharged = core.enum("app.Wp11Def.CHARGE_LV", "NONE")
 local hit = core.enum("app.HunterDef.PARRY_STATE", "HIT")
 local success = core.enum("app.HunterDef.PARRY_STATE", "SUCCESS")
+local recoil = core.enum("app.HunterDef.PARRY_STATE", "RECOIL")
+local emote = core.enum("app.WeaponDef.CONTINUE_FLAG", "EXEMOTE00_SAVE_IMPACT_CONST_MESH")
 local parry_layer = core.enum("app.CollisionFilter.LAYER", "ATTACK_PARRY_GET")
 local ready = core.enum("app.EnemyDef.FLAG_BIT", "DONE_CONTEXT_SETUP_END")
 local none = core.enum("app.Hit.HIT_ID_GROUP", "NONE")
@@ -266,7 +275,31 @@ local function after(row, info)
             mark(row, row.contact)
         end
     elseif row.kind == offset then
-        row.enemy = damage:call(API.id)
+        row.enemy = em:call(API.id)
+    end
+end
+
+-- mcShellPlWp11Arrow.updateEffectExtern (0xd28a60), tables 0xf7200f0 and 0xf720100.
+local arrow_rates = { 0.0, 0.3, 0.6, 1.0 }
+local burst_rates = { 0.0, 0.5, 1.0, 1.0 }
+
+local function offset_effects(row)
+    local fx = row.arrow:get_field("_CallEffectComponent")
+    if not fx then
+        return
+    end
+
+    local level = row.arrow:call(API.level)
+
+    if row.kind == ground then
+        local rate = burst_rates[level] or -1.0
+        fx:call(API.extra, 3, "LvRate", rate)
+        fx:call(API.extra, 4, "LvRate", rate)
+        fx:call(API.common, 1, "LvRate", rate)
+        fx:call(API.common, 2, "LvRate", rate)
+    elseif arrow_rates[level] then
+        fx:call(API.common, 1, "LvRate", arrow_rates[level])
+        fx:call(API.common, 0, "LvRate", arrow_rates[level])
     end
 end
 
@@ -301,32 +334,33 @@ local function damage(wp, row, info)
         local id = target_key(owner)
         if row.parries[id] == nil then
             row.parries[id] = info:call(API.pos)
-            row.pending = (row.pending or 0) + 1
         end
     end
 end
 
--- mcShellPlWp11ArrowParryGroundHit.onParryEvent, 0x5fad340
-local function parry(row)
-    local state = row.handling:call(API.state)
-    if state ~= hit and state ~= success then
+-- receiveGameMessage passes the sender to onParrySuccess only in the beta (0xef3962, base game 0x87464d6).
+local function parry(p, message)
+    if not message:get_type_definition():is_a("app.game_message.cMsgParrySuccess") then
         return
     end
 
-    local owner = row.handling:call(API.target)
-    if not owner then
+    local state = message:call(API.result)
+    if state ~= hit and state ~= success or p.hunter:call(API.flag, emote) or p.handling:call(API.state) == recoil then
         return
     end
 
-    local id = target_key(owner)
-    local point = row.parries[id]
-    if point then
-        row.parries[id] = false
-        row.pending = row.pending > 1 and row.pending - 1 or nil
-        effect(row, state == success and 2 or 1, point, -1)
+    -- mcShellPlWp11ArrowParryGroundHit.onParryEvent, 0x5fad340
+    local sender = message:call(API.sender)
+    local id = sender and target_key(sender)
 
-        if row.contact then
-            mark(row, point)
+    for _, row in pairs(guards) do
+        if core.same(row.handling, p.handling) then
+            local point = row.parries[id] or row.transform:call(core.API.transform_position)
+            effect(row, state == success and 2 or 1, point, -1)
+
+            if row.contact then
+                mark(row, point)
+            end
         end
     end
 end
@@ -339,10 +373,6 @@ local function finish(row)
         children[row.child:get_address()] = nil
     elseif row.kind == ground and row.col then
         guards[row.col:get_address()] = nil
-
-        if row.pending then
-            parry(row)
-        end
     end
 
     if row.contact and not row.marked then
@@ -509,15 +539,17 @@ function arrows.hooks(wp)
 
     sdk.hook(arrow:get_method(API.step), function(args)
         local row = active[sdk.to_int64(args[2])]
-        if row and (row.timer or row.pending) then
+        if row and (row.kind == offset or row.kind == ground) then
+            thread.get_hook_storage().offset = row
+        elseif row and row.timer then
             thread.get_hook_storage().row = row
             thread.get_hook_storage().dt = sdk.to_float(args[3])
         end
     end, function(retval)
 
         local store = thread.get_hook_storage()
-        if store.row and store.row.pending then
-            core.guard("Offset Evade Shot effect", parry, store.row)
+        if store.offset then
+            core.guard("Offset Evade Shot effects", offset_effects, store.offset)
         elseif store.row then
             core.guard("Power Phoenix Shot speed", step, store.row, store.dt)
         end
@@ -573,6 +605,12 @@ function arrows.hooks(wp)
         end
     end)
 
+    sdk.hook(sdk.find_type_definition("app.HunterCharacter"):get_method(API.message), function(args)
+        local p = next(guards) and wp.player()
+        if p and core.same(p.hunter, sdk.to_managed_object(args[2])) then
+            core.guard("Offset Evade Shot effect", parry, p, sdk.to_managed_object(args[3]))
+        end
+    end)
 end
 
 return arrows

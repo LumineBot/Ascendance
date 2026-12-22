@@ -26,10 +26,15 @@ local API = core.api {
     stamina = { "app.HunterCharacter", "get_HunterStamina()" },
     enough = { "app.cHunterStamina", "checkStaminaEnough(System.Single, System.Boolean)" },
     use = { "app.cHunterStamina", "requestUseStaminaTrigger(System.Single)" },
-    start = { "ace.cShellShootingInfoBase", "get_StartPos()" },
+    muzzle = { "app.cHunterWp11Handling", "getMazzlePos()" },
+    set_start = { "ace.cShellShootingInfoBase", "set_StartPos(System.Nullable`1<via.vec3>)" },
     target = { "ace.cShellShootingInfoBase", "get_TargetPos()" },
     set_target = { "ace.cShellShootingInfoBase", "set_TargetPos(System.Nullable`1<via.vec3>)" },
     set_rotation = { "ace.cShellShootingInfoBase", "set_StartRot(System.Nullable`1<via.Quaternion>)" },
+    cast = { "app.AppRaycastManager",
+        "castRayImmediate(app.RAY_CAST_TYPE, via.vec3, via.vec3, System.Action`1<via.physics.CastRayResult>)" },
+    points = { "via.physics.CastRayResult", "get_NumContactPoints()" },
+    point = { "via.physics.CastRayResult", "getContactPoint(System.UInt32)" },
     weapon = { "app.HunterCharacter", "get_Weapon()" },
     create = { "app.Weapon", "createShell(System.Int32, app.cShellShootingInfo, System.Action`1<ace.ShellBase>)" },
     index = { "app.cHunterWp11Handling", "getShootShellIndex(app.Wp11Def.ARROW_TYPE, System.Boolean)" },
@@ -54,6 +59,7 @@ local special = core.enum("app.Wp11Def.SHOT_STAMINA_RESUME_TYPE", "SPECIAL")
 local charging = core.enum("app.WeaponDef.CONTINUE_FLAG", "WP11_CHARGING")
 local phoenix_ids = { 70, 71, 72, 73 }
 local offset_ids = { 75, 79, 80, 78 }
+local attack_ray = core.enum("app.RAY_CAST_TYPE", "ATTACK_GET_PLAYER")
 local fuse_motion = { [-1] = 10, [0] = 11, 14, 13, 12 }
 local flash_motion = { [-1] = 20, [0] = 21, 24, 23, 22 }
 
@@ -248,24 +254,33 @@ end
 
 -- cHunterWp11Handling.shootShell, 0x5ce2f1f
 local function aim_offset(wp, p, info)
-    local start, target = info:call(API.start), info:call(API.target)
-    if not start:get_field("_HasValue") or not target:get_field("_HasValue") then
+    local target = info:call(API.target)
+    if not target:get_field("_HasValue") then
         return
     end
 
-    local pos, goal = start:get_field("_Value"), target:get_field("_Value")
+    -- cBoostActionShot disables aim correction in getShootStartPos (0x5ce37e5).
+    local pos, goal = p.handling:call(API.muzzle), target:get_field("_Value")
     local x, z = goal.x - pos.x, goal.z - pos.z
     local length = x * x + z * z
     if length >= 0.01 then
         local forward = weapon.forward(p)
         x, z = forward.x, forward.z
-    elseif length > 0 then
+    elseif length >= 2 ^ -46 then
         x, z = x / math.sqrt(length), z / math.sqrt(length)
     end
 
     local y = -math.tan(math.rad(wp.data.param.ParryShotDegree))
     local distance = 10.0 / math.sqrt(x * x + y * y + z * z)
     local point = Vector3f.new(pos.x + x * distance, pos.y + y * distance, pos.z + z * distance)
+    local manager = sdk.get_managed_singleton("app.AppRaycastManager")
+    local ray = manager and manager:call(API.cast, attack_ray, pos, point, nil)
+    local count = ray and ray:call(API.points) or 0
+    if count > 0 then
+        point = ray:call(API.point, count - 1):get_field("Position")
+    end
+
+    info:call(API.set_start, core.nullable_vec3(pos))
     info:call(API.set_target, core.nullable_vec3(point))
 
     local yaw, pitch = math.atan(x, z) * 0.5, math.atan(-y, math.sqrt(x * x + z * z)) * 0.5

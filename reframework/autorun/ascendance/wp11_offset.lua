@@ -11,6 +11,10 @@ local offset = {}
 
 local API = core.api {
     land = { "app.Wp11Action.cJumpSlashLand", "doUpdate()" },
+    shot = { "app.Wp11Action.cGoushaShot", "doUpdate()" },
+    motion = { "app.HunterCharacter", "get_HunterMot()" },
+    basic = { "app.HunterCharacter.cMotionSupporter", "get_BaseBasicMotionSeq()" },
+    trigger = { "app.motion_track.HunterBasic", "get_ActionTrg2()" },
     charge = { "app.cHunterWp11Handling", "updateCharge(System.Boolean)" },
     current = { "app.cHunterWp11Handling", "get_ChargeLv()" },
     reset = { "app.cHunterWp11Handling", "resetCharge()" },
@@ -36,7 +40,7 @@ local API = core.api {
     reset_success = { "app.cHunterWp11Handling", "set_IsMikiriDodgeSuccessed(System.Boolean)" },
     reset_super = { "app.cHunterWp11Handling", "set_IsMikiriSuper(System.Boolean)" },
     reset_skill = { "app.cHunterWp11Handling", "set_IsMikiriASkill004(System.Boolean)" },
-    destroyed = { "ace.ShellBase", "isRequestDestroy()" },
+    valid = { "via.Component", "get_Valid()" },
 }
 
 local proceed = core.enum("ace.ActionDef.UPDATE_RESULT", "CONTINUE")
@@ -157,7 +161,13 @@ local function charge_step(wp, p, s)
     end
 end
 
+-- cBoostActionShot consumes ActionTrg2 before cShotBase reads ShootTrg (0x60f6b19).
 local function dodge(wp, p, s)
+    local seq = p.hunter:call(API.motion):call(API.basic)
+    if not seq:call(API.trigger) then
+        return
+    end
+
     local transform = p.hunter:call(core.API.character_object):call(core.API.object_transform)
     local row = wp.data.shell_index[boost.active and 84 or 43]
     s.mikiri = shell.create(p, row, transform:call(core.API.transform_position), transform:call(API.rotation))
@@ -170,10 +180,6 @@ local function fire(wp, p, s)
     kit.armor(p)
     local param = wp.data.param
 
-    if wp.fired(p, s, "ActionTrg2") then
-        dodge(wp, p, s)
-    end
-
     local state = p.handling:call(API.state)
     if state < hit then
         s.clear = true
@@ -184,7 +190,7 @@ local function fire(wp, p, s)
 
     if s.clear and (state >= hit or s.parry_recoil) then
         if not s.rewarded and not p.handling:call(API.success)
-            and (not s.mikiri or s.mikiri:call(API.destroyed)) then
+            and (not s.mikiri or not s.mikiri:call(API.valid)) then
             p.hunter:call(API.stamina):call(API.reward, param.SuperMikiriSuccessStaminaRecover)
             s.rewarded = true
         end
@@ -263,6 +269,16 @@ function offset.commands(wp, p, s)
 end
 
 function offset.hooks(wp)
+    sdk.hook(sdk.find_type_definition("app.Wp11Action.cGoushaShot"):get_method(API.shot), function(args)
+        local s = wp.state
+        if s and s.name == release and core.same(s.action, sdk.to_managed_object(args[2])) then
+            local p = wp.player()
+            if p then
+                core.guard("Offset Evade Shot", dodge, wp, p, s)
+            end
+        end
+    end)
+
     sdk.hook(sdk.find_type_definition("app.Wp11Action.cJumpSlashLand"):get_method(API.land), function(args)
         local s = wp.state
         if s and s.name == charge and wp.player() and core.same(s.action, sdk.to_managed_object(args[2])) then
@@ -284,7 +300,7 @@ function offset.exit(p, s)
     if s and s.name == charge then
         stop_glow(p, s)
     elseif s and s.name == release then
-        if s.mikiri and not s.mikiri:call(API.destroyed) then
+        if s.mikiri and s.mikiri:call(API.valid) then
             shell.destroy(s.mikiri)
         end
 
