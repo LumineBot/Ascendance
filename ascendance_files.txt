@@ -218,6 +218,7 @@
   natives/STM/Art/VFX/EffectEditor/Weapon/it11/11_it11_504.efx.5571972
   natives/STM/Art/VFX/EffectEditor/Weapon/it11/11_it11_510.efx.5571972
 * natives/STM/Art/VFX/EffectEditor/Weapon/it12/11_it12_032.efx.5571972
+* natives/STM/Art/VFX/EffectEditor/Weapon/it12/11_it12_101_parry.efx.5571972
   natives/STM/Art/VFX/EffectEditor/Weapon/it12/11_it12_500.efx.5571972
   natives/STM/Art/VFX/EffectEditor/Weapon/it12/11_it12_501.efx.5571972
   natives/STM/Art/VFX/EffectEditor/Weapon/it12/11_it12_502.efx.5571972
