@@ -25,6 +25,9 @@ local API = core.api {
     menu_close = { "app.GUI060101", "onClose()" },
     menu_input = { "app.cGUI060101FilterList", "callbackOtherInput(ace.GUIDef.BUTTON_SLOT, via.gui.Control, via.gui.SelectItem, System.UInt32)" },
     submenu = { "app.cGUI060101FilterList", "openSubMenu()" },
+    assign = { "app.GUIBaseApp", "getButtonAssignParam()" },
+    add_button = { "ace.cGUIButtonInfo`2<app.GUIID.ID,app.GUIFunc.TYPE>", "addData(ace.cGUIInputCtrl`2<app.GUIID.ID,app.GUIFunc.TYPE>, app.GUIFunc.TYPE, System.Guid, ace.cGUISystemModuleButtonAssignDef.ASSIGN_DISP_GROUP, ace.GUIDef.SPECIFIC_ICON_TYPE, System.Collections.Generic.List`1<ace.GUIDef.INPUT_TYPE>)" },
+    button_text = { "ace.cGUIInputCtrl`2<app.GUIID.ID,app.GUIFunc.TYPE>", "setButtonOtherText(ace.GUIDef.BUTTON_SLOT, System.Guid)" },
     user = { "app.SaveDataManager", "getCurrentUserSaveData()" },
     read_flag = { "app.savedata.cUserSaveParam", "getFreeFlag(app.FreeFlagId.ID)" },
     screen = { "ace.GUIManagerBase`2<app.GUIID.ID,app.GUIFunc.TYPE>", "getGUI(app.GUIID.ID)" },
@@ -46,6 +49,7 @@ local PAD = core.enum("ace.GUIDef.INPUT_DEVICE", "PAD")
 local MINIMAP = core.enum("app.GUIFunc.TYPE", "LIST_TRIGGER_L1")
 local THREAT_PAD = core.enum("app.GUIFunc.TYPE", "MAP3D_RESET_POSITION")
 local THREAT_KEY = core.enum("app.GUIFunc.TYPE", "LIST_TRIGGER_R1")
+local DEFAULT_ICON = core.enum("ace.GUIDef.SPECIFIC_ICON_TYPE", "INVALID")
 
 local rows = {
     { name = "world", slot = 0, key = core.enum("app.GUIFunc.TYPE", "MAP3D_OPEN_WORLD_MAP") },
@@ -247,6 +251,46 @@ end
 
 local menu
 
+local function clear_threat(ui)
+    if ui.prompt then
+        ui.ctrl:call(API.button_text, 7, ValueType.new(sdk.find_type_definition("System.Guid")))
+        ui.buttons:call("Remove", ui.prompt)
+        ui.prompt = nil
+    end
+
+    ui.ctrl:call(API.unbind, 7)
+end
+
+local function bind_threat(ui, screen, key)
+    if ui.threat_key == key then
+        return
+    end
+
+    if ui.threat_key then
+        clear_threat(ui)
+    end
+
+    ui.ctrl:call(API.bind, 7, key)
+    ui.threat_key = key
+
+    -- setupButtonAssignData (0x44e39dd) only registers slots already bound at startup.
+    local assign = screen:call(API.assign)
+    local info = assign and assign:get_field("_ButtonAssignInfo")
+    if info then
+        local group = assign:get_field("_ButtonAssignDispGroupInfo"):get_field("_SlotAssignDispGroupTypes"):get_element(7)
+        if type(group) ~= "number" then
+            group = group:get_field("value__")
+        end
+
+        local text = guid("threat")
+        ui.buttons = info:get_field("_Datas")
+        local index = ui.buttons:call("get_Count")
+        info:call(API.add_button, ui.ctrl, key, text, group, DEFAULT_ICON, nil)
+        ui.prompt = ui.buttons:call("get_Item", index)
+        ui.ctrl:call(API.button_text, 7, text)
+    end
+end
+
 local function unbind()
     local ui = menu
     menu = nil
@@ -254,7 +298,7 @@ local function unbind()
     if ui then
         ui.toggle:call(API.visible, false)
         ui.ctrl:call(API.unbind, 6)
-        ui.ctrl:call(API.unbind, 7)
+        clear_threat(ui)
     end
 end
 
@@ -287,7 +331,7 @@ local function filter(parts)
     local device = manager:call(API.device)
     if ui.device ~= device then
         menu_input.key_icon(manager, device, ui.key, MINIMAP)
-        ui.ctrl:call(API.bind, 7, device == PAD and THREAT_PAD or THREAT_KEY)
+        bind_threat(ui, screen, device == PAD and THREAT_PAD or THREAT_KEY)
         ui.device = device
     end
 
@@ -372,6 +416,10 @@ function locale.install()
 
     sdk.hook(sdk.find_type_definition("app.GUI060101"):get_method(API.menu_close), function()
         core.guard("filter close", unbind)
+    end)
+
+    re.on_script_reset(function()
+        core.guard("filter reset", unbind)
     end)
 end
 
