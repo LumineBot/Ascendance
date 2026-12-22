@@ -21,6 +21,10 @@ The following has been fully or partially backported:
 >
 > Multiplayer is work to certain extent. See [#8](https://github.com/LumineBot/Ascendance-Backport/issues/8).
 
+> [!NOTE]
+> If this mod affect your game performance, change Garbage Collection Type from `Full` to `Step` in REFramework → ScriptRunner.  
+> See [#33](https://github.com/LumineBot/Ascendance-Backport/issues/33).
+
 ## Install
 
 1. Install [REFramework](https://github.com/praydog/REFramework/releases) (Select _MHWILDS.zip_) and make sure the Loose File Loader is enabled (press _Insert_ key to toggle REFramework menu inside the game).
