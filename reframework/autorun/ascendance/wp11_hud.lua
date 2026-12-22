@@ -233,9 +233,11 @@ local function setup(screen, root, handling, amount)
 
     local path = "PNL_energyAmmo_All/PNL_Arrow/PNL_bowSepa0"
 
+    -- GUI020031..ctor (0x63af354) lists the reticle slots in descending order.
     for i = 0, 2 do
-        local panel = core.find_control(root, path .. i .. "/PNL_BowSP00")
-        local state = param(screen, "State_BowAPArrow0" .. i)
+        local slot = 2 - i
+        local panel = core.find_control(root, path .. slot .. "/PNL_BowSP00")
+        local state = param(screen, "State_BowAPArrow0" .. slot)
         local source = states:call("Get", i)
         if not panel or not state or not source then
             return
