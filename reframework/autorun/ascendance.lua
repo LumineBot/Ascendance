@@ -1,212 +1,4 @@
 local core = require("ascendance.core")
-core.load_config()
-
--- The comparison needs a fresh Lua state before any gameplay hooks are installed.
-local expires = core.cfg.performance_until
-local compare = type(expires) == "number" and os.time() <= expires
-
-if expires then
-    core.cfg.performance_until = nil
-    core.save_config()
-end
-
-local guard = core.guard
-local sample, results, compare_until
-
-local function stop_sample()
-    core.guard, sample = guard, nil
-end
-
-local function start_sample()
-    results = {}
-    local second, ready, start, last, frames, worst
-    local rows, total, calls
-    local enabled = core.cfg.enabled
-
-    local function report(format, ...)
-        results[#results + 1] = format:format(...)
-    end
-
-    local function timed(name, fn, ...)
-        local row = rows[name]
-        if not row then
-            row = { name = name:match("^[^(]+"), seconds = 0, calls = 0 }
-            rows[name] = row
-        end
-
-        -- Subtract nested calls from the parent's time.
-        local prior, begin = total, os.clock()
-        local result = guard(name, fn, ...)
-        local elapsed = os.clock() - begin
-        row.seconds = row.seconds + elapsed - (total - prior)
-        row.calls = row.calls + 1
-        total, calls = prior + elapsed, calls + 1
-        return result
-    end
-
-    local function breakdown()
-        report("Guarded calls per update    %.2f ms    %.1f calls", total * 1000 / frames, calls / frames)
-        local order = {}
-
-        for _, row in pairs(rows) do
-            order[#order + 1] = row
-        end
-
-        table.sort(order, function(a, b) return a.seconds > b.seconds end)
-
-        for i = 1, math.min(#order, 5) do
-            local row = order[i]
-            report("  %s    %.3f ms    %.1f calls", row.name, row.seconds * 1000 / frames, row.calls / frames)
-        end
-    end
-
-    local function step()
-        if reframework:is_drawing_ui() then
-            core.guard, ready, start = guard, nil, nil
-            return
-        end
-
-        local now = os.clock()
-        ready = ready or now + 2
-        if now < ready then
-            return
-        end
-
-        if not start then
-            if enabled ~= core.cfg.enabled then
-                report("Enabled changed. Restart the measurement.")
-                return true
-            end
-
-            if second and not compare then
-                rows, total, calls = {}, 0, 0
-                core.guard = timed
-            end
-
-            start, last, frames, worst = now, now, 0, 0
-            return
-        end
-
-        worst = math.max(worst, now - last)
-        frames, last = frames + 1, now
-        local elapsed = now - start
-        if elapsed < 7 then
-            return
-        end
-
-        core.guard = guard
-        local label = second and "Profiled" or enabled and "Enabled" or "Disabled"
-
-        if compare then
-            label = second and "Data only" or "Before data"
-        end
-
-        report("%s    %.1f updates/s    %.2f ms avg    %.0f ms max", label, frames / elapsed,
-            elapsed * 1000 / frames, worst * 1000)
-
-        if second then
-            if not compare then
-                breakdown()
-            end
-
-            local mode = compare and "without gameplay hooks" or "with gameplay hooks"
-            log.info("[Ascendance] Performance " .. mode)
-
-            for _, line in ipairs(results) do
-                log.info("[Ascendance] " .. line)
-            end
-
-            report("Results saved to re2_framework_log.txt")
-            return true
-        end
-
-        if compare then
-            require("ascendance.data.common")
-            require("ascendance.data.settings")
-            require("ascendance.data.seikret")
-
-            for i = 0, 13 do
-                require(("ascendance.data.wp%02d"):format(i))
-            end
-        end
-
-        second, ready, start = true, nil, nil
-    end
-
-    sample = function()
-        local ok, finished = pcall(step)
-        if not ok or finished then
-            stop_sample()
-
-            if not ok then
-                report("Measurement stopped. See the REFramework log.")
-                core.fail("performance measurement", finished)
-            end
-        end
-    end
-end
-
-local function performance_menu()
-    if not compare and not imgui.tree_node("Performance") then
-        return
-    end
-
-    if results then
-        for _, line in ipairs(results) do
-            imgui.text(line)
-        end
-    end
-
-    if sample then
-        imgui.text("Close REFramework for 20 seconds. Opening it restarts the current sample.")
-
-        if not compare and imgui.button("Cancel measurement") then
-            stop_sample()
-        end
-    elseif compare then
-        imgui.text("Use ScriptRunner > Reset scripts to restore Ascendance.")
-    elseif compare_until and os.time() <= compare_until then
-        imgui.text("Use ScriptRunner > Reset scripts within a minute.")
-        imgui.text("This resets all scripts and skips Ascendance gameplay hooks once.")
-
-        if imgui.button("Cancel comparison") then
-            compare_until = nil
-        end
-    else
-        if imgui.button("Start measurement") then
-            start_sample()
-        end
-
-        if imgui.button("Compare without hooks") then
-            compare_until = os.time() + 60
-        end
-    end
-
-    if not compare then
-        imgui.tree_pop()
-    end
-end
-
-if compare then
-    start_sample()
-
-    re.on_pre_application_entry("UpdateBehavior", function()
-        if sample then
-            sample()
-        end
-    end)
-
-    re.on_draw_ui(function()
-        if imgui.tree_node("Ascendance") then
-            imgui.text("Performance comparison    Gameplay hooks off")
-            performance_menu()
-            imgui.tree_pop()
-        end
-    end)
-
-    return
-end
-
 local boost = require("ascendance.boost")
 local hud = require("ascendance.hud")
 local bracer = require("ascendance.bracer")
@@ -245,6 +37,7 @@ local function weapon_of(p)
     end
 end
 
+core.load_config()
 core.guard("settings", settings.install)
 
 boost.setup(weapons[1].rules) -- gauge levels and shared rules are the same for every weapon
@@ -413,10 +206,6 @@ local function update()
 end
 
 re.on_pre_application_entry("UpdateBehavior", function()
-    if sample then
-        sample()
-    end
-
     if not core.cfg.enabled then
         remove()
         return
@@ -568,7 +357,6 @@ re.on_draw_ui(function()
     end
 
     option("Enabled", "enabled")
-    performance_menu()
     number("Boost Bracer level", "bracer_level", 1, #boost.rules.levels)
     choice("Boost Gauge", "hud_size", "Small", "Default", "Large", "Hidden")
     choice("Floating Text", "floating_text_size", "Small", "Default", "Large", "Hidden")
@@ -614,12 +402,4 @@ end)
 
 re.on_config_save(core.save_config)
 
-re.on_script_reset(function()
-    stop_sample()
-    remove()
-
-    if compare_until and os.time() <= compare_until then
-        core.cfg.performance_until = compare_until
-        core.save_config()
-    end
-end)
+re.on_script_reset(remove)
