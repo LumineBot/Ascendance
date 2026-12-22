@@ -695,13 +695,8 @@ local function arrange(p, id)
     local compact = p.ui.compact
     header(p)
 
-    if compact and p.column_disabled == nil then
-        p.column_disabled = p.input:call(M.disabled, 2)
-        p.input:call(API.lock, 2, true)
-    elseif not compact and p.column_disabled ~= nil then
-        p.input:call(API.lock, 2, p.column_disabled)
-        p.column_disabled = nil
-    end
+    -- callbackSelect gives both pickup slots the same disabled state (0x6011ee4, 0x6011ef9).
+    p.input:call(API.lock, 2, compact or p.input:call(M.disabled, 1))
 
     if p.waiting then
         return
