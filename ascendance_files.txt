@@ -1756,6 +1756,7 @@
 * natives/STM/Sound/advibration/userdata/weapon/wp12/sound_wp12_advibrationpresetlist.user.3
 * natives/STM/Sound/advibration/userdata/weapon/wp12/sound_wp12_padvibrationpresetlist.user.3
 * natives/STM/Sound/advibration/userdata/weapon/wp12/sound_wp12_vibrationtriggerlistdata.user.3
+* natives/STM/Sound/advibration/userdata/weapon/wp13/sound_wp13_advibrationpresetlist.user.3
 * natives/STM/Sound/advibration/userdata/weapon/wp13/sound_wp13_vibrationtriggerlistdata.user.3
   natives/STM/Sound/advibration/wav/2_00_00/hm_prop_gauntlet_boost_start_alt01.vsrc.21
   natives/STM/Sound/advibration/wav/2_00_00/hm_prop_gauntlet_boost_strong_alt01.vsrc.21
