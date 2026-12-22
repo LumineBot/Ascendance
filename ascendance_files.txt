@@ -145,6 +145,7 @@
   natives/STM/Art/VFX/EffectEditor/Weapon/it07/11_it07_706.efx.5571972
   natives/STM/Art/VFX/EffectEditor/Weapon/it07/11_it07_707.efx.5571972
   natives/STM/Art/VFX/EffectEditor/Weapon/it07/11_it07_708.efx.5571972
+* natives/STM/Art/VFX/EffectEditor/Weapon/it08/11_it08_010.efx.5571972
 * natives/STM/Art/VFX/EffectEditor/Weapon/it08/11_it08_070.efx.5571972
 * natives/STM/Art/VFX/EffectEditor/Weapon/it08/11_it08_071.efx.5571972
 * natives/STM/Art/VFX/EffectEditor/Weapon/it08/11_it08_072.efx.5571972
