@@ -25,6 +25,9 @@ local API = core.api {
     select_group = { "via.gui.FluentItemsControlLink", "set_SelectedFicIndex(System.Int32)" },
     selectable = { "via.gui.FluentItemsControlLink", "isFicSelectable(System.UInt32)" },
     allow_group = { "via.gui.FluentItemsControlLink", "setFicSelectable(System.UInt32, System.Boolean)" },
+    option_index = { "via.gui.FluentScrollGrid", "set_SelectedIndex1D(System.UInt32)" },
+    can_focus = { "via.gui.SelectItem", "get_CanSelect()" },
+    focusable = { "ace.cGUIInputCtrl`2<app.GUIID.ID,app.GUIFunc.TYPE>", "changeCanSelect(via.gui.SelectItem, System.Boolean)" },
     item = { "via.gui.FluentScrollList", "getItemByGlobalIndex(System.Int32)" },
     length = { "via.gui.FluentScrollList", "set_ItemCount(System.UInt32)" },
     index = { "via.gui.FluentScrollList", "set_SelectedIndex(System.UInt32)" },
@@ -34,7 +37,9 @@ local API = core.api {
     frame = { "via.gui.Control", "set_PlayFrame(System.Single)" },
     interactive = { "via.gui.Control", "set_Interactive(System.Boolean)" },
     hide = { "via.gui.PlayObject", "set_ForceInvisible(System.Boolean)" },
+    hidden = { "via.gui.PlayObject", "get_ForceInvisible()" },
     mouse_hit = { "via.gui.PlayObject", "set_HitVisible(System.Boolean)" },
+    has_hit = { "via.gui.PlayObject", "get_HitVisible()" },
     message = { "via.gui.Text", "set_Message(System.String)" },
     label = { "app.GUIBaseApp", "setMessageApp(via.gui.Text, System.Guid, System.Func`2<System.String,System.String>)" },
     row = { "via.gui.SelectItem", "get_ListIndex()" },
@@ -107,6 +112,9 @@ local function resize(ui, enabled)
     find(ui.all, "PNL_Group01"):call(API.PNL_cursor, menu.vec(spec.side))
     find(ui.all, "PNL_Group99"):call(M.visible, enabled)
     ui.link:call(API.PNL_cursor, menu.vec(spec.link))
+    ui.original:call(API.PNL_cursor, menu.vec(spec.camp))
+    menu.extent(find(ui.camp, "hit_area"), API.hit_size, spec.camp_hit)
+    menu.extent(find(ui.camp, "PNL_cursor/mat_cursor00"), API.size, spec.camp_hit)
     -- ItemSize and ItemControlPoint rebuild the rows cached by onSetup (0x8462e3b).
     local origin = menu.vec(spec.actions)
     origin.y = origin.y + spec.item[2] / 2
@@ -143,7 +151,8 @@ local function resize(ui, enabled)
 end
 
 local function show(ui, visible)
-    if visible and ui.link:call(API.group) == 0 then
+    local popup = ui.count > 0 and ui.selectable
+    if visible and not popup and ui.link:call(API.group) == 0 then
         ui.link:call(API.select_group, 1)
     end
 
@@ -151,10 +160,24 @@ local function show(ui, visible)
         return
     end
 
-    ui.link:call(API.allow_group, 0, not visible and ui.selectable)
+    -- callbackDecide opens the camp list from group 0, row 0 (0x84642ed).
+    if popup then
+        if visible then
+            ui.original:call(API.option_index, 0)
+        end
+
+        ui.ctrl:call(API.focusable, ui.voucher, not visible and ui.voucher_focus)
+
+        for _, item in ipairs(ui.covered) do
+            item.node:call(API.hide, visible or item.hidden)
+            item.node:call(API.mouse_hit, not visible and item.hit)
+        end
+    end
+
+    ui.link:call(API.allow_group, 0, ui.selectable and (not visible or popup))
     ui.strip:call(M.visible, visible)
-    ui.original:call(API.hide, visible)
-    ui.original:call(API.mouse_hit, not visible)
+    ui.original:call(API.hide, ui.hidden or visible and not popup)
+    ui.original:call(API.mouse_hit, ui.hit and (not visible or popup))
     ui.visible = visible
     resize(ui, visible)
 end
@@ -193,6 +216,8 @@ local function setup(owner, screen, points, count)
         ctrl = owner:get_field("_InputCtrl"),
         link = link,
         original = find(link, "FSG_List00"),
+        camp = owner:get_field("_OptionalDisplayItem_StartPoint"),
+        voucher = owner:get_field("_ToggleButtonItem"),
         actions = find(link, "FSG_List01"),
         strip = strip,
         list = list,
@@ -208,12 +233,28 @@ local function setup(owner, screen, points, count)
         icons = {},
     }
 
-    if not (ui.ctrl and ui.original and ui.actions and ui.left and ui.right and ui.label and ui.key and ui.title and ui.toggle) then
+    if not (ui.ctrl and ui.original and ui.camp and ui.voucher and ui.actions and ui.left and ui.right
+        and ui.label and ui.key and ui.title and ui.toggle) then
         return
     end
 
     local icon = sdk.find_type_definition("app.IconUtil"):get_method(API.map_icon)
     ui.selectable = link:call(API.selectable, 0)
+    ui.hidden = ui.original:call(API.hidden)
+    ui.hit = ui.original:call(API.has_hit)
+    ui.voucher_focus = ui.voucher:call(API.can_focus)
+    ui.covered = {}
+
+    for _, node in pairs({
+        ui.voucher,
+        find(ui.camp, "txt_button"),
+        find(ui.camp, "PNL_ref_optionDisplay01"),
+        find(ui.camp, "PNL_ref_toggleBtn01"),
+    }) do
+
+        table.insert(ui.covered, { node = node, hidden = node:call(API.hidden), hit = node:call(API.has_hit) })
+    end
+
     list:call(API.interactive, false)
 
     if count > 0 then
@@ -237,6 +278,7 @@ local function setup(owner, screen, points, count)
         end
 
         badge:call(M.visible, false)
+        menu.extent(find(item, "hit_area"), API.hit_size, layout.beta.camp_cell)
         icon:call(nil, image, MAP, id, 0, 0, 1.0)
         ui.icons[i] = item
     end
@@ -396,6 +438,10 @@ function departure.install()
 
     sdk.hook(sdk.find_type_definition("app.GUI050001"):get_method(API.close), function()
         core.guard("quest confirmation", close)
+    end)
+
+    re.on_script_reset(function()
+        core.guard("quest confirmation reset", close)
     end)
 end
 
