@@ -224,6 +224,12 @@ end
 -- 0 mini model, 1 old model, 2 none while closed: by the armor whose slinger the hunter wears, layered armor included
 -- (HunterGauntlet.setPartsEnable, beta 0x335db0). Armor the beta does not know gets its default, the mini model.
 local function style(hunter)
+    local layer = bracer.slinger and bracer.slinger()
+    if layer then
+        local styles = spec.styles[layer.model]
+        return styles and styles[layer.sub] or 0
+    end
+
     local context = API.context and API.create_info and hunter:call(API.context)
     local info = context and context:call(API.create_info)
     local armor = info and info:get_field("ArmorSetID_WholeBody"):get_field("_Slinger")

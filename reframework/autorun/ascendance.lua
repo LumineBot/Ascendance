@@ -58,6 +58,16 @@ core.guard("quest confirmation", departure.install)
 core.guard("camp map", camp_map.install)
 core.guard("locale map", locale_map.install)
 
+-- Fashion is optional: the main mod also runs without its files.
+local has_fashion, fashion = pcall(require, "ascendance.fashion")
+
+if has_fashion then
+    core.guard("fashion", fashion.install)
+    bracer.slinger = fashion.slinger
+elseif not tostring(fashion):find("module 'ascendance.fashion' not found", 1, true) then
+    core.fail("fashion", fashion)
+end
+
 boost.setup(weapons[1].rules) -- gauge levels and shared rules are the same for every weapon
 core.guard("install", boost.install, function(p) return weapon_of(p) ~= nil end)
 
@@ -240,6 +250,10 @@ local function update()
 end
 
 re.on_pre_application_entry("UpdateBehavior", function()
+    if has_fashion then
+        core.guard("fashion", fashion.update)
+    end
+
     if not core.cfg.enabled then
         remove()
         return
