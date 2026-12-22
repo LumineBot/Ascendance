@@ -334,7 +334,7 @@ function guide.install_combo()
     end
 
     if API.action_enter and API.prev_info and API.prev_id and API.prev_set and ACTION_ID then
-        sdk.hook(sdk.find_type_definition("app.HunterCharacter"):get_method(API.action_enter), function(args)
+        core.shared_pre("app.HunterCharacter", API.action_enter, function(args)
             local p = core.player
             if p and kit.current == parts and core.cfg.enabled
                 and sdk.to_managed_object(args[2]):get_address() == p.hunter:get_address() then

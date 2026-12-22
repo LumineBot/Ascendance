@@ -387,7 +387,7 @@ end
 
 function movement.install()
     if API.root_delta and VEC3 then
-        sdk.hook(sdk.find_type_definition("app.HunterCharacter"):get_method(API.root_delta), function(args)
+        core.shared_pre("app.HunterCharacter", API.root_delta, function(args)
             if wp03.rush or wp03.slide or wp03.back then
                 pcall(rush_move, args)
             end

@@ -377,7 +377,7 @@ function shells.hooks(wp)
         indices[hash] = n - 1
     end
 
-    sdk.hook(sdk.find_type_definition("app.Weapon"):get_method(API.create), function(args)
+    core.shared_pre("app.Weapon", API.create, function(args)
         local p = wp.player()
         if p and core.same(p.hunter:call(API.weapon), sdk.to_managed_object(args[2])) then
             local target = core.guard("Gunlance shell", index, wp, p, sdk.to_int64(args[3]), args)

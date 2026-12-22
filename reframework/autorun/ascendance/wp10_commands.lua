@@ -371,7 +371,7 @@ function commands.install(wp)
 
     local function bind(owner, method, full)
         if method then
-            sdk.hook(sdk.find_type_definition(owner):get_method(method), function(args)
+            core.shared_pre(owner, method, function(args)
                 local p = wp.player()
                 if p and wp.ready and wp.state and core.guard("glaive follow-up", request, wp, p, args, full) then
                     return sdk.PreHookResult.SKIP_ORIGINAL

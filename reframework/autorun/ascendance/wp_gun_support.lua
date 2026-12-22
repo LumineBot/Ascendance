@@ -126,7 +126,7 @@ function support.install(param)
         return retval
     end)
 
-    sdk.hook(sdk.find_type_definition("app.cHunterEffect"):get_method(API.body), function(args)
+    core.shared_pre("app.cHunterEffect", API.body, function(args)
         if effect and effect:get_address() == sdk.to_int64(args[2]) and (sdk.to_int64(args[3]) & 0xffffffff) == burst then
             return sdk.PreHookResult.SKIP_ORIGINAL
         end

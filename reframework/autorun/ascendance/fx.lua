@@ -325,11 +325,10 @@ function fx.update(dt)
 end
 
 function fx.clear()
-    for _, handle in ipairs(fx.live) do
+    for i, handle in ipairs(fx.live) do
         destroy(handle)
+        fx.live[i] = nil
     end
-
-    fx.live = {}
 end
 
 return fx

@@ -643,7 +643,7 @@ function commands.install_draw()
             if command == AIMED_R1 and full_body and core.guard("draw strike", draw_window, args[2], command) then
                 return sdk.PreHookResult.SKIP_ORIGINAL
             end
-        end, function(retval) return retval end)
+        end)
     end
 end
 
@@ -652,8 +652,7 @@ function commands.install_requests()
         if API[key] then
             local owner = key == "request" and "app.btable.PlCommand.cRequestAction"
                 or "app.btable.PlCommand.cRequestActionFull"
-            sdk.hook(sdk.find_type_definition(owner):get_method(API[key]),
-                function(args) return refuse(args, field) end, function(retval) return retval end)
+            core.shared_pre(owner, API[key], function(args) return refuse(args, field) end)
         end
     end
 end

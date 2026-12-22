@@ -447,7 +447,7 @@ end
 function wp.install()
     local id = sdk.find_type_definition("ace.ACTION_ID")
     if id and API.enter then
-        sdk.hook(sdk.find_type_definition("app.HunterCharacter"):get_method(API.enter), function(args)
+        core.shared_pre("app.HunterCharacter", API.enter, function(args)
             local p = wp.player()
             if p and wp.ready and core.same(p.hunter, sdk.to_managed_object(args[2])) then
                 core.guard("glaive action start", entered, p, sdk.get_native_field(args[3], id, "_Category"),

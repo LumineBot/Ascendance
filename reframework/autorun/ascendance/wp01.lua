@@ -364,7 +364,7 @@ function wp.hooks()
     end)
 
     -- cHunterWp01Handling.createFinishSlashShell (0x5fb8700).
-    sdk.hook(sdk.find_type_definition("app.Weapon"):get_method(API.shell), function(args)
+    core.shared_pre("app.Weapon", API.shell, function(args)
         local p = wp.player()
         if p and boost.active and sdk.to_int64(args[3]) == 1 and wp.state and chop[wp.state.class]
             and core.same(p.hunter:call(API.weapon), sdk.to_managed_object(args[2])) then

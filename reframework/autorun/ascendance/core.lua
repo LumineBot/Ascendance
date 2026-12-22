@@ -84,6 +84,34 @@ function core.guard(where, fn, ...)
     return ok and result or nil
 end
 
+local pre_hooks = {}
+
+-- Run every handler in registration order, even if one skips the original.
+function core.shared_pre(owner, method, handler)
+    local key = owner .. "." .. method
+    local handlers = pre_hooks[key]
+    if handlers then
+        handlers[#handlers + 1] = handler
+        return
+    end
+
+    handlers = { handler }
+
+    sdk.hook(sdk.find_type_definition(owner):get_method(method), function(args)
+        local result
+
+        for _, run in ipairs(handlers) do
+            if core.guard(key, run, args) == sdk.PreHookResult.SKIP_ORIGINAL then
+                result = sdk.PreHookResult.SKIP_ORIGINAL
+            end
+        end
+
+        return result
+    end)
+
+    pre_hooks[key] = handlers
+end
+
 -- Resolves { type, method signature } pairs. Missing ones are left out, so check for nil.
 function core.api(decl)
     local out = {}
@@ -241,6 +269,7 @@ end
 
 core.same = same
 
+local frame_seconds = API.frame_seconds and sdk.find_type_definition("ace.WorkRate"):get_method(API.frame_seconds)
 local last_clock
 
 -- The frame's seconds times the world's speed, the clock of the beta's command rows and gauge (0x61eb9a0).
@@ -249,7 +278,7 @@ function core.delta_time()
     local dt = last_clock and now - last_clock or 0
     last_clock = now
 
-    local game = API.frame_seconds and sdk.find_type_definition("ace.WorkRate"):get_method(API.frame_seconds):call(nil)
+    local game = frame_seconds and frame_seconds:call(nil)
     return type(game) == "number" and game or math.min(dt, 0.1)
 end
 
@@ -298,7 +327,7 @@ function core.snapshot()
         end
     end
 
-    local action = API.action_object and hunter:call(API.base_controller):call(API.action_object)
+    local action = API.action_object and controller:call(API.action_object)
     local hunter_action = action and action:get_type_definition():is_a("app.cHunterActionBase")
 
     local function attr(value)
@@ -741,22 +770,34 @@ local function read_codes(name)
     return next(codes) and codes or nil
 end
 
-local function key_down(...)
-    for _, source in ipairs(DEVICES) do
-        source.codes = source.codes or read_codes(source.map)
-        local singleton = source.codes and sdk.get_native_singleton(source.type)
-        local device = singleton
-            and sdk.call_native_func(singleton, sdk.find_type_definition(source.type), "get_MergedDevice")
-
-        for _, name in ipairs({ ... }) do
-            local code = device and name and source.codes[core.mouse_keys()[name]]
-            if code and device:call(source.down, code) == true then
-                return true
-            end
-        end
+local function read_keys(source, now)
+    source.codes = source.codes or read_codes(source.map)
+    local codes = source.codes
+    if not codes then
+        return
     end
 
-    return false
+    local cfg, numbers = core.cfg, core.mouse_keys()
+    local toggle, toggle2 = codes[numbers[cfg.key_boost_toggle]], codes[numbers[cfg.key_boost_toggle_2]]
+    local action, action2 = codes[numbers[cfg.key_boost_action]], codes[numbers[cfg.key_boost_action_2]]
+    if not (toggle or toggle2 or action or action2) then
+        return
+    end
+
+    source.td = source.td or sdk.find_type_definition(source.type)
+    local singleton = sdk.get_native_singleton(source.type)
+    local device = singleton and sdk.call_native_func(singleton, source.td, "get_MergedDevice")
+    if not device then
+        return
+    end
+
+    if (toggle and device:call(source.down, toggle) == true) or (toggle2 and device:call(source.down, toggle2) == true) then
+        now.boost_toggle = true
+    end
+
+    if (action and device:call(source.down, action) == true) or (action2 and device:call(source.down, action2) == true) then
+        now.boost_action = true
+    end
 end
 
 -- The default chord uses the game's attack key delays.
@@ -768,7 +809,7 @@ local function pad_down(buttons, mask)
     return mask ~= 0 and buttons & mask == mask
 end
 
-local held, pressed, raw = {}, {}, {}
+local held, pressed, raw, now = {}, {}, {}, {}
 
 function core.poll_input()
     local buttons = 0
@@ -792,14 +833,15 @@ function core.poll_input()
         and API.open_gui ~= nil and SHORTCUTS ~= nil and gui:call(API.open_gui, SHORTCUTS) == true
 
     local cfg = core.cfg
-    local toggle_key = core.guard("keys", key_down, cfg.key_boost_toggle, cfg.key_boost_toggle_2) == true
-    core.toggle_key = toggle_key and not shortcuts
+    now.boost_toggle, now.boost_action = false, false
 
-    local now = {
-        boost_action = core.guard("keys", key_down, cfg.key_boost_action, cfg.key_boost_action_2) == true,
-        pad_boost_action = not core.default_action_pad() and pad_down(buttons, cfg.pad_boost_action),
-        boost_toggle = pad_down(buttons, cfg.pad_boost_toggle) or toggle_key,
-    }
+    for _, source in ipairs(DEVICES) do
+        core.guard("keys", read_keys, source, now)
+    end
+
+    core.toggle_key = now.boost_toggle and not shortcuts
+    now.pad_boost_action = not core.default_action_pad() and pad_down(buttons, cfg.pad_boost_action)
+    now.boost_toggle = pad_down(buttons, cfg.pad_boost_toggle) or now.boost_toggle
 
     for name, down in pairs(now) do
         local cut = off or (shortcuts and name == "boost_toggle")

@@ -368,7 +368,7 @@ function adhesive.install(wp)
     range_hooks(wp)
 
     -- shootEneryGrenade (0xaac8715, 0xaac8815) shares the two-shot loop and effect mask.
-    sdk.hook(sdk.find_type_definition("app.Weapon"):get_method(API.create), function(args)
+    core.shared_pre("app.Weapon", API.create, function(args)
         if wp.adhesive_gun and core.same(wp.adhesive_gun, sdk.to_managed_object(args[2])) then
             local index = sdk.to_int64(args[3]) & 0xffffffff
             if index == 43 or index == 44 then

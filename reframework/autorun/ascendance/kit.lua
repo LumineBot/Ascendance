@@ -758,6 +758,12 @@ local PRESSES = {
 local presses = { now = {}, next = {}, started = {}, entered = false }
 local NOTHING = {}
 
+local function clear(t)
+    for key in pairs(t) do
+        t[key] = nil
+    end
+end
+
 function kit.tracked(command)
     return PRESSES[command] ~= nil
 end
@@ -2088,7 +2094,7 @@ end
 -- (cHunterWeaponHandlingBase.updateBoost, beta 0x2df5b0).
 function kit.tick(p)
     kit.frame = kit.frame + 1
-    presses.next = {}
+    clear(presses.next)
     local timed = false
 
     if masked.timer and kit.frame >= masked.from then
@@ -2172,20 +2178,29 @@ function kit.take_out(p, commands)
     end
 end
 
+local function hide_set(p, commands)
+    if commands and #commands > 0 then
+        reset_commands(p.commands, commands)
+        kit.take_out(p, commands)
+    end
+end
+
 -- The beta's conflict groups drop what a chord hides while the commands run. Here they have run, and the command table is
 -- about to read their result, so the commands are taken out of it too.
 local function hide_commands(p)
     -- the first of these lists has all of the second
     local commands = masked.chord and BELOW_CHORD or masked.toggle and BELOW_TOGGLE or nil
-
-    local sets = { commands or {}, masked.pair and BELOW_PAIR or {}, masked.slinger and BELOW_SLINGER or {} }
-
-    for _, set in ipairs(sets) do
-        if #set > 0 and p.commands and p.commands:get_type_definition():is_a("app.cPlayerCommandController") then
-            reset_commands(p.commands, set)
-            kit.take_out(p, set)
-        end
+    if not (commands or masked.pair or masked.slinger) then
+        return
     end
+
+    if not p.commands or not p.commands:get_type_definition():is_a("app.cPlayerCommandController") then
+        return
+    end
+
+    hide_set(p, commands)
+    hide_set(p, masked.pair and BELOW_PAIR)
+    hide_set(p, masked.slinger and BELOW_SLINGER)
 end
 
 -- While a press of the drawn slinger waits in a window of a row that registers it, the beta resets the commands below it
@@ -2215,7 +2230,8 @@ local function drawn_slinger(p)
 end
 
 function kit.decide(decide, p, dt)
-    presses.now, presses.next = presses.next, {}
+    presses.now, presses.next = presses.next, presses.now
+    clear(presses.next)
 
     if not core.default_action_pad() then
         local pressed = core.pressed("pad_boost_action")
@@ -2264,11 +2280,14 @@ end
 
 local function keys_of(input)
     local all = input and input:get_type_definition():is_a("ace.cGameInput") and input:get_field("_Keys")
+    local count = all and all:get_size() or 0
 
     return function(index)
-        return all and index and index < all:get_size() and all:get_element(index) or nil
+        return all and index and index < count and all:get_element(index) or nil
     end
 end
+
+local triggered, reserved, active = {}, {}, {}
 
 -- Reads the keys in the command update, with the rules of the game's checkers (base 2Trigger 0x496cf70, 1Keep1Trigger
 -- 0x5623130, 1Keep2Trigger 0x5d37180): the buttons of a pair go down within one key delay, in any order.
@@ -2278,16 +2297,23 @@ local function read_presses(controller)
     end
 
     local key_at = keys_of(controller:get_field("_MergedVirtualInput"))
+    clear(triggered)
 
     -- went down in this update, in its delay, down at all
     local function state(index)
-        local key = key_at(index)
-        if not key or key:get_type_definition():get_full_name() ~= "app.cLaggedKey" then
+        if not index then
             return false, false, false
         end
 
-        local down, late = key:get_field("_OnTrigger") == true, key:get_field("_OnReserve") == true
-        return down, late, down or late or key:get_field("_On") == true
+        if triggered[index] == nil then
+            local key = key_at(index)
+            local lagged = key ~= nil and key:get_type_definition():get_full_name() == "app.cLaggedKey"
+            triggered[index] = lagged and key:get_field("_OnTrigger") == true
+            reserved[index] = lagged and key:get_field("_OnReserve") == true
+            active[index] = triggered[index] or reserved[index] or lagged and key:get_field("_On") == true
+        end
+
+        return triggered[index], reserved[index], active[index]
     end
 
     for command, keys in pairs(PRESSES) do
@@ -2308,7 +2334,14 @@ local function read_presses(controller)
         local waiting = first_late or second_late or hold_late
         local started = presses.started[command] or pushed
 
-        presses.next[command] = { pushed = pushed, waiting = waiting, reported = keys.new and started and not waiting }
+        local reported = keys.new and started and not waiting
+        local last = presses.now[command]
+        if last and last.pushed == pushed and last.waiting == waiting and last.reported == reported then
+            presses.next[command] = last
+        else
+            presses.next[command] = { pushed = pushed, waiting = waiting, reported = reported }
+        end
+
         presses.started[command] = started and waiting
     end
 end
@@ -2732,8 +2765,9 @@ function kit.install()
         end, function(retval)
 
             if masking then
-                core.guard("presses", read_presses, sdk.to_managed_object(masking))
-                core.guard("command masks", mask_commands, sdk.to_managed_object(masking))
+                local input = sdk.to_managed_object(masking)
+                core.guard("presses", read_presses, input)
+                core.guard("command masks", mask_commands, input)
                 masking = nil
             end
 
@@ -2742,7 +2776,7 @@ function kit.install()
     end
 
     if API.action_enter then
-        sdk.hook(sdk.find_type_definition("app.HunterCharacter"):get_method(API.action_enter), function(args)
+        core.shared_pre("app.HunterCharacter", API.action_enter, function(args)
             core.guard("action change", function()
                 local p = core.player
                 if p and sdk.to_managed_object(args[2]):get_address() == p.hunter:get_address() then
