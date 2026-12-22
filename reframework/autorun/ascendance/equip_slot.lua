@@ -8,9 +8,13 @@ local API = core.api {
     before = { "app.GUI080001EquipTypeSelect", "onOpenBefore()" },
     after = { "app.GUI080001EquipTypeSelect", "onOpenAfter()" },
     close = { "app.GUI080001", "onClose()" },
+    loadouts = { "app.GUI080001", "setMysetWindow()" },
+    parts = { "app.GUI080001", "get__EquipTypeSelect()" },
     preview = { "app.GUI080001EquipTypeSelect", "get_IsExistOtherEquipSets()" },
     slots = { "app.EquipTypeSelectPartsBase", "getCurrentDispEquipList()" },
     contains = { "app.EquipTypeSelectPartsBase", "isContainsEquipIndex(app.EquipDef.EQUIP_INDEX)" },
+    cursor = { "app.EquipTypeSelectPartsBase", "get_SelectScrollIndex()" },
+    restore = { "app.EquipTypeSelectPartsBase", "setSelectedEquipType(app.EquipDef.EQUIP_INDEX)" },
     select = { "app.EquipTypeSelectPartsBase", "callbackSelect(via.gui.Control, via.gui.SelectItem, System.UInt32, System.Int32)" },
     decide = { "app.GUI080001EquipTypeSelect", "callbackDecide(via.gui.Control, via.gui.SelectItem, System.UInt32)" },
     other = { "app.GUI080001EquipTypeSelect", "callbackOtherFunc(ace.GUIDef.BUTTON_SLOT, via.gui.Control, via.gui.SelectItem, System.UInt32)" },
@@ -35,6 +39,7 @@ local API = core.api {
 }
 
 local MANTLE = core.enum("app.EquipDef.EQUIP_INDEX", "ASKILL")
+local HUNTER = core.enum("app.ProcessingGUIDef.ProcessingCharacterType", "PL")
 local EQUIP = core.enum("app.IconDef.CATEGORY", "EQUIP")
 local NONE = core.enum("app.ColorPreset.TYPE", "I_NONE")
 local opening, current
@@ -163,6 +168,27 @@ local function commands(ui, focus)
     end
 end
 
+local function loadouts(screen)
+    local ui = current
+    if not ui or screen:get_field("_EquipChangeType") ~= HUNTER then
+        return
+    end
+
+    local parts = screen:call(API.parts)
+    if not parts or parts:get_address() ~= ui.owner or parts:call(API.cursor) ~= ui.count then
+        return
+    end
+
+    -- The loadout close callback indexes _CurrentDispEquipIndex with this cursor (0x6df3873).
+    local index = screen:get_field("_SelectEquipIndex")
+    if not index or not parts:call(API.contains, index) then
+        return sdk.PreHookResult.SKIP_ORIGINAL
+    end
+
+    parts:call(API.restore, index)
+    commands(ui, false)
+end
+
 local function clear()
     local ui = current
     opening, current = nil, nil
@@ -203,7 +229,12 @@ function equipment.install()
         end)
     end
 
-    sdk.hook(sdk.find_type_definition("app.GUI080001"):get_method(API.close), function()
+    local screen = sdk.find_type_definition("app.GUI080001")
+    sdk.hook(screen:get_method(API.loadouts), function(args)
+        return core.guard("equipment loadouts", loadouts, sdk.to_managed_object(args[2]))
+    end)
+
+    sdk.hook(screen:get_method(API.close), function()
         skills.close()
         core.guard("equipment buttons", clear)
         core.guard("equipment close", modes.close)

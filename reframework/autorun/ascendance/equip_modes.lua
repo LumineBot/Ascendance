@@ -218,8 +218,9 @@ local function redraw(box, index)
     box.page:call(API.page_cursor, index % box.page:call(API.total))
 end
 
-local function change(ui, mode, index)
+local function change(ui, mode, count)
     local previous = ui.box
+    local index = math.max(0, math.min(count - 1, previous.owner:call(API.current)))
     local target = mode == "Thumb" and ui.thumb or ui.grid
     local detail = mode == "List"
     previous.button:call(M.visible, false)
@@ -347,7 +348,7 @@ local function pressed(ui)
 end
 
 local function update(screen)
-    local ctrl = core.cfg.enabled and screen:call(API.controller)
+    local ctrl = (core.cfg.enabled or current) and screen:call(API.controller)
     local target = ctrl and ctrl:get_field("TargetBox")
     if not target or not target:call(API.active)
         or ctrl:get_field("_ForceTargetBox") ~= NORMAL then
@@ -367,6 +368,15 @@ local function update(screen)
         return
     end
 
+    if not core.cfg.enabled then
+        if current and current.detailed then
+            change(current, "Grid", count)
+        end
+
+        modes.close()
+        return
+    end
+
     local ui = current or open(screen, ctrl, target, pet)
     if not ui then
         return
@@ -381,8 +391,7 @@ local function update(screen)
     ui.toggle, ui.initial = nil, false
 
     if next_mode[wanted] and wanted ~= ui.mode then
-        local index = math.max(0, math.min(count - 1, ui.box.owner:call(API.current)))
-        change(ui, wanted, index)
+        change(ui, wanted, count)
 
         if toggle then
             core.cfg.equipment_view = wanted
