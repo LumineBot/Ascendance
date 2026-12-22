@@ -33,6 +33,7 @@ local API = core.api {
     motion = { "app.HunterCharacter", "get_HunterMot()" },
     basic = { "app.HunterCharacter.cMotionSupporter", "get_BaseBasicMotionSeq()" },
     status = { "app.HunterCharacter", "get_HunterStatus()" },
+    armor = { "app.cHunterStatus", "get_OverwriteHyperArmorDamageReduceRate()" },
     check = { "app.cHunterStatus", "checkHunterStatusFlag(app.HunterDef.STATUS_FLAG)" },
     damage = { "app.cHunterStatus", "applyDamage(app.cHunterDamageInfo, app.HunterCharacter)" },
     owner = { "app.HunterBadConditions.cHunterBadConditionBase", "get_Status()" },
@@ -155,8 +156,8 @@ end
 
 local function counter(p, s)
     local success = s.class == "cSwordCounterSlashSuccess"
+    s.immune, s.stun_rate = nil, nil
     local seq = p.hunter:call(API.motion):call(API.basic)
-    s.counter_frame = nil
 
     if not seq or success and not seq:get_field("_HyperArmor") then
         return
@@ -176,11 +177,7 @@ local function counter(p, s)
             or data.param.SwordCounterHyperArmorStunDamageReduceRate_Boost
     elseif just then
         s.stun_rate = data.param.SwordJustCounterHyperArmorStunDamageReduceRate
-    else
-        return
     end
-
-    s.counter_frame = kit.frame
 end
 
 local function play_dash(wp, p, s, name, id)
@@ -314,9 +311,15 @@ local function hold_direction(p)
     end
 end
 
+-- PlayerPrepare applies queued hits before cHunterStatus.update clears the armor override (base game 0x66ae768).
+local function counter_active(p, status)
+    local rate = core.same(status, p.hunter:call(API.status)) and status:call(API.armor)
+    return rate and rate:get_field("_HasValue")
+end
+
 -- cHunterStatus.applyDamage (0xc3b660..0xc3b6bb) scales the copied hit before cStun adds its own effects.
 local function scale_stun(p, s, status, info)
-    if not core.same(status, p.hunter:call(API.status)) or not status:call(API.check, hyper) then
+    if not counter_active(p, status) or not status:call(API.check, hyper) then
         return
     end
 
@@ -332,7 +335,7 @@ end
 
 local function protected(p, condition, id)
     -- BAD_CONDITION_ARMOR is checked by POISON through FROZEN, including isImmuneElement (0x5cccf79).
-    return id <= frozen and core.same(condition:call(API.owner), p.hunter:call(API.status))
+    return id <= frozen and counter_active(p, condition:call(API.owner))
 end
 
 -- cWp08ConstStab.enter (0xb22ea3e) enables manual rotation on the first camera input (0x905ae75).
@@ -417,7 +420,7 @@ function discharge.hooks(wp)
 
     sdk.hook(sdk.find_type_definition("app.cHunterStatus"):get_method(API.damage), function(args)
         local p, s = wp.player(), wp.state
-        if p and s and s.counter_frame == kit.frame and core.same(p.hunter, sdk.to_managed_object(args[4])) then
+        if p and s and s.stun_rate and core.same(p.hunter, sdk.to_managed_object(args[4])) then
             local status = sdk.to_managed_object(args[2])
             core.guard("Switch Axe counter stun", scale_stun, p, s, status, sdk.to_managed_object(args[3]))
         end
@@ -434,7 +437,7 @@ function discharge.hooks(wp)
     local condition = sdk.find_type_definition("app.HunterBadConditions.cHunterBadConditionBase")
     sdk.hook(condition:get_method(API.accumulate), function(args)
         local p, s = wp.player(), wp.state
-        if not p or not s or s.counter_frame ~= kit.frame or not s.immune then
+        if not p or not s or not s.immune then
             return
         end
 
