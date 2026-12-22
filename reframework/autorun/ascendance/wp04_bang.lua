@@ -1,6 +1,7 @@
 local core = require("ascendance.core")
 local kit = require("ascendance.kit")
 local boost = require("ascendance.boost")
+local motions = require("ascendance.motions")
 local weapon = require("ascendance.weapon")
 local data = require("ascendance.data.wp04")
 
@@ -14,6 +15,7 @@ local API = core.api {
 local strikes = { cBounceAttack1 = 1, cBounceAttack2 = 2, cBounceAttack3 = 3, cBounceAttack4 = 4 }
 local recoils = { cBounce1 = 1, cBounce2 = 2, cBounce3 = 3, cBounce4 = 4 }
 local follow = { "cBounceAttack2", "cBounceAttack3", "cBounceAttack4", "cBounceFinish" }
+local link_end = { [90] = 30, [91] = 35, [92] = 30, [93] = 30 }
 
 local guide = {
     ids.WP04_EXP_BOOST_BOUNCE_ATTACK_ONE,
@@ -60,11 +62,19 @@ function bang.enter(wp, p, s, old)
     end
 
     if id then
-        wp.replace(s, wp.action(p, s.class), "_Motion", wp.motion(id))
+        local motion = wp.motion(id)
+        wp.replace(s, wp.action(p, s.class), "_Motion", motion)
+        s.after_miss = s.count == 0 and motion
     end
 end
 
 function bang.step(wp, p, s)
+    -- wpEX04_00_mct ends each missed swing's link at _MotionEndFrame.
+    local cut = s.after_miss and p.bank == data.bank and link_end[p.motion_id]
+    if cut and p.frame >= cut then
+        motions.set(p, s.after_miss, p.frame - cut)
+    end
+
     if s.strike then
         local value = p.handling:call(API.hit)
         if value and value:get_field("_HasValue") then
