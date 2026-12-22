@@ -134,10 +134,13 @@ function axe.step(wp, p, s)
         return
     end
 
-    if s.class == "cAxeToSwordDoubleSlash" and p.bank == data.bank and p.motion_id == 145 and p.frame >= 35 then
-        -- wp08_mct and wpEX08_00_mct start both targets at frame 7.
-        local target = wp.action(p, "cAxeToSwordDoubleSlash"):get_field("_Motion")
-        motions.set(p, target, 7 + p.frame - 35)
+    if s.class == "cAxeToSwordDoubleSlash" and p.bank == data.bank and p.motion_id == 145 then
+        -- Both links use FRAME_FROM_END (0x543d7c5) and start the double slash at frame 7.
+        local cut = p.layer:call(core.API.layer_end) - 35
+        if p.frame >= cut then
+            local target = wp.action(p, "cAxeToSwordDoubleSlash"):get_field("_Motion")
+            motions.set(p, target, 7 + p.frame - cut)
+        end
     end
 
     if s.angle then
