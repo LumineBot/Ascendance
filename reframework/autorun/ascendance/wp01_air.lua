@@ -25,14 +25,22 @@ local below = "attack fall aim walk"
 local function launch(p, s, settings)
     local arg = s.action:call(API.input)
     local dir = arg:call(API.active) and arg:call(API.dir) or nil
-    -- cBoostAction2Air (0x6045809) and cJumpSlashUp (0x609012c) scale forward velocity at takeoff.
+    -- cBoostAction2Air (0x6045809), cJumpSlashUp (0x609012c) and cWpFlyOn (0x5f85b47).
     local scale = dir and p.hunter:call(core.API.hunter_context):call(API.result):call(API.magnitude)
     weapon.jump(p, settings, dir, false, scale)
     s.launched = true
 end
 
-function air.enter(wp, p, s)
-    if s.name == "cBoostAction2Air" then
+function air.enter(wp, p, s, starting)
+    if starting and not s.name and (s.class == "cWpFlyOn" or s.class == "cWpFlySpOn") then
+        -- The draw uses EX40 then 91 (0x8d5493e). The follow-up stays on 350 and 351.
+        local action = wp.action(p, s.class)
+        if action then
+            wp.replace(s, action, "_WpFlyOn_StartMotionID", wp.motion(wp.clips.cJumpSlashUp))
+            wp.replace(s, action, "_WpFlyOn_LoopMotionID", data.main_bank << 12 | 91)
+            s.action, s.draw_up = action, true
+        end
+    elseif s.name == "cBoostAction2Air" then
         s.high = s.motion == 14
     elseif s.class == "cFallBashLand" and s.boosted then
         local action = wp.action(p, s.class)
@@ -76,6 +84,12 @@ function air.step(wp, p, s)
         boost.hold(0)
     elseif s.class == "cFallBash" then
         dive(wp, p, s)
+    elseif s.draw_up then
+        if s.fresh then
+            launch(p, s, data.param.JumpSlashUpJumpParam)
+        end
+
+        s.action:call(API.turn, -1.0, 180.0)
     elseif s.name == "cBoostAction2Air" or s.name == "cJumpSlashUp" then
         local uppercut = s.name == "cBoostAction2Air"
         if uppercut then
@@ -120,12 +134,12 @@ local function aerial_input(wp, p, s, cancel, key, flag)
 end
 
 function air.commands(wp, p, s)
-    local up = s.name == "cJumpSlashUp"
+    local up = s.name == "cJumpSlashUp" or s.draw_up
     if not up and s.name ~= "cBoostAction2Air" then
         return false
     end
 
-    if not s.launched then
+    if not s.launched or s.draw_up and weapon.landed(p) then
         return true
     end
 

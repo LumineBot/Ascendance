@@ -83,7 +83,7 @@ function wp.prepare(p, s)
     end
 end
 
-function wp.enter(p, s, old)
+function wp.enter(p, s, old, starting)
     if s.class == "cFinishSlash_2" and old and old.name == "cBoostSpinSlash2" then
         s.spin_finish = wp.action(p, s.class)
     end
@@ -98,7 +98,7 @@ function wp.enter(p, s, old)
     end
 
     shield.enter(wp, p, s)
-    air.enter(wp, p, s)
+    air.enter(wp, p, s, starting)
     aim.enter(wp, p, s)
     item.enter(wp, p, s)
 end
