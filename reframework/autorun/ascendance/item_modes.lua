@@ -7,6 +7,7 @@ local M = menu.API
 local find = core.find_control
 
 local API = core.api {
+    screen = { "ace.GUIManagerBase`2<app.GUIID.ID,app.GUIFunc.TYPE>", "getGUI(app.GUIID.ID)" },
     inventory = { "app.GUI030201", "onOpen()" },
     manage = { "app.GUI030202", "onOpen()" },
     sets = { "app.GUI030203", "onOpen()" },
@@ -186,6 +187,12 @@ local SKIP = sdk.PreHookResult.SKIP_ORIGINAL
 local screens, parts, inputs, movers = {}, {}, {}, {}
 local switches, closing_roots = {}, {}
 local reading = {}
+
+local screen_ids = {
+    inventory = core.enum("app.GUIID.ID", "UI030201"),
+    manage = core.enum("app.GUIID.ID", "UI030202"),
+    supply = core.enum("app.GUIID.ID", "UI030210"),
+}
 
 local vec, dims, extent = menu.vec, menu.dims, menu.extent
 
@@ -983,6 +990,27 @@ local function close(ui, leaving)
     end
 end
 
+local function reset_screens()
+    for _, ui in pairs(screens) do
+        core.guard("reset item layout", close, ui)
+    end
+
+    if not next(closing_roots) then
+        return
+    end
+
+    -- A closed screen can reuse the masked root on its next open.
+    local manager = sdk.get_managed_singleton("app.GUIManager")
+
+    for kind, address in pairs(closing_roots) do
+        local screen = manager and manager:call(API.screen, screen_ids[kind])
+        local root = screen and find(screen:get_field("_Root"), "RootWindow/PNL_All")
+        if root and root:get_address() == address then
+            root:call(API.hide, false)
+        end
+    end
+end
+
 local function pouch(ui, path, owner, saved)
     local panel = find(ui.root, path)
     local dark = find(panel, "PNL_Blackout")
@@ -1486,6 +1514,8 @@ local function install_transfers(base)
     end)
 
     re.on_script_reset(function()
+        core.guard("reset item screens", reset_screens)
+
         if still then
             still:release()
             still = nil

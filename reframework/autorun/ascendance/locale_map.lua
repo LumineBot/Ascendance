@@ -41,6 +41,7 @@ for key, method in pairs(menu_input.API) do
 end
 
 local DETAIL_UI = core.enum("app.GUIID.ID", "UI060000")
+local FILTER_UI = core.enum("app.GUIID.ID", "UI060101")
 local MAP_VIEW = core.enum("app.GUIMapDef.LAST_OPERATE_TARGET", "MAP_VIEW")
 local CONTENT = core.enum("app.GUIMapDef.LAST_OPERATE_TARGET", "CONTENT_PANEL")
 local FILTER = core.enum("app.GUI060101.OPEN_MODE", "ICON_FILTER")
@@ -69,7 +70,8 @@ local function guid(name)
 end
 
 local function controls(screen)
-    local all = core.find_control(screen:get_field("_Root"), "RootWindow/PNL_All")
+    local root = screen:get_field("_Root")
+    local all = core.find_control(root, "RootWindow/PNL_All")
     local list = core.find_control(all, "PNL_Shortcuts")
     local old = core.find_control(all, "PNL_ContentsList")
     local label = core.find_control(all, "PNL_filterText")
@@ -78,7 +80,7 @@ local function controls(screen)
         return
     end
 
-    local ui = { list = list, old = old, label = label }
+    local ui = { root = root:get_address(), list = list, old = old, label = label }
 
     for i, row in ipairs(rows) do
         local panel = core.find_control(list, "PNL_ContentsList0" .. (4 - i))
@@ -128,18 +130,34 @@ local function activate(ui, row)
     part:call(API[row.name])
 end
 
+local function clear_closed(screen)
+    local input = screen and screen:get_field("_OtherInput")
+    local root = screen and screen:get_field("_Root")
+    if not input or input:get_address() ~= closed.owner or not root or root:get_address() ~= closed.root then
+        return
+    end
+
+    local link = screen:call(API.contents)
+    local all = core.find_control(root, "RootWindow/PNL_All")
+    local list = core.find_control(all, "PNL_ContentsList")
+    local label = core.find_control(all, "PNL_filterText")
+
+    if list and link then
+        list:call(API.hide, not link:get_field("_Enable"))
+    end
+
+    if label then
+        label:call(API.hide, false)
+    end
+end
+
 local function update(screen, opening)
     local link = screen and screen:call(API.contents)
     local input = screen and screen:get_field("_OtherInput")
 
     if opening then
-        if closed and input and closed == input:get_address() and link and not core.cfg.enabled then
-            local all = core.find_control(screen:get_field("_Root"), "RootWindow/PNL_All")
-            core.find_control(all, "PNL_ContentsList"):call(API.hide, not link:get_field("_Enable"))
-            local label = core.find_control(all, "PNL_filterText")
-            if label then
-                label:call(API.hide, false)
-            end
+        if closed and not core.cfg.enabled then
+            clear_closed(screen)
         end
 
         closed = nil
@@ -312,7 +330,8 @@ local function filter(parts)
 
     if not menu or menu.owner ~= parts:get_address() then
         unbind()
-        local toggle = core.find_control(screen:get_field("_Root"), "RootWindow/PNL_All/PNL_Group01/PNL_ref_change00")
+        local root = screen:get_field("_Root")
+        local toggle = core.find_control(root, "RootWindow/PNL_All/PNL_Group01/PNL_ref_change00")
         local row = core.find_control(toggle, "PNL_noicon")
         local slider = core.find_control(row, "PNL_ref_toggleBtn01/PNL_toggleBtn_slide01")
         local key = core.find_control(row, "PNL_ref_Key_S00")
@@ -323,7 +342,7 @@ local function filter(parts)
         end
 
         screen:call(API.label, title, guid("minimap"), nil)
-        menu = { owner = parts:get_address(), ctrl = ctrl, key = key, slider = slider, toggle = toggle }
+        menu = { owner = parts:get_address(), root = root:get_address(), ctrl = ctrl, key = key, slider = slider, toggle = toggle }
         ctrl:call(API.bind, 6, MINIMAP)
     end
 
@@ -386,6 +405,24 @@ local function filter_input(args)
     return sdk.PreHookResult.SKIP_ORIGINAL
 end
 
+local function live(ui, id, field)
+    local manager = sdk.get_managed_singleton("app.GUIManager")
+    local screen = manager and manager:call(API.screen, id)
+    local part = screen and screen:get_field(field)
+    local root = screen and screen:get_field("_Root")
+    if not part or part:get_address() ~= ui.owner or not root or root:get_address() ~= ui.root then
+        return false
+    end
+
+    if ui.link then
+        local link = screen:call(API.contents)
+        return link and link:get_address() == ui.link:get_address()
+    end
+
+    local ctrl = part:get_field("_InputCtrl")
+    return ctrl and ctrl:get_address() == ui.ctrl:get_address()
+end
+
 function locale.install()
     menu_input.after("app.GUI060000", API.open, function(screen)
         update(screen, true)
@@ -409,7 +446,7 @@ function locale.install()
 
     sdk.hook(sdk.find_type_definition("app.cGUI060000OtherInput"):get_method(API.close), function(args)
         if active and active.owner == sdk.to_int64(args[2]) then
-            closed = active.owner
+            closed = { owner = active.owner, root = active.root }
             core.guard("map close", restore, true)
         end
     end)
@@ -419,7 +456,20 @@ function locale.install()
     end)
 
     re.on_script_reset(function()
-        core.guard("filter reset", unbind)
+        if menu and core.guard("filter owner", live, menu, FILTER_UI, "_FilterList") then
+            core.guard("filter reset", unbind)
+        end
+
+        if active and core.guard("map owner", live, active, DETAIL_UI, "_OtherInput") then
+            core.guard("map reset", restore, false)
+        elseif closed then
+            core.guard("closed map reset", function()
+                local manager = sdk.get_managed_singleton("app.GUIManager")
+                clear_closed(manager and manager:call(API.screen, DETAIL_UI))
+            end)
+        end
+
+        menu, active, closed = nil, nil, nil
     end)
 end
 

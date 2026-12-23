@@ -1,4 +1,5 @@
 local core = require("ascendance.core")
+local menu = require("ascendance.menu_input")
 local modes = require("ascendance.equip_modes")
 local skills = require("ascendance.equip_skills")
 local row = require("ascendance.data.facility").bracer
@@ -14,6 +15,7 @@ local API = core.api {
     slots = { "app.EquipTypeSelectPartsBase", "getCurrentDispEquipList()" },
     contains = { "app.EquipTypeSelectPartsBase", "isContainsEquipIndex(app.EquipDef.EQUIP_INDEX)" },
     cursor = { "app.EquipTypeSelectPartsBase", "get_SelectScrollIndex()" },
+    index = { "app.EquipTypeSelectPartsBase", "getEquipIndex(System.Int32)" },
     restore = { "app.EquipTypeSelectPartsBase", "setSelectedEquipType(app.EquipDef.EQUIP_INDEX)" },
     select = { "app.EquipTypeSelectPartsBase", "callbackSelect(via.gui.Control, via.gui.SelectItem, System.UInt32, System.Int32)" },
     decide = { "app.GUI080001EquipTypeSelect", "callbackDecide(via.gui.Control, via.gui.SelectItem, System.UInt32)" },
@@ -83,12 +85,19 @@ local function resize(args)
         end
     end
 
-    local dims = ValueType.new(sdk.find_type_definition("via.Uint2"))
-    dims:write_dword(0, 1)
-    dims:write_dword(4, ui.offset + 1)
+    local dims = menu.dims(1, ui.offset + 1)
     ui.input:call(API.grid_size, ui.grid, dims, dims, true)
     ui.added = true
     return sdk.PreHookResult.SKIP_ORIGINAL
+end
+
+local function layout(ui, parts, count)
+    local size = parts:get_field("_EquipMenuDisprayPlayFrame")
+    local frame = row.frames[count] or 0
+    if size and row.y[frame] then
+        size:call(API.frame, frame)
+        ui.grid:call(API.move, Vector3f.new(row.x, row.y[frame], 0))
+    end
 end
 
 local function after(parts)
@@ -100,15 +109,11 @@ local function after(parts)
     end
 
     if ui.added then
+        ui.parts = parts
         current = ui
     end
 
-    local size = parts:get_field("_EquipMenuDisprayPlayFrame")
-    local frame = row.frames[ui.count + (ui.added and 1 or 0)] or 0
-    if size and row.y[frame] then
-        size:call(API.frame, frame)
-        ui.grid:call(API.move, Vector3f.new(row.x, row.y[frame], 0))
-    end
+    layout(ui, parts, ui.count + (ui.added and 1 or 0))
 
     if not ui.added then
         return
@@ -189,6 +194,34 @@ local function loadouts(screen)
     commands(ui, false)
 end
 
+local function remove_row(ui)
+    local parts = ui.parts
+    local screen = parts:get_field("_EquipChangeGUI")
+    local active = screen and screen:call(API.parts)
+    if not active or active:get_address() ~= ui.owner then
+        return
+    end
+
+    if parts:call(API.cursor) == ui.count then
+        local index = screen:get_field("_SelectEquipIndex")
+        if not index or not parts:call(API.contains, index) then
+            index = parts:call(API.index, ui.count - 1)
+        end
+
+        parts:call(API.restore, index)
+    end
+
+    local item = ui.input:call(API.item, ui.offset, ui.index)
+    if item and item:get_address() == ui.item then
+        ui.input:call(API.focusable, item, false)
+        item:call(API.hide, true)
+    end
+
+    local dims = menu.dims(1, ui.offset)
+    ui.input:call(API.resize, ui.index, dims, dims, true)
+    layout(ui, parts, ui.count)
+end
+
 local function clear()
     local ui = current
     opening, current = nil, nil
@@ -261,6 +294,13 @@ function equipment.install()
 
         core.guard("Boost Bracer slot", after, thread.get_hook_storage().parts)
         return ret
+    end)
+
+    re.on_script_reset(function()
+        if current then
+            core.guard("Bracer row", remove_row, current)
+            core.guard("equipment buttons", clear)
+        end
     end)
 end
 

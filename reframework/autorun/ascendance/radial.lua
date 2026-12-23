@@ -3,6 +3,7 @@ local menu = require("ascendance.menu_input")
 local radial = {}
 
 local API = core.api {
+    screen = { "ace.GUIManagerBase`2<app.GUIID.ID,app.GUIFunc.TYPE>", "getGUI(app.GUIID.ID)" },
     init = { "app.GUI020008PartsPallet", "onOpen()" },
     open = { "app.GUI020008PartsPallet", "open()" },
     close = { "app.GUI020008PartsPallet", "close()" },
@@ -25,6 +26,7 @@ local API = core.api {
     param = { "ace.GUIBase`2<app.GUIID.ID,app.GUIFunc.TYPE>", "getParameterVariable(System.String)" },
     valid = { "via.gui.ParameterVariable", "IsValid()" },
     pattern = { "via.gui.ParameterVariable", "set_ValueUnsignedInt(System.UInt32)" },
+    current_pattern = { "via.gui.ParameterVariable", "get_ValueUnsignedInt()" },
     value = { "via.gui.ParameterVariable", "get_ValueFloat()" },
     control = { "via.gui.ParameterVariable", "set_ValueFloat(System.Single)" },
     opening = { "ace.GUIBase`2<app.GUIID.ID,app.GUIFunc.TYPE>", "get_IsHasOpenReq()" },
@@ -38,11 +40,14 @@ local API = core.api {
     selected = { "app.GUI030200", "getSelectedPalletIndex()" },
     set_icon = { "app.cGUISymbolIconParts", "setSymbolIcon(via.gui.Panel, app.savedata.cSymbolIconParam)" },
     hide = { "via.gui.PlayObject", "set_ForceInvisible(System.Boolean)" },
+    hidden = { "via.gui.PlayObject", "get_ForceInvisible()" },
 }
 
 local PAD = core.enum("ace.GUIDef.INPUT_DEVICE", "PAD")
 local PALLET = core.enum("app.ItemDef.PALLET_TYPE", "PAD")
 local DEFAULT = core.enum("app.GUI030200.MODE", "DEFAULT")
+local HUD = core.enum("app.GUIID.ID", "UI020008")
+local EDITOR = core.enum("app.GUIID.ID", "UI030200")
 
 -- GUI020008PartsPallet._CrossIndexTable uses the nine-grid link, including the center gap.
 local directions = {
@@ -117,8 +122,22 @@ local function bind(part)
         return
     end
 
-    local root = core.find_control(owner:get_field("_Root"), "RootWindow/PNL_All/PNL_Scale/PNL_PalletInOut/PNL_Pallet/PNL_PalletCross")
-    local ui = { id = part:get_address(), owner = owner, link = link, pattern = pattern, control = control, items = {}, enabled = {} }
+    local window = owner:get_field("_Root")
+    local root = core.find_control(window, "RootWindow/PNL_All/PNL_Scale/PNL_PalletInOut/PNL_Pallet/PNL_PalletCross")
+    if not root then
+        return
+    end
+
+    local ui = {
+        id = part:get_address(),
+        root = window:get_address(),
+        owner = owner,
+        link = link,
+        pattern = pattern,
+        control = control,
+        items = {},
+        enabled = {},
+    }
 
     for i, grid in ipairs(grids) do
         local panel = core.find_control(root, "PNL_PalletItem" .. panels[i])
@@ -202,6 +221,17 @@ end
 
 local editor
 
+local function clear_editor(ui)
+    ui.guide:call(menu.API.visible, false)
+    ui.key:call(API.hide, ui.key_hidden)
+
+    if ui.cross and ui.pattern:call(API.valid) and ui.pattern:call(API.current_pattern) == 1 then
+        ui.pattern:call(API.pattern, 0)
+    end
+
+    ui.cross, ui.enabled = nil, false
+end
+
 local function draw_editor(part)
     local ui = editor
     if not ui or part:get_address() ~= ui.id then
@@ -211,15 +241,19 @@ local function draw_editor(part)
     local enabled = core.cfg.enabled
     local cross = enabled and core.cfg.radial_cross and device() == PAD
 
-    if ui.enabled ~= enabled then
-        ui.guide:call(menu.API.visible, enabled)
-        ui.key:call(API.hide, enabled)
-        ui.enabled = enabled
-        ui.dirty = true
+    if not enabled then
+        if ui.enabled then
+            clear_editor(ui)
+        end
+
+        return
     end
 
-    if not enabled then
-        return
+    if not ui.enabled then
+        ui.key_hidden = ui.key:call(API.hidden)
+        ui.guide:call(menu.API.visible, true)
+        ui.key:call(API.hide, true)
+        ui.enabled, ui.dirty = true, true
     end
 
     if ui.cross ~= cross then
@@ -264,7 +298,8 @@ local function open_editor(part)
         return
     end
 
-    local group = core.find_control(screen:get_field("_Root"), "RootWindow/PNL_All/PNL_Group00")
+    local root = screen:get_field("_Root")
+    local group = core.find_control(root, "RootWindow/PNL_All/PNL_Group00")
     local key = core.find_control(group, "PNL_ref_Key_L00")
     local guide = core.find_control(group, "PNL_PalletGuide")
     local items = core.find_control(guide, "PNL_Pallet/PNL_Pallet")
@@ -285,6 +320,7 @@ local function open_editor(part)
 
     editor = {
         id = part:get_address(),
+        root = root:get_address(),
         screen = screen,
         guide = guide,
         key = key,
@@ -309,9 +345,35 @@ local function install_editor()
 
     sdk.hook(sdk.find_type_definition(part):get_method(API.edit_close), function(args)
         if editor and sdk.to_int64(args[2]) == editor.id then
+            if editor.enabled then
+                core.guard("shortcut editor close", clear_editor, editor)
+            end
+
             editor = nil
         end
     end)
+end
+
+local function reset(ui, id)
+    local manager = sdk.get_managed_singleton("app.GUIManager")
+    local screen = manager and manager:call(API.screen, id)
+    local part = screen and screen:get_field("<_PartsPallet>k__BackingField")
+    local root = screen and screen:get_field("_Root")
+    if not part or part:get_address() ~= ui.id or not root or root:get_address() ~= ui.root then
+        return
+    end
+
+    if id == EDITOR then
+        return clear_editor(ui)
+    end
+
+    if ui.cross and ui.pattern:call(API.valid) and ui.pattern:call(API.current_pattern) == 1 then
+        ui.pattern:call(API.pattern, 0)
+    end
+
+    if ui.control:call(API.valid) and ui.control:call(API.value) == 0 then
+        ui.control:call(API.control, ui.previous)
+    end
 end
 
 function radial.install()
@@ -371,6 +433,18 @@ function radial.install()
     end)
 
     install_editor()
+
+    re.on_script_reset(function()
+        if active and active.cross then
+            core.guard("radial reset", reset, active, HUD)
+        end
+
+        if editor and editor.enabled then
+            core.guard("radial editor reset", reset, editor, EDITOR)
+        end
+
+        active, editor = nil, nil
+    end)
 end
 
 return radial

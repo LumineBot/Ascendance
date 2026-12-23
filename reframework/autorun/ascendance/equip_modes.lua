@@ -247,6 +247,14 @@ local function change(ui, mode, count)
     redraw(target, index)
 end
 
+local function reset(count)
+    if current and current.detailed and (count or current.count) then
+        core.guard("equipment page", change, current, "Grid", count or current.count)
+    end
+
+    modes.close()
+end
+
 local function prompt(ui)
     local button = ui.box.button
     local manager = sdk.get_managed_singleton("app.GUIManager")
@@ -369,11 +377,7 @@ local function update(screen)
     end
 
     if not core.cfg.enabled then
-        if current and current.detailed then
-            change(current, "Grid", count)
-        end
-
-        modes.close()
+        reset(count)
         return
     end
 
@@ -448,6 +452,10 @@ function modes.install()
         sdk.hook(box:get_method(API.redraw), dirty)
         sdk.hook(box:get_method(API.pet_redraw), dirty)
     end
+
+    re.on_script_reset(function()
+        core.guard("equipment reset", reset)
+    end)
 end
 
 return modes

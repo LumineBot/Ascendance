@@ -291,17 +291,29 @@ local function restore_tent(tent, scene)
     end
 end
 
+local function check_ending(hunter, resetting)
+    local tent = hunter and hunter:get_address() == ending.player and hunter:call(API.tent)
+    if not tent or tent:get_address() ~= ending.tent or tent:call(API.kind) ~= spec.type then
+        ending = nil
+        return
+    end
+
+    local state = tent:get_field("_UpdateState")
+    if state == 0 then
+        tent:call(API.set_kind, ending.previous)
+        ending = nil
+    elseif resetting and state == 3 then
+        -- exitTent queues updateEnd for the next tick (cOrderedActionBase.update, 0x622702d).
+        tent:set_field("_UpdateState", 0)
+        restore_tent(tent, ending)
+    end
+end
+
 local function check_flow()
     local hunter = master()
 
     if ending then
-        local tent = hunter and hunter:get_address() == ending.player and hunter:call(API.tent)
-        if not tent or tent:get_address() ~= ending.tent or tent:call(API.kind) ~= spec.type then
-            ending = nil
-        elseif tent:get_field("_UpdateState") == 0 then
-            tent:call(API.set_kind, ending.previous)
-            ending = nil
-        end
+        check_ending(hunter, false)
     end
 
     if not session then
@@ -619,7 +631,13 @@ function box.install()
     end)
 
     re.on_script_reset(function()
-        core.guard("reset item box", close)
+        core.guard("reset item box", function()
+            close()
+
+            if ending then
+                check_ending(master(), true)
+            end
+        end)
     end)
 
     re.on_pre_application_entry("UpdateBehavior", function()
