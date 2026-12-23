@@ -39,6 +39,8 @@
   natives/STM/Art/VFX/EffectEditor/Player/pl_cm/pl_gauntlet/11_pl_gauntlet_010.efx.5571972
   natives/STM/Art/VFX/EffectEditor/Player/pl_cm/pl_gauntlet/11_pl_gauntlet_020.efx.5571972
   natives/STM/Art/VFX/EffectEditor/Player/pl_cm/pl_ground/11_pl_thump_002.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/Porter/pt_cm/11_pt_flydash_000.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/Porter/pt_cm/11_pt_flyup_000.efx.5571972
 * natives/STM/Art/VFX/EffectEditor/Weapon/it00/11_it00_023.efx.5571972
   natives/STM/Art/VFX/EffectEditor/Weapon/it00/11_it00_500.efx.5571972
   natives/STM/Art/VFX/EffectEditor/Weapon/it00/11_it00_510.efx.5571972
@@ -299,6 +301,9 @@
   natives/STM/Ascendance/Player/Common/plcEX_BaseMove.motbank.4
   natives/STM/Ascendance/Player/Common/plcEX_BaseMove.motlist.992
   natives/STM/Ascendance/Player/Common/plcEX_Gesture.motlist.992
+  natives/STM/Ascendance/Player/Common/plcEX_RideMove.motbank.4
+  natives/STM/Ascendance/Player/Common/plcEX_RideMove.motlist.992
+  natives/STM/Ascendance/Player/Common/plcEX_RideMove_Mir.motlist.992
   natives/STM/Ascendance/Player/Wp00/actionguidedata_wp00.user.3
   natives/STM/Ascendance/Player/Wp00/wp00_ascendance.motbank.4
   natives/STM/Ascendance/Player/Wp01/actionguidedata_wp01.user.3
@@ -336,8 +341,14 @@
   natives/STM/Ascendance/Player/Wp13/actionguidedata_wp13.user.3
   natives/STM/Ascendance/Player/Wp13/wp13_ascendance.motbank.4
   natives/STM/Ascendance/Player/actionguidedatacommon.user.3
+  natives/STM/Ascendance/Porter/plmovebank_ptrideglidedash.user.3
   natives/STM/Ascendance/Porter/pt00EX_Base.motbank.4
   natives/STM/Ascendance/Porter/pt00EX_Base.motlist.992
+  natives/STM/Ascendance/Porter/pt00EX_Base_Mir.motlist.992
+  natives/STM/Ascendance/Porter/pt00EX_Gesture.motlist.992
+  natives/STM/Ascendance/Porter/pt00_rein_glide_airflowup.user.3
+  natives/STM/Ascendance/Porter/pt_reindata.user.3
+  natives/STM/Ascendance/Porter/ptmovebank_glidedash.user.3
   natives/STM/GameDesign/Accessory/_Prefab/Player/Acc012_020.pfb.18
   natives/STM/GameDesign/Accessory/_Prefab/Player/Acc012_021.pfb.18
   natives/STM/GameDesign/Accessory/_Prefab/Player/Acc013_120.pfb.18
@@ -751,6 +762,7 @@
   natives/STM/GameDesign/Player/ActionData/WpGunCommon/Shell/_Prefab/WpGunShell_Wp13Parry.pfb.18
 * natives/STM/GameDesign/Player/ActionData/WpGunCommon/globalparam/wpguncommonparam.user.3
 * natives/STM/GameDesign/Player/ActionData/common/Collision/Collider/PlCatchSlinger.rcol.38
+* natives/STM/GameDesign/Player/ActionData/common/camera/attachparam/cameracommonattachparam.user.3
 * natives/STM/GameDesign/Player/ActionData/common/globalparam/part/playerskillparam.user.3
 * natives/STM/GameDesign/Player/ActionData/common/globalparam/playeritemparam.user.3
 * natives/STM/GameDesign/Player/ActionData/common/padvibration/plcommon_padvibration.user.3
@@ -946,6 +958,18 @@
   natives/STM/Motion/Gimmick/ItemModel/it5029_0001/it5029_0001_0/it5029_0001_0.motlist.992
   natives/STM/Motion/Gimmick/ItemModel/it5104_0000/it5104_0000.motbank.4
   natives/STM/Motion/Gimmick/ItemModel/it5104_0000/it5104_0000_0/it5104_0000_0.motlist.992
+* natives/STM/Motion/Player/Common/Common.motbank.4
+* natives/STM/Motion/Player/Common/Common_mcb.user.3
+* natives/STM/Motion/Player/Common/Common_meb.user.3
+  natives/STM/Motion/Player/Common/plcEX_RideAgility/plcEX_RideAgility.motlist.992
+  natives/STM/Motion/Player/Common/plcEX_RideAgility/plcEX_RideAgility_mct.user.3
+  natives/STM/Motion/Player/Common/plcEX_RideAgility/plcEX_RideAgility_mex.user.3
+  natives/STM/Motion/Player/Common/plcEX_RideAgility_Mir/plcEX_RideAgility_Mir.motlist.992
+  natives/STM/Motion/Player/Common/plcEX_RideAgility_Mir/plcEX_RideAgility_Mir_mct.user.3
+  natives/STM/Motion/Player/Common/plcEX_RideAgility_Mir/plcEX_RideAgility_Mir_mex.user.3
+  natives/STM/Motion/Player/Common/plcEX_RideMove_tree/plcEX_RideMove_tree.motlist.992
+  natives/STM/Motion/Player/Common/plcEX_RideMove_tree/plcEX_RideMove_tree_mct.user.3
+  natives/STM/Motion/Player/Common/plcEX_RideMove_tree/plcEX_RideMove_tree_mex.user.3
 * natives/STM/Motion/Player/Common/plc_BaseMove/plc_BaseMove.motlist.992
 * natives/STM/Motion/Player/Common/plc_BaseMove/plc_BaseMove_mct.user.3
 * natives/STM/Motion/Player/Common/plc_Damage/plc_Damage.motlist.992
@@ -1187,8 +1211,21 @@
 * natives/STM/Motion/Player/WeaponGimmick/Wp12_04/wpg12_04/wpg12_04.motlist.992
 * natives/STM/Motion/Player/WeaponGimmick/Wp12_05/Wp12_05Gimmick.motbank.4
 * natives/STM/Motion/Player/WeaponGimmick/Wp12_05/wpg12_05/wpg12_05.motlist.992
+  natives/STM/Motion/Porter/Common/pt00EX_Agility/pt00EX_Agility.motlist.992
+  natives/STM/Motion/Porter/Common/pt00EX_Agility/pt00EX_Agility_mct.user.3
+  natives/STM/Motion/Porter/Common/pt00EX_Agility/pt00EX_Agility_mex.user.3
+  natives/STM/Motion/Porter/Common/pt00EX_Agility_Mir/pt00EX_Agility_Mir.motlist.992
+  natives/STM/Motion/Porter/Common/pt00EX_Agility_Mir/pt00EX_Agility_Mir_mct.user.3
+  natives/STM/Motion/Porter/Common/pt00EX_Agility_Mir/pt00EX_Agility_Mir_mex.user.3
+  natives/STM/Motion/Porter/Common/pt00EX_tree/pt00EX_tree.motlist.992
+  natives/STM/Motion/Porter/Common/pt00EX_tree/pt00EX_tree_mct.user.3
+  natives/STM/Motion/Porter/Common/pt00EX_tree/pt00EX_tree_mex.user.3
+* natives/STM/Motion/Porter/Common/pt00_common.motbank.4
+* natives/STM/Motion/Porter/Common/pt00_common_mcb.user.3
+* natives/STM/Motion/Porter/Common/pt00_common_meb.user.3
 * natives/STM/Sound/UserData/02_Container/Hunter/HunterWeapon_ContainerListData.user.3
 * natives/STM/Sound/UserData/02_Container/Hunter/Hunter_ContainerListData.user.3
+* natives/STM/Sound/UserData/02_Container/Porter/Porter_ContainerListData.user.3
 * natives/STM/Sound/UserData/02_Container/Weapon/Wp00Base_ContainerListData.user.3
 * natives/STM/Sound/UserData/02_Container/Weapon/Wp03Base_ContainerListData.user.3
 * natives/STM/Sound/UserData/02_Container/Weapon/Wp10Base_ContainerListData.user.3
@@ -1214,6 +1251,8 @@
   natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/Accessory/Acc013_121_TriggerInfoListData.user.3
   natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/GUI/GUICmn_2_00_00_TriggerInfoListData.user.3
   natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/Hunter/HunterCmnGauntlet_TriggerInfoListData.user.3
+  natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/Porter/PorterCmnEffect_2_00_00_TriggerInfoListData.user.3
+  natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/Porter/PorterCmnFo_2_00_00_TriggerInfoListData.user.3
   natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/Weapon/GunShell/WpGunShell_Boost_Laser_TriggerInfoListData.user.3
   natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/Weapon/GunShell/WpGunShell_Boost_TriggerInfoListData.user.3
   natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/Weapon/GunShell/WpGunShell_Comp_DragonCharge_TriggerInfoListData.user.3
@@ -1314,6 +1353,8 @@
   natives/STM/Sound/Wwise/Bowgun_Shell_2_00_00.sbnk.1.x64
   natives/STM/Sound/Wwise/GUI_Cmn_2_00_00.sbnk.1.x64
   natives/STM/Sound/Wwise/Human_Common_Gauntlet.sbnk.1.x64
+  natives/STM/Sound/Wwise/Porter_cmn_Effect_bodybase_2_00_00.sbnk.1.x64
+  natives/STM/Sound/Wwise/Porter_cmn_Foley_2_00_00.sbnk.1.x64
   natives/STM/Sound/Wwise/Weapon_Cmn_2_00_00.sbnk.1.x64
 * natives/STM/Sound/Wwise/Wp00_Cmn.sbnk.1.x64
   natives/STM/Sound/Wwise/Wp00_Cmn_2_00_00_m.sbnk.1.x64
@@ -2177,8 +2218,14 @@
   reframework/autorun/ascendance/motions.lua
   reframework/autorun/ascendance/ranged_shells.lua
   reframework/autorun/ascendance/seikret.lua
+  reframework/autorun/ascendance/seikret_air.lua
+  reframework/autorun/ascendance/seikret_air_motion.lua
+  reframework/autorun/ascendance/seikret_input.lua
   reframework/autorun/ascendance/seikret_motion.lua
   reframework/autorun/ascendance/seikret_notice.lua
+  reframework/autorun/ascendance/seikret_terrain.lua
+  reframework/autorun/ascendance/seikret_wall.lua
+  reframework/autorun/ascendance/seikret_wind.lua
   reframework/autorun/ascendance/settings.lua
   reframework/autorun/ascendance/settings_controls.lua
   reframework/autorun/ascendance/settings_effects.lua

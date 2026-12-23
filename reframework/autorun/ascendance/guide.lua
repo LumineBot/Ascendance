@@ -344,6 +344,8 @@ local function select_rows(weapon, hunter)
     return true
 end
 
+local air_guide
+
 -- Read the live action. Even one frame of the carrier's id adds a training log entry.
 local function swap(controller, p, weapon)
     if not core.guard("guide rows", select_rows, weapon, p.hunter) then
@@ -364,7 +366,18 @@ local function swap(controller, p, weapon)
     end
 
     local sub = API.sub_info and API.sub_get and API.sub_set and hunter:call(API.sub_info)
-    local want, call, sub_guide = weapon.guide_id(p, core.live_action(hunter))
+    local category, index = core.live_action(hunter)
+    local want, call, sub_guide
+
+    if air_guide then
+        want, call = air_guide(p, category, index, common.air)
+    end
+
+    local riding = want ~= nil
+    if not riding then
+        want, call, sub_guide = weapon.guide_id(p, category, index)
+    end
+
     local replacement = want and -1 or sub_guide
     if sub and replacement then
         local id = sub:call(API.sub_get)
@@ -380,7 +393,7 @@ local function swap(controller, p, weapon)
         info:call(API.set_id, want)
         local previous = API.prev_info and API.prev_set and hunter:call(API.prev_info)
         if previous then
-            local id = weapon.guide_prev and weapon.guide_prev() or want
+            local id = not riding and weapon.guide_prev and weapon.guide_prev() or want
 
             local prior = previous:call(API.prev_id)
             if prior ~= cache.written then
@@ -394,7 +407,7 @@ local function swap(controller, p, weapon)
         controller:set_field("_ProgramCallActionGuideID", call or -1)
 
         if call then
-            controller:set_field("_RequestGuideIDType", weapon.guide_type)
+            controller:set_field("_RequestGuideIDType", riding and COMMON or weapon.guide_type)
         end
 
         swapped = action:get_address()
@@ -578,7 +591,8 @@ local function hide_added(param, added)
     end
 end
 
-function guide.install(weapon_of, weapons)
+function guide.install(weapon_of, weapons, flight)
+    air_guide = flight
     local controller = sdk.find_type_definition("app.cGUIActionGuideController")
     local shapes = sdk.find_type_definition("app.ACTION_GUIDE_PL_PARAM")
         and sdk.find_type_definition("app.ACTION_GUIDE_VIEW_PARAM") and sdk.find_type_definition("app.PlayerKey.PAD")
@@ -588,6 +602,10 @@ function guide.install(weapon_of, weapons)
     end
 
     local added = { [COMMON] = { [common.toggle] = true } }
+
+    for _, id in pairs(common.air or {}) do
+        added[COMMON][id] = true
+    end
 
     for _, rows in pairs(common.conditional) do
         for _, row in ipairs(rows) do

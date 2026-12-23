@@ -90,6 +90,10 @@ local function motion_detail(c, start)
     return detail
 end
 
+function motions.connected(supporter, id, change, layer, start)
+    supporter:call(API.set_motion_ex, id, motion_detail(change, start), layer or 0)
+end
+
 function motions.set(p, id, start, cut)
     local supporter = API.hunter_motion and API.set_motion and p.hunter:call(API.hunter_motion)
     if not supporter then

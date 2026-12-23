@@ -12,6 +12,7 @@ local training = require("ascendance.training")
 local hints = require("ascendance.hints")
 local settings = require("ascendance.settings")
 local seikret = require("ascendance.seikret")
+local flight = require("ascendance.seikret_air")
 local wp00 = require("ascendance.wp00")
 local wp01 = require("ascendance.wp01")
 local wp02 = require("ascendance.wp02")
@@ -45,12 +46,13 @@ core.guard("install", boost.install, function(p) return weapon_of(p) ~= nil end)
 
 core.guard("install", kit.install)
 core.guard("Seikret", seikret.install)
+core.guard("Seikret flight", flight.install)
 
 for _, weapon in ipairs(weapons) do
     core.guard("install", weapon.install)
 end
 
-core.guard("install", guide.install, weapon_of, weapons)
+core.guard("install", guide.install, weapon_of, weapons, flight.guide)
 core.guard("install", guide.light_rows, weapon_of)
 core.guard("install", guide.label_tabs, common.play_guide.tabs)
 core.guard("install", guide.caption_media, common.play_guide)
@@ -65,6 +67,7 @@ core.guard("install", hud.install)
 local function preload()
     local list = { { "via.gui.GUIResource", common.hud.asset } }
     seikret.preload(list)
+    flight.preload(list)
     local b = common.bracer
     if b.mesh then
         list[#list + 1] = { "via.render.MeshResource", b.mesh }
@@ -116,6 +119,7 @@ local function decide()
     pending = nil
 
     if frame and core.player then
+        core.guard("Seikret flight input", flight.input, core.player)
         kit.decide(frame.weapon.update, core.player, frame.dt)
         core.guard("bracer motion", bracer.switched)
     end
@@ -156,6 +160,7 @@ end
 
 local function remove()
     local p = core.player
+    core.guard("Seikret flight reset", flight.reset, p)
     core.guard("Seikret reset", seikret.reset, p)
     core.guard("play guide controls", guide.restore_controls)
     take(nil)
@@ -174,6 +179,7 @@ local function update()
     take(weapon)
 
     if not weapon then -- no hunter, or a weapon that is not supported yet
+        core.guard("Seikret flight reset", flight.reset, p)
         core.guard("Seikret reset", seikret.reset, p)
         core.guard("key delays", kit.restore_lags)
 
@@ -237,6 +243,7 @@ re.on_pre_application_entry("LateUpdateBehavior", function()
     core.guard("sheathed gesture", weapon.parts.late_sheathed, p)
     core.guard("wing", bracer.late, p, weapon.parts.entry(p), weapon.filters)
     core.guard("bracer", bracer.update, p)
+    core.guard("Seikret flight", flight.late, p)
     core.guard("effects", fx.update, late_dt)
     core.guard("gauge flash", boost.late)
     core.guard("gauge", hud.update, late_dt, p)

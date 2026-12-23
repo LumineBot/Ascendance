@@ -12,6 +12,7 @@ The following has been fully or partially backported:
 
 - Boost Bracer system.
 - All weapons new and updated moveset.
+- Seikret gliding.
 - Quality of Life.
 - Game options.
 
@@ -52,6 +53,8 @@ Alternatively, Disable the mod from *Script Generated UI → Ascendance* in the 
 
 Boost has no manual off in the beta: it ends when its timer runs out.  
 These buttons can be re-mapped from the REFramework menu: *Script Generated UI → Ascendance*.
+
+While riding a Seikret in the air, press R2 (`Space`) to start or stop gliding. Hold R1 (`Left Shift`) or press L3 to accelerate, then steer in the opposite direction for a quick turn. Press ○ (right mouse button) to flap and gain height.
 
 ## Contributing
 
