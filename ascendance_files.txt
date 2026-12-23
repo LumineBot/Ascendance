@@ -928,6 +928,7 @@
 * natives/STM/GameDesign/gui/common/_userdata/actionguidancegaugetexturedata.user.3
 * natives/STM/GameDesign/gui/common/_userdata/actionguidancemoviedata.user.3
 * natives/STM/GameDesign/gui/common/_userdata/actionguidancetexturedata.user.3
+* natives/STM/GameDesign/gui/common/_userdata/guicontentsmaskdata.user.3
 * natives/STM/GameDesign/text/excel_action/actionguidedatanametext_wp00.msg.23
 * natives/STM/GameDesign/text/excel_action/actionguidedatanametext_wp01.msg.23
 * natives/STM/GameDesign/text/excel_action/actionguidedatanametext_wp02.msg.23
@@ -945,6 +946,22 @@
 * natives/STM/GameDesign/text/excel_action/actionguidedatanametextcommon.msg.23
 * natives/STM/GameDesign/text/gui/msggui020007.msg.23
 * natives/STM/GameDesign/text/gui/msggui030100.msg.23
+* natives/STM/GameDesign/text/gui/msggui030202.msg.23
+* natives/STM/GameDesign/text/gui/msggui030203.msg.23
+* natives/STM/GameDesign/text/gui/msggui030212.msg.23
+* natives/STM/GameDesign/text/gui/msggui030213.msg.23
+* natives/STM/GameDesign/text/gui/msggui030300.msg.23
+* natives/STM/GameDesign/text/gui/msggui050002.msg.23
+* natives/STM/GameDesign/text/gui/msggui050203.msg.23
+* natives/STM/GameDesign/text/gui/msggui060000.msg.23
+* natives/STM/GameDesign/text/gui/msggui060101.msg.23
+* natives/STM/GameDesign/text/gui/msggui070001.msg.23
+* natives/STM/GameDesign/text/gui/msggui080004.msg.23
+* natives/STM/GameDesign/text/gui/msggui080200.msg.23
+* natives/STM/GameDesign/text/reference/refequipment.msg.23
+* natives/STM/GameDesign/text/reference/refitem.msg.23
+* natives/STM/GameDesign/text/reference/refmenu.msg.23
+* natives/STM/GameDesign/text/reference/refquest.msg.23
   natives/STM/MaterialShader/Variation/VFX_Standard_Unique_FPL.mmtr.240906211
   natives/STM/MaterialShader/Variation/VFX_Transparent_SFC_WP11.mmtr.240906211
   natives/STM/MaterialShader/Variation/VFX_Transparent_Unique_Bn_W11.mmtr.240906211
@@ -1863,10 +1880,23 @@
   natives/STM/Sound/advibration/wav/2_00_00/wp_two_efx_p_charge_lv4_alt01.vsrc.21
   natives/STM/Sound/advibration/wav/2_00_00/wp_two_efx_p_spirit_slash_garigari_loop_alt01.vsrc.21
 * natives/STM/gui/colorpreset.gcp.2
+* natives/STM/gui/ui000000/ui000000/ui000000.gui.850041
+* natives/STM/gui/ui000000/ui000000/ui000003.gui.850041
+* natives/STM/gui/ui000000/ui000000/ui000004.gui.850041
+* natives/STM/gui/ui000000/ui000000/ui000005.gui.850041
+* natives/STM/gui/ui000000/ui000000/ui000007.gui.850041
+* natives/STM/gui/ui000000/ui000000/ui000008.gui.850041
+* natives/STM/gui/ui000000/ui000000/ui000009.gui.850041
+* natives/STM/gui/ui000000/ui000000/ui000012.gui.850041
+* natives/STM/gui/ui000000/ui000000/ui000013.gui.850041
+* natives/STM/gui/ui000000/ui000000/ui000018.gui.850041
+* natives/STM/gui/ui000000/ui000000/ui000025.gui.850041
+* natives/STM/gui/ui000000/ui000300/lib000313.gui.850041
 * natives/STM/gui/ui010000/ui010000/ui010000.gui.850041
 * natives/STM/gui/ui020000/ui020000/ui020003.gui.850041
 * natives/STM/gui/ui020000/ui020000/ui020004.gui.850041
 * natives/STM/gui/ui020000/ui020000/ui020007.gui.850041
+* natives/STM/gui/ui020000/ui020000/ui020008.gui.850041
 * natives/STM/gui/ui020000/ui020000/ui020011.gui.850041
 * natives/STM/gui/ui020000/ui020000/ui020019.gui.850041
 * natives/STM/gui/ui020000/ui020000/ui020023.gui.850041
@@ -1876,7 +1906,77 @@
 * natives/STM/gui/ui020000/ui020000/ui020034.gui.850041
   natives/STM/gui/ui020000/ui025000/ui025000.gui.850041
   natives/STM/gui/ui020000/ui025000/ui025008.gui.850041
+* natives/STM/gui/ui030000/ui030000/ui030000.gui.850041
+* natives/STM/gui/ui030000/ui030000/ui030001.gui.850041
 * natives/STM/gui/ui030000/ui030100/ui030100.gui.850041
+* natives/STM/gui/ui030000/ui030100/ui030103.gui.850041
+* natives/STM/gui/ui030000/ui030200/ui030200.gui.850041
+* natives/STM/gui/ui030000/ui030200/ui030201.gui.850041
+* natives/STM/gui/ui030000/ui030200/ui030202.gui.850041
+* natives/STM/gui/ui030000/ui030200/ui030203.gui.850041
+* natives/STM/gui/ui030000/ui030200/ui030204.gui.850041
+* natives/STM/gui/ui030000/ui030200/ui030205.gui.850041
+* natives/STM/gui/ui030000/ui030200/ui030206.gui.850041
+* natives/STM/gui/ui030000/ui030200/ui030207.gui.850041
+* natives/STM/gui/ui030000/ui030200/ui030208.gui.850041
+* natives/STM/gui/ui030000/ui030200/ui030209.gui.850041
+* natives/STM/gui/ui030000/ui030200/ui030210.gui.850041
+* natives/STM/gui/ui030000/ui030200/ui030211.gui.850041
+* natives/STM/gui/ui030000/ui030200/ui030212.gui.850041
+* natives/STM/gui/ui030000/ui030200/ui030213.gui.850041
+* natives/STM/gui/ui030000/ui030200/ui030214.gui.850041
+* natives/STM/gui/ui030000/ui030200/ui030215.gui.850041
+* natives/STM/gui/ui030000/ui030300/ui030300.gui.850041
+* natives/STM/gui/ui030000/ui030400/ui030400.gui.850041
+* natives/STM/gui/ui030000/ui030500/ui030500.gui.850041
+* natives/STM/gui/ui040000/ui040000/ui040000.gui.850041
+* natives/STM/gui/ui040000/ui040000/ui040001.gui.850041
+* natives/STM/gui/ui040000/ui040000/ui040002.gui.850041
+* natives/STM/gui/ui040000/ui040100/ui040100.gui.850041
+* natives/STM/gui/ui040000/ui040200/ui040200.gui.850041
+* natives/STM/gui/ui040000/ui040200/ui040201.gui.850041
+* natives/STM/gui/ui040000/ui040200/ui040205.gui.850041
+* natives/STM/gui/ui040000/ui040200/ui040206.gui.850041
+* natives/STM/gui/ui040000/ui040200/ui040207.gui.850041
+* natives/STM/gui/ui040000/ui040300/ui040300.gui.850041
+* natives/STM/gui/ui040000/ui040500/ui040502.gui.850041
+* natives/STM/gui/ui050000/ui050000/ui050000.gui.850041
+* natives/STM/gui/ui050000/ui050000/ui050001.gui.850041
+* natives/STM/gui/ui050000/ui050000/ui050002.gui.850041
+* natives/STM/gui/ui050000/ui050000/ui050004.gui.850041
+* natives/STM/gui/ui060000/ui060000/ui060000.gui.850041
+* natives/STM/gui/ui060000/ui060000/ui060006.gui.850041
+* natives/STM/gui/ui060000/ui060000/ui060010.gui.850041
+* natives/STM/gui/ui060000/ui060000/ui060011.gui.850041
+* natives/STM/gui/ui060000/ui060100/ui060101.gui.850041
+* natives/STM/gui/ui060000/ui060100/ui060102.gui.850041
+* natives/STM/gui/ui070000/ui070000/ui070001.gui.850041
+* natives/STM/gui/ui080000/ui080000/ui080000.gui.850041
+* natives/STM/gui/ui080000/ui080000/ui080001.gui.850041
+* natives/STM/gui/ui080000/ui080000/ui080004.gui.850041
+* natives/STM/gui/ui080000/ui080000/ui080006.gui.850041
+* natives/STM/gui/ui080000/ui080100/ui080100.gui.850041
+* natives/STM/gui/ui080000/ui080100/ui080101.gui.850041
+* natives/STM/gui/ui080000/ui080100/ui080102.gui.850041
+* natives/STM/gui/ui080000/ui080100/ui080104.gui.850041
+* natives/STM/gui/ui080000/ui080100/ui080106.gui.850041
+* natives/STM/gui/ui080000/ui080100/ui080107.gui.850041
+* natives/STM/gui/ui080000/ui080100/ui080110.gui.850041
+* natives/STM/gui/ui080000/ui080100/ui080111.gui.850041
+* natives/STM/gui/ui080000/ui080200/ui080200.gui.850041
+* natives/STM/gui/ui090000/ui090000/ui090000.gui.850041
+* natives/STM/gui/ui090000/ui090000/ui090001.gui.850041
+* natives/STM/gui/ui090000/ui090100/ui090100.gui.850041
+* natives/STM/gui/ui090000/ui090200/ui090200.gui.850041
+* natives/STM/gui/ui090000/ui090200/ui090201.gui.850041
+* natives/STM/gui/ui090000/ui090200/ui090204.gui.850041
+* natives/STM/gui/ui090000/ui090300/ui090300.gui.850041
+* natives/STM/gui/ui090000/ui090300/ui090302.gui.850041
+* natives/STM/gui/ui090000/ui090300/ui090303.gui.850041
+* natives/STM/gui/ui090000/ui090900/ui090900.gui.850041
+* natives/STM/gui/ui090000/ui090900/ui090901.gui.850041
+* natives/STM/gui/ui600000/ui600000/ui600002.gui.850041
+* natives/STM/gui/ui600000/ui600000/ui600003.gui.850041
 * natives/STM/gui/ui600000/ui600100/ui600100.gui.850041
 * natives/STM/gui/ui600000/ui600100/ui600101.gui.850041
 * natives/STM/gui/ui600000/ui600200/ui600200.gui.850041
@@ -1940,9 +2040,41 @@
   natives/STM/gui/ui_movie/mov600000/mov_guidance/ogum0143.mov.1
   natives/STM/gui/ui_movie/mov600000/mov_guidance/ogum0144.mov.1
   natives/STM/gui/ui_movie/mov600000/mov_guidance/ogum0145.mov.1
+* natives/STM/gui/ui_texture/tex000000/tex000201_1_IMLM4.tex.241106027
 * natives/STM/gui/ui_texture/tex000000/tex000201_2_IMLM4.tex.241106027
+  natives/STM/gui/ui_texture/tex000000/texas0013_0_IMLM4.tex.241106027
   natives/STM/gui/ui_texture/tex000000/texas0019_0_IMLM4.tex.241106027
+  natives/STM/gui/ui_texture/tex000000/texas0100_MM0_IMLM1.tex.241106027
+  natives/STM/gui/ui_texture/tex000000/texas0103_1_IMLM4.tex.241106027
+  natives/STM/gui/ui_texture/tex000000/texas0103_2_IMLM4.tex.241106027
+  natives/STM/gui/ui_texture/tex000000/texas0103_3_IMLM4.tex.241106027
+  natives/STM/gui/ui_texture/tex000000/texas0110_0_IMLM4.tex.241106027
+  natives/STM/gui/ui_texture/tex000000/texas0115_0_IMLM4.tex.241106027
+  natives/STM/gui/ui_texture/tex000000/texas0117_0_IMLM4.tex.241106027
+  natives/STM/gui/ui_texture/tex000000/texas0132_IMLM4.tex.241106027
+  natives/STM/gui/ui_texture/tex000000/texas0200_0_IMLM4.tex.241106027
+  natives/STM/gui/ui_texture/tex000000/texas0201_20_IMLM4.tex.241106027
+  natives/STM/gui/ui_texture/tex000000/texas0201_30_IMLM4.tex.241106027
+  natives/STM/gui/ui_texture/tex000000/texas0201_40_IMLM4.tex.241106027
+  natives/STM/gui/ui_texture/tex000000/texas0202_0_IMLM4.tex.241106027
+  natives/STM/gui/ui_texture/tex000000/texas0206_0_IMLM4.tex.241106027
+  natives/STM/gui/ui_texture/tex000000/texas0225_0_IMLM4.tex.241106027
+  natives/STM/gui/ui_texture/tex000000/texas0225_1_IMLM4.tex.241106027
+  natives/STM/gui/ui_texture/tex000000/texas9900_0_IMLM4.tex.241106027
+  natives/STM/gui/ui_texture/tex000000/uvsas0013.uvs.8
   natives/STM/gui/ui_texture/tex000000/uvsas0019.uvs.8
+  natives/STM/gui/ui_texture/tex000000/uvsas0103.uvs.8
+  natives/STM/gui/ui_texture/tex000000/uvsas0115.uvs.8
+  natives/STM/gui/ui_texture/tex000000/uvsas0117.uvs.8
+  natives/STM/gui/ui_texture/tex000000/uvsas0132.uvs.8
+  natives/STM/gui/ui_texture/tex000000/uvsas0200.uvs.8
+  natives/STM/gui/ui_texture/tex000000/uvsas0201_1.uvs.8
+  natives/STM/gui/ui_texture/tex000000/uvsas0201_2.uvs.8
+  natives/STM/gui/ui_texture/tex000000/uvsas0201_3.uvs.8
+  natives/STM/gui/ui_texture/tex000000/uvsas0202.uvs.8
+  natives/STM/gui/ui_texture/tex000000/uvsas0206.uvs.8
+  natives/STM/gui/ui_texture/tex000000/uvsas0225.uvs.8
+  natives/STM/gui/ui_texture/tex000000/uvsas9900.uvs.8
   natives/STM/gui/ui_texture/tex010000/tex010000_1_IMLM4.tex.241106027
   natives/STM/gui/ui_texture/tex010000/tex010000_2_IMLM4.tex.241106027
 * natives/STM/gui/ui_texture/tex020000/tex020003_0_imlm4.tex.241106027
@@ -1959,6 +2091,12 @@
   natives/STM/gui/ui_texture/tex020000/tex025000_MM0_IMLM4.tex.241106027
   natives/STM/gui/ui_texture/tex020000/tex025000_MM2_IMLM4.tex.241106027
   natives/STM/gui/ui_texture/tex020000/tex025000_MM3_IMLM4.tex.241106027
+  natives/STM/gui/ui_texture/tex020000/texas0006_0_IMLM4.tex.241106027
+  natives/STM/gui/ui_texture/tex020000/texas0006_1_IMLM4.tex.241106027
+  natives/STM/gui/ui_texture/tex020000/texas0006_2_IMLM4.tex.241106027
+  natives/STM/gui/ui_texture/tex020000/texas0006_3_IMLM4.tex.241106027
+  natives/STM/gui/ui_texture/tex020000/texas0008_0_IMLM4.tex.241106027
+  natives/STM/gui/ui_texture/tex020000/texas0009_1_IMLM4.tex.241106027
   natives/STM/gui/ui_texture/tex020000/texas0031_0_IMLM4.tex.241106027
   natives/STM/gui/ui_texture/tex020000/texas0131_0_IMLM4.tex.241106027
 * natives/STM/gui/ui_texture/tex020000/uvs020003.uvs.8
@@ -1968,8 +2106,44 @@
 * natives/STM/gui/ui_texture/tex020000/uvs020030.uvs.8
 * natives/STM/gui/ui_texture/tex020000/uvs020034.uvs.8
   natives/STM/gui/ui_texture/tex020000/uvs025000.uvs.8
+  natives/STM/gui/ui_texture/tex020000/uvsas0006.uvs.8
+  natives/STM/gui/ui_texture/tex020000/uvsas0008.uvs.8
+  natives/STM/gui/ui_texture/tex020000/uvsas0009.uvs.8
   natives/STM/gui/ui_texture/tex020000/uvsas0031.uvs.8
   natives/STM/gui/ui_texture/tex020000/uvsas0131.uvs.8
+  natives/STM/gui/ui_texture/tex030000/texas0000_0_IMLM4.tex.241106027
+  natives/STM/gui/ui_texture/tex030000/texas0200_0_IMLM4.tex.241106027
+  natives/STM/gui/ui_texture/tex030000/texas0200_2_IMLM4.tex.241106027
+  natives/STM/gui/ui_texture/tex030000/texas0201_0_IMLM4.tex.241106027
+  natives/STM/gui/ui_texture/tex030000/texas0209_0_IMLM4.tex.241106027
+  natives/STM/gui/ui_texture/tex030000/texas0213_0_IMLM4.tex.241106027
+  natives/STM/gui/ui_texture/tex030000/texas0400_0_IMLM4.tex.241106027
+  natives/STM/gui/ui_texture/tex030000/texas0400_1_IMLM4.tex.241106027
+  natives/STM/gui/ui_texture/tex030000/uvsas0200.uvs.8
+  natives/STM/gui/ui_texture/tex030000/uvsas0201.uvs.8
+  natives/STM/gui/ui_texture/tex030000/uvsas0209.uvs.8
+  natives/STM/gui/ui_texture/tex030000/uvsas0213.uvs.8
+  natives/STM/gui/ui_texture/tex030000/uvsas0400.uvs.8
+  natives/STM/gui/ui_texture/tex030000/uvsas0400_1.uvs.8
+  natives/STM/gui/ui_texture/tex030000/uvsas3000.uvs.8
+  natives/STM/gui/ui_texture/tex050000/texas0000_0_IMLM4.tex.241106027
+  natives/STM/gui/ui_texture/tex050000/texas0000_10_IMLM4.tex.241106027
+  natives/STM/gui/ui_texture/tex050000/texas0000_12_IML4.tex.241106027
+  natives/STM/gui/ui_texture/tex050000/texas0000_13_IML4.tex.241106027
+  natives/STM/gui/ui_texture/tex050000/texas0000_1_IMLM4.tex.241106027
+  natives/STM/gui/ui_texture/tex050000/texas0000_2_IMLM4.tex.241106027
+  natives/STM/gui/ui_texture/tex050000/uvsas5000.uvs.8
+  natives/STM/gui/ui_texture/tex060000/tex060000_05_IML4.tex.241106027
+  natives/STM/gui/ui_texture/tex060000/texas0000_01_IMLM4.tex.241106027
+  natives/STM/gui/ui_texture/tex060000/texas0100_00_IMLM4.tex.241106027
+  natives/STM/gui/ui_texture/tex060000/texas0100_10_IMLM4.tex.241106027
+  natives/STM/gui/ui_texture/tex060000/uvsas0000.uvs.8
+  natives/STM/gui/ui_texture/tex060000/uvsas0100.uvs.8
+  natives/STM/gui/ui_texture/tex080000/texas0000_00_IMLM4.tex.241106027
+  natives/STM/gui/ui_texture/tex080000/texas0000_02_IMLM4.tex.241106027
+  natives/STM/gui/ui_texture/tex080000/uvsas8000.uvs.8
+  natives/STM/gui/ui_texture/tex090000/tex090001_00_IMLM4.tex.241106027
+  natives/STM/gui/ui_texture/tex090000/uvs090001_0.uvs.8
 * natives/STM/gui/ui_texture/tex600000/tex_gauge/tex_gauge0018_imlm4.tex.241106027
   natives/STM/gui/ui_texture/tex600000/tex_gauge/tex_gauge0023_imlm4.tex.241106027
   natives/STM/gui/ui_texture/tex600000/tex_gauge/tex_gauge0024_imlm4.tex.241106027
@@ -2189,10 +2363,14 @@
   reframework/autorun/ascendance.lua
   reframework/autorun/ascendance/boost.lua
   reframework/autorun/ascendance/bowgun_custom.lua
+  reframework/autorun/ascendance/box_equipment.lua
   reframework/autorun/ascendance/bracer.lua
+  reframework/autorun/ascendance/camp_map.lua
   reframework/autorun/ascendance/combo.lua
   reframework/autorun/ascendance/core.lua
+  reframework/autorun/ascendance/counter.lua
   reframework/autorun/ascendance/data/common.lua
+  reframework/autorun/ascendance/data/facility.lua
   reframework/autorun/ascendance/data/seikret.lua
   reframework/autorun/ascendance/data/settings.lua
   reframework/autorun/ascendance/data/wp00.lua
@@ -2209,13 +2387,25 @@
   reframework/autorun/ascendance/data/wp11.lua
   reframework/autorun/ascendance/data/wp12.lua
   reframework/autorun/ascendance/data/wp13.lua
+  reframework/autorun/ascendance/departure.lua
+  reframework/autorun/ascendance/equip_details.lua
+  reframework/autorun/ascendance/equip_modes.lua
+  reframework/autorun/ascendance/equip_skills.lua
+  reframework/autorun/ascendance/equip_slot.lua
+  reframework/autorun/ascendance/facility.lua
   reframework/autorun/ascendance/fx.lua
   reframework/autorun/ascendance/guide.lua
   reframework/autorun/ascendance/hints.lua
   reframework/autorun/ascendance/hud.lua
+  reframework/autorun/ascendance/item_modes.lua
   reframework/autorun/ascendance/kit.lua
   reframework/autorun/ascendance/loading.lua
+  reframework/autorun/ascendance/locale_map.lua
+  reframework/autorun/ascendance/menu_input.lua
+  reframework/autorun/ascendance/menu_tables.lua
   reframework/autorun/ascendance/motions.lua
+  reframework/autorun/ascendance/pouch_order.lua
+  reframework/autorun/ascendance/radial.lua
   reframework/autorun/ascendance/ranged_shells.lua
   reframework/autorun/ascendance/seikret.lua
   reframework/autorun/ascendance/seikret_air.lua

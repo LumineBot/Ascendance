@@ -374,7 +374,7 @@ local function reset_group(gui, only_tab)
 
     for _, row in pairs(menu.rows) do
         if row.scene == scene and (not category or category == row.category) then
-            if override(row, false, true) or change(row, row.default) then
+            if override(row, row.default == 2, true) or change(row, row.default) then
                 changed = true
             end
         end
@@ -412,6 +412,10 @@ function settings.install()
     end)
 
     for id, row in pairs(menu.rows) do
+        if row.override and core.cfg[row.override] == nil then
+            core.cfg[row.override] = row.default == 2
+        end
+
         if row.key and core.defaults[row.key] == nil and not available[id] then
             row.key = nil
             row.help = row.locked_help
@@ -430,7 +434,7 @@ function settings.install()
     sdk.hook(gui:get_method(API.reset), function(args)
         local row = by_address[sdk.to_int64(args[3])]
         if row and row.override then
-            core.guard("settings reset", override, row, false)
+            core.guard("settings reset", override, row, row.default == 2)
         end
 
         if row and not row.native then

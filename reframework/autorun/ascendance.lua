@@ -11,6 +11,11 @@ local loading = require("ascendance.loading")
 local training = require("ascendance.training")
 local hints = require("ascendance.hints")
 local settings = require("ascendance.settings")
+local facility = require("ascendance.facility")
+local counter = require("ascendance.counter")
+local departure = require("ascendance.departure")
+local camp_map = require("ascendance.camp_map")
+local locale_map = require("ascendance.locale_map")
 local seikret = require("ascendance.seikret")
 local flight = require("ascendance.seikret_air")
 local wp00 = require("ascendance.wp00")
@@ -40,6 +45,11 @@ end
 
 core.load_config()
 core.guard("settings", settings.install)
+core.guard("facility", facility.install)
+core.guard("quest counter", counter.install)
+core.guard("quest confirmation", departure.install)
+core.guard("camp map", camp_map.install)
+core.guard("locale map", locale_map.install)
 
 boost.setup(weapons[1].rules) -- gauge levels and shared rules are the same for every weapon
 core.guard("install", boost.install, function(p) return weapon_of(p) ~= nil end)
@@ -222,6 +232,7 @@ re.on_pre_application_entry("UpdateBehavior", function()
 end)
 
 re.on_pre_application_entry("LateUpdateBehavior", function()
+    camp_map.update()
     local p = core.cfg.enabled and core.player
     local weapon = p and weapon_of(p)
 
