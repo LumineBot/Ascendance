@@ -162,6 +162,7 @@ local API = core.api {
 }
 
 local SWAP = core.enum("app.GUIFunc.TYPE", "AUTO_CRAFT_SWITCH")
+local DECIDE = core.enum("app.GUIFunc.TYPE", "DECIDE")
 local MASK = core.enum("app.GUIFunc.TYPE", "ITEMBOX_MASK")
 local FILTER = core.enum("app.GUIFunc.TYPE", "LIST_TRIGGER_L1")
 local VERTICAL = core.enum("app.GUIFunc.TYPE", "ITEMBOX_SWITCH")
@@ -599,9 +600,15 @@ local function begin_move(p)
     local drag = { source = source, original = p.entries, input = {} }
     p.drag = drag
 
+    -- Supply has Decide only on the separate stack mover (0x5681040, 0x7f1885a).
+    if p.ui.kind == "supply" then
+        drag.decide_slot = 5
+        p.input:call(M.bind, drag.decide_slot, DECIDE)
+    end
+
     for _, slot in ipairs({ 0, 3, 4, 5 }) do
         drag.input[slot] = p.input:call(M.disabled, slot)
-        p.input:call(API.lock, slot, true)
+        p.input:call(API.lock, slot, slot ~= drag.decide_slot)
     end
 
     if p.filter_input and p.filter_input:call(M.enabled) then
@@ -616,6 +623,10 @@ local function release_move(p)
     local drag = p.drag
     p.drag = nil
     p.entries = drag.original
+
+    if drag.decide_slot then
+        p.input:call(M.unbind, drag.decide_slot)
+    end
 
     for slot, state in pairs(drag.input) do
         p.input:call(API.lock, slot, state)
@@ -685,6 +696,8 @@ local function move_tick(p)
     if p.drag then
         if p.owner:call(API.refresh_pending) or not p.input:call(M.enabled) then
             finish_move(p, false)
+        elseif p.drag.decided then
+            finish_move(p, true)
         else
             preview(p)
         end
@@ -1339,12 +1352,35 @@ local function update(ui, opening)
     end
 end
 
+local function supply_decide(p)
+    if not p.entries[p.grid:call(API.selected) + 1] then
+        return
+    end
+
+    -- DECIDE also matches mouse clicks outside the grid (0x5d4a359).
+    if p.ui.screen:call(M.click) then
+        local item = p.grid:call(API.grid_item)
+        local point = menu.clicked(p.ui.screen)
+        if not item or not point or not item:call(M.hit, point) then
+            return
+        end
+    end
+
+    -- Native dispatch reads the bound function again at 0x8e414d0.
+    p.drag.decided = true
+end
+
 local function other(args)
     local p = parts[sdk.to_int64(args[2])]
     if p and p.ui.compact then
         local slot = sdk.to_int64(args[3]) & 0xffffffff
         if p.drag and slot == 1 then
             core.guard("confirm rearrange", finish_move, p, true)
+            return SKIP
+        end
+
+        if p.drag and slot == p.drag.decide_slot then
+            core.guard("supply rearrange", supply_decide, p)
             return SKIP
         end
 
