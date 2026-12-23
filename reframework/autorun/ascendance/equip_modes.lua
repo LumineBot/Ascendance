@@ -437,14 +437,16 @@ function modes.install()
         end
     end)
 
-    local icons = sdk.find_type_definition("app.cGUIEquipBoxIcon")
+    local function dirty(args)
+        if current and sdk.to_int64(args[2]) == current.box.owner:get_address() then
+            current.dirty = true
+        end
+    end
 
-    for _, method in ipairs({ API.redraw, API.pet_redraw }) do
-        sdk.hook(icons:get_method(method), function(args)
-            if current and sdk.to_int64(args[2]) == current.grid.owner:get_address() then
-                current.dirty = true
-            end
-        end)
+    for _, name in ipairs({ "app.cGUIEquipBoxIcon", "app.cGUIEquipBoxThumbnail" }) do
+        local box = sdk.find_type_definition(name)
+        sdk.hook(box:get_method(API.redraw), dirty)
+        sdk.hook(box:get_method(API.pet_redraw), dirty)
     end
 end
 
