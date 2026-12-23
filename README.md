@@ -56,6 +56,8 @@ These buttons can be re-mapped from the REFramework menu: *Script Generated UI â
 
 While riding a Seikret in the air, press R2 (`Space`) to start or stop gliding. Hold R1 (`Left Shift`) or press L3 to accelerate, then steer in the opposite direction for a quick turn. Press â—‹ (right mouse button) to flap and gain height.
 
+You can change auto-glide and accelerated gliding in the game's Seikret Controls. The updraft setting only applies in areas with updrafts.
+
 ## Contributing
 
 Please note that the repository is strictly for backporting Ascendance beta content as accurate and usable as possible.  
