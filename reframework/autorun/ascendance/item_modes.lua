@@ -1031,6 +1031,12 @@ local function pouch(ui, path, owner, saved)
 
     p.label = find(p.count, "txt_setNum")
     p.grid_label = find(p.grid_count, "txt_setNum")
+
+    if saved then
+        p.title = find(p.window, "txt_index")
+        p.grid_title = find(p.grid_window, "txt_index")
+    end
+
     p.count_bg = find(p.count, "PNL_Bg1")
     p.quantity = find(p.count, "PNL_ref_RTLS1_00")
     local count = p.grid_count:call(API.position)
@@ -1325,6 +1331,10 @@ local function tick(ui, opening)
             end
 
             caption(p.label, p.grid_label)
+
+            if p.saved then
+                caption(p.title, p.grid_title)
+            end
 
             if not p.waiting and not p.scrollbar:call(API.hidden) then
                 mask(ui, p.scrollbar)
