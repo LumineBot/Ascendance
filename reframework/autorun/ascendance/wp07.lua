@@ -18,6 +18,7 @@ local API = core.api {
     dull = { "app.cHunterWp07Handling", "get_IsNoKireajiToShot()" },
     ready = { "app.cHunterWp07Handling", "get_CanRyuugekiShoot()" },
     reload = { "app.cHunterWp07Handling", "reloadShell(System.Boolean)" },
+    resolve_action = { "app.btable.AppBTableUtil.cSelectActionArgBase", "getActionID()" },
     gauge = { "app.cHunterWp07Handling", "requestRyuugekiAdd(System.Single, System.Boolean)" },
     status = { "app.HunterCharacter", "onHunterStatusFlag(app.HunterDef.STATUS_FLAG)" },
     flag = { "app.HunterCharacter", "onWeaponContinueFlag(app.WeaponDef.CONTINUE_FLAG)" },

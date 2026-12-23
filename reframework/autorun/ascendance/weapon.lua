@@ -370,6 +370,12 @@ local function request(wp, p, args, full)
     end
 
     local category, index = core.optional_action(arg:get_field(full and "_BaseActionIDCache" or "_ActionID"))
+    if not category and not full and wp.api.resolve_action then
+        -- Guard Quick Reload skips the action ID lookup in executePrepareAction (base game 0xb472ab0).
+        arg:call(wp.api.resolve_action)
+        category, index = core.optional_action(arg:get_field("_ActionID"))
+    end
+
     if not category then
         return
     end
