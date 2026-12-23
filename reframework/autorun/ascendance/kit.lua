@@ -2178,8 +2178,8 @@ function kit.take_out(p, commands)
     end
 end
 
-local function hide_set(p, commands)
-    if commands and #commands > 0 then
+function kit.hide_set(p, commands)
+    if commands and #commands > 0 and p.commands and p.commands:get_type_definition():is_a("app.cPlayerCommandController") then
         reset_commands(p.commands, commands)
         kit.take_out(p, commands)
     end
@@ -2194,13 +2194,9 @@ local function hide_commands(p)
         return
     end
 
-    if not p.commands or not p.commands:get_type_definition():is_a("app.cPlayerCommandController") then
-        return
-    end
-
-    hide_set(p, commands)
-    hide_set(p, masked.pair and BELOW_PAIR)
-    hide_set(p, masked.slinger and BELOW_SLINGER)
+    kit.hide_set(p, commands)
+    kit.hide_set(p, masked.pair and BELOW_PAIR)
+    kit.hide_set(p, masked.slinger and BELOW_SLINGER)
 end
 
 -- While a press of the drawn slinger waits in a window of a row that registers it, the beta resets the commands below it

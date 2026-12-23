@@ -37,6 +37,14 @@ local delay = kit.set("cCharge3Lash", "cBuffCharge3Lash", "cSuperChargeAttackUpp
 local mighty = kit.set("cCharge3Lash", "cBuffCharge3Lash", "cBounceAttack4", "cBounceFinish", "cJumpChargeSwingLv3Land",
     "cBoostActionStampLand", "cBoostChargeSlidingSlashLand", "cBoostRocketStamp", "cBoostAddStamp")
 
+local below_mighty = {
+    core.enum("app.PlayerCommand.TYPE", "ATTACK_00_01"),
+    core.enum("app.PlayerCommand.TYPE", "ATTACK_00_LSTICK"),
+    core.enum("app.PlayerCommand.TYPE", "ATTACK_00"),
+    core.enum("app.PlayerCommand.TYPE", "ATTACK_01"),
+    core.enum("app.PlayerCommand.TYPE", "ATTACK_SP"),
+}
+
 local chord = kit.set("cWpSpOn", "cWpMoveSpOn", "cWpStepSpOn", "cChargeStart", "cChargeLoop", "cChargeRun",
     "cChargeStartRun", "cChargeRunStop", "cDodgeToChargeMove", "cDodgeTurn180ToChargeMove", "cChargeAimIdle",
     "cChargeAimIdleSubimChargeStart", "cChargeAimIdleSubAimChargeLoop", "cChargeAimWalk", "cChargeAimWalkSubimChargeStart",
@@ -197,9 +205,21 @@ function charge.inputs(wp, p)
     end
 end
 
-local function charged(p)
-    return core.command(p, "ATTACK_SP_00_01")
-        or core.keep(p, "KEEP_ATTACK_SP") and core.keep(p, "KEEP_ATTACK_00") and core.keep(p, "KEEP_ATTACK_01")
+local function charged(wp, p, class, cancel)
+    local pressed = wp.input(p, "ATTACK_SP_00_01", "SUPER_CHARGE_START_TO_LOOP")
+
+    -- Spinning Bludgeon opens before Mighty Charge on motion 231 (beta updateCommand, 0x54cc9ac).
+    if pressed or wp.kept.ATTACK_SP_00_01 then
+        kit.hide_set(p, below_mighty)
+    end
+
+    local held = core.keep(p, "KEEP_ATTACK_SP")
+    if class == "cBounceAttack4" and (not held or kit.boost_action_held(p)) then
+        return false
+    end
+
+    return pressed or held and core.keep(p, "KEEP_ATTACK_00") and core.keep(p, "KEEP_ATTACK_01")
+        and wp.parts.open(p, cancel, "SUPER_CHARGE_START_TO_LOOP")
 end
 
 function charge.commands(wp, p, s)
@@ -207,7 +227,7 @@ function charge.commands(wp, p, s)
     local parts = wp.parts
     local class = s.name or s.class
 
-    if mighty[class] and charged(p) and parts.open(p, cancel, "SUPER_CHARGE_START_TO_LOOP") then
+    if mighty[class] and charged(wp, p, class, cancel) then
         return parts.ask_for(p, "cSuperChargeStartToLoop", before)
     end
 

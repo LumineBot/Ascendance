@@ -322,6 +322,11 @@ function wp.redirect(p, s, target, category)
         return true
     end
 
+    -- Wp04_Pack.table_1063f8f4 (0x8b50af) also checks R1 when the gauge is empty.
+    if target == "cSuperChargeStartToLoop" and s.class ~= "cSuperChargeMove" and kit.boost_action_held(p) then
+        return true
+    end
+
     if s.spin_finish and target == "cFullSwing" then
         return parts.ask_for(p, "cCharge3SpinFinish", "attack")
     end
