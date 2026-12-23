@@ -2,6 +2,10 @@
 
 Backports content from the *Monster Hunter Wilds: Ascendance* beta client to the base game as a REFramework mod.  
 
+> [!CAUTION]
+> Use this mod at your own risk without any guarantee of any kind.  
+> Please refrain from playing this in public multiplayer as it may ruin other people session.
+
 > [!IMPORTANT]
 > This mod is still heavily work in progress and may contains bug.  
 > Please check the [existing open issues](https://github.com/LumineBot/Ascendance-Backport/issues?q=is%3Aissue+state%3Aopen) before [filing a bug report](https://github.com/LumineBot/Ascendance-Backport/issues/new?template=1_bug_report.yml).
