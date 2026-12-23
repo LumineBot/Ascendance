@@ -25,9 +25,6 @@ local API = core.api {
     select_group = { "via.gui.FluentItemsControlLink", "set_SelectedFicIndex(System.Int32)" },
     selectable = { "via.gui.FluentItemsControlLink", "isFicSelectable(System.UInt32)" },
     allow_group = { "via.gui.FluentItemsControlLink", "setFicSelectable(System.UInt32, System.Boolean)" },
-    option_index = { "via.gui.FluentScrollGrid", "set_SelectedIndex1D(System.UInt32)" },
-    can_focus = { "via.gui.SelectItem", "get_CanSelect()" },
-    focusable = { "ace.cGUIInputCtrl`2<app.GUIID.ID,app.GUIFunc.TYPE>", "changeCanSelect(via.gui.SelectItem, System.Boolean)" },
     item = { "via.gui.FluentScrollList", "getItemByGlobalIndex(System.Int32)" },
     length = { "via.gui.FluentScrollList", "set_ItemCount(System.UInt32)" },
     index = { "via.gui.FluentScrollList", "set_SelectedIndex(System.UInt32)" },
@@ -112,9 +109,6 @@ local function resize(ui, enabled)
     find(ui.all, "PNL_Group01"):call(API.PNL_cursor, menu.vec(spec.side))
     find(ui.all, "PNL_Group99"):call(M.visible, enabled)
     ui.link:call(API.PNL_cursor, menu.vec(spec.link))
-    ui.original:call(API.PNL_cursor, menu.vec(spec.camp))
-    menu.extent(find(ui.camp, "hit_area"), API.hit_size, spec.camp_hit)
-    menu.extent(find(ui.camp, "PNL_cursor/mat_cursor00"), API.size, spec.camp_hit)
     -- ItemSize and ItemControlPoint rebuild the rows cached by onSetup (0x8462e3b).
     local origin = menu.vec(spec.actions)
     origin.y = origin.y + spec.item[2] / 2
@@ -151,8 +145,8 @@ local function resize(ui, enabled)
 end
 
 local function show(ui, visible)
-    local popup = ui.count > 0 and ui.selectable
-    if visible and not popup and ui.link:call(API.group) == 0 then
+    -- The beta camp tab sits outside FCL_List00. Group 1 handles left/right at 0x8464b60.
+    if visible and ui.link:call(API.group) == 0 then
         ui.link:call(API.select_group, 1)
     end
 
@@ -160,24 +154,10 @@ local function show(ui, visible)
         return
     end
 
-    -- callbackDecide opens the camp list from group 0, row 0 (0x84642ed).
-    if popup then
-        if visible then
-            ui.original:call(API.option_index, 0)
-        end
-
-        ui.ctrl:call(API.focusable, ui.voucher, not visible and ui.voucher_focus)
-
-        for _, item in ipairs(ui.covered) do
-            item.node:call(API.hide, visible or item.hidden)
-            item.node:call(API.mouse_hit, not visible and item.hit)
-        end
-    end
-
-    ui.link:call(API.allow_group, 0, ui.selectable and (not visible or popup))
+    ui.link:call(API.allow_group, 0, not visible and ui.selectable)
     ui.strip:call(M.visible, visible)
-    ui.original:call(API.hide, ui.hidden or visible and not popup)
-    ui.original:call(API.mouse_hit, ui.hit and (not visible or popup))
+    ui.original:call(API.hide, visible or ui.hidden)
+    ui.original:call(API.mouse_hit, not visible and ui.hit)
     ui.visible = visible
     resize(ui, visible)
 end
@@ -242,18 +222,6 @@ local function setup(owner, screen, points, count)
     ui.selectable = link:call(API.selectable, 0)
     ui.hidden = ui.original:call(API.hidden)
     ui.hit = ui.original:call(API.has_hit)
-    ui.voucher_focus = ui.voucher:call(API.can_focus)
-    ui.covered = {}
-
-    for _, node in pairs({
-        ui.voucher,
-        find(ui.camp, "txt_button"),
-        find(ui.camp, "PNL_ref_optionDisplay01"),
-        find(ui.camp, "PNL_ref_toggleBtn01"),
-    }) do
-
-        table.insert(ui.covered, { node = node, hidden = node:call(API.hidden), hit = node:call(API.has_hit) })
-    end
 
     list:call(API.interactive, false)
 
