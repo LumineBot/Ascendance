@@ -237,7 +237,7 @@ function charge.glow(wp, p)
         local ending = data.effects.rise_end
         wp.red_expired = nil
 
-        if fx.play { path = ending.path, group = ending.group, parent = parent, kind = "weapon" } then
+        if fx.play { path = ending.path, group = ending.group, filter_group = true, parent = parent, kind = "weapon" } then
             sound.trigger(p.hunter, ending.sound)
         end
     end
@@ -249,7 +249,7 @@ function charge.glow(wp, p)
         if not fx.alive(wp.red_effect) then
             wp.red_source = id
 
-            wp.red_effect = fx.play { path = effect.path, parent = parent, group = effect.group, kind = "weapon",
+            wp.red_effect = fx.play { path = effect.path, parent = parent, group = effect.group, filter_group = true, kind = "weapon",
                 externs = { { name = "ExtractAmount", type = 2, value = amount, bool = true, color = 0xffffffff } } }
         else
             fx.set_value(wp.red_effect, "ExtractAmount", amount)
