@@ -18,6 +18,8 @@ local API = core.api {
     bag_state = { "app.mcPorterWeaponBags", "setState(app.mcPorterWeaponBags.STATE, System.Boolean, System.Int32)" },
     deform = { "app.cPorterWeaponBagsDeformer", "deform()" },
     swap = { "app.HunterCharacter", "changeWeaponFromReserve(System.Boolean)" },
+    insect = { "app.HunterCharacter", "get_Wp10Insect()" },
+    pending = { "ace.cActionController", "get_NextActionID()" },
     sub = { "app.HunterCharacter", "get_SubWeapon()" },
     reserve_sub = { "app.HunterCharacter", "get_ReserveSubWeapon()" },
     weapon_motion = { "app.Weapon", "get_WeaponMotion()" },
@@ -41,6 +43,7 @@ local API = core.api {
 local OVERWRITE = core.enum("app.mcAngleYRotator.SET_TYPE", "OVERWRITE")
 local OUT_CUBIC = core.enum("via.curve.EaseType", "OutCubic")
 local BAGS = core.enum("app.mcPorterWeaponBags.STATE", "WEAPON_CHANGE")
+local ROD = core.enum("app.WeaponDef.TYPE", "ROD")
 local STATE = core.enum("app.WeaponDef.MOTION_SET_USER", "MOTION_SEQUENCE_STATE")
 local FORCE_ROOT = core.enum("app.HunterDef.SUB_MOTION_INFLUENCE", "FORCE_ROOT")
 local LOOK = core.enum("app.HunterDef.CONTINUE_FLAG", "DISABLE_LOOK_AT")
@@ -270,9 +273,37 @@ local function layers(p, s, set, weapon)
     return true
 end
 
+local function valid_action(id)
+    return id and id:get_field("_Category") >= 0 and id:get_field("_Index") >= 0
+end
+
+-- Only the beta recognizes the on-foot swap in cChangeWpToMain (0x6d449a4).
+local function kinsect_swap(s, finished)
+    if not s.swapped or s.reserve ~= ROD or s.hunter:call(core.API.weapon_type) ~= ROD then
+        return
+    end
+
+    local insect = s.hunter:call(API.insect)
+    local controller = insect and insect:get_field("_ActionController")
+    if not controller then
+        return
+    end
+
+    local id = controller:call(API.pending)
+    if not valid_action(id) then
+        id = controller:call(core.API.current_action)
+    end
+
+    local action = valid_action(id) and controller:call(core.API.get_action, id)
+    if action and action:get_type_definition():is_a("app.Wp10InsectAction.cChangeWpToMain") then
+        action:set_field("_IsOnceWpChange", finished)
+    end
+end
+
 function handoff.finish(p, s)
     local parts = s.layers
     s.layers = nil
+    kinsect_swap(s, true)
 
     for i, id in ipairs(parts or {}) do
         motions.sub_end(p, i - 1, data.hunter.bank, id)
@@ -288,6 +319,7 @@ end
 function handoff.swap(p, s)
     s.swapped = true
     p.hunter:call(API.swap, true)
+    kinsect_swap(s, false)
     local bags = s.porter:call(API.bags)
     if bags then
         bags:call(API.bag_state, BAGS, false, -1)
