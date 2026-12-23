@@ -11,6 +11,7 @@ local loading = require("ascendance.loading")
 local training = require("ascendance.training")
 local hints = require("ascendance.hints")
 local settings = require("ascendance.settings")
+local disconnect = require("ascendance.disconnect")
 local facility = require("ascendance.facility")
 local counter = require("ascendance.counter")
 local departure = require("ascendance.departure")
@@ -45,6 +46,7 @@ end
 
 core.load_config()
 core.guard("settings", settings.install)
+core.guard("Go offline", disconnect.install)
 core.guard("facility", facility.install)
 core.guard("quest counter", counter.install)
 core.guard("quest confirmation", departure.install)
@@ -375,6 +377,11 @@ re.on_draw_ui(function()
     end
 
     option("Enabled", "enabled")
+
+    if not core.guard("Go offline", disconnect.draw) then
+        imgui.text("Go offline is unavailable in this game build")
+    end
+
     number("Boost Bracer level", "bracer_level", 1, #boost.rules.levels)
 
     if imgui.tree_node("Game Settings") then

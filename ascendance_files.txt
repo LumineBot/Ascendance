@@ -2388,6 +2388,7 @@
   reframework/autorun/ascendance/data/wp12.lua
   reframework/autorun/ascendance/data/wp13.lua
   reframework/autorun/ascendance/departure.lua
+  reframework/autorun/ascendance/disconnect.lua
   reframework/autorun/ascendance/equip_details.lua
   reframework/autorun/ascendance/equip_modes.lua
   reframework/autorun/ascendance/equip_skills.lua
