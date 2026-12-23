@@ -32,10 +32,12 @@ The following has been fully or partially backported:
 
 ## Install
 
-1. Install [REFramework](https://github.com/praydog/REFramework/releases) (Select _MHWILDS.zip_) and make sure the Loose File Loader is enabled (press _Insert_ key to toggle REFramework menu inside the game).
-2. Download the latest release [here](https://github.com/LumineBot/Ascendance/releases/latest) (Select _Source code (zip)_) or download the dev release [here](https://github.com/LumineBot/Ascendance/archive/refs/heads/main.zip). Alternatively, clone the repository.
-3. Extract the content and copy the `natives` and `reframework` folders into the base game folder (`MonsterHunterWilds`), merge the folders if prompted.
-4. Settings are under *Script Generated UI → Ascendance* in the REFramework menu. Make sure it is enabled.
+- Install [REFramework](https://github.com/praydog/REFramework/releases) (Select _MHWILDS.zip_) and make sure the Loose File Loader is enabled (press _Insert_ key to toggle REFramework menu inside the game).
+- Download the latest release [here](https://github.com/LumineBot/Ascendance/releases/latest) (Select _Source code (zip)_) or download the dev release [here](https://github.com/LumineBot/Ascendance/archive/refs/heads/main.zip). Alternatively, clone the repository.
+  - This mod scope is huge and likely not work along with other mods. Please uninstall other mods first.
+  - It is highly recommended to cleanly uninstall the mod if you are updating from previous version. See the uninstall instruction below.
+- Extract the content and copy the `natives` and `reframework` folders into the base game folder (`MonsterHunterWilds`), merge the folders if prompted.
+- Settings are under *Script Generated UI → Ascendance* in the REFramework menu. Make sure it is enabled.
 
 Alternatively, use [Fluffy Mod Manager](https://www.fluffyquack.com/) to install/uninstall the mod if you prefer it.  
 Tested with Game Ver. 1.043.00.00 and [REFramework Nightly 01470](https://github.com/praydog/REFramework-nightly/releases/tag/nightly-01470-dc8a6f97ff939b69c6605fb3d76cbfeb9b72d0fd). The mod may or may not break with other version.
