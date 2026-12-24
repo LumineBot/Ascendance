@@ -164,7 +164,7 @@ end
 function terrain.enter(s, p, action)
     terrain.clear(s)
     local category, idx = core.live_action(s.porter)
-    if category ~= 0 or not data.auto.frame[idx] and idx ~= 40 then
+    if category ~= 0 or not data.auto.frame[idx] and idx ~= 33 and idx ~= 40 then
         return
     end
 
@@ -192,7 +192,7 @@ function terrain.update(s, p, action)
         fall_rate(s, action, pos)
     end
 
-    if fall.sky and wind.fall(s, pos) then
+    if fall.sky and fall.index ~= 33 and wind.fall(s, pos) then
         return
     end
 
