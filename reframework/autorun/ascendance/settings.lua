@@ -31,11 +31,8 @@ local API = core.api {
     flags = { "app.GUI030100.DispData", "getFlags()" },
     item_flags = { "app.GUI030100.DispData", "getItemFlags(System.Int32)" },
     value = { "app.GUI030100.DispData", "convertOptionValueToItemIndex(System.Int32)" },
-    help = { "app.GUI030100.DispData", "setHelp(app.GUIBaseApp, via.gui.Text)" },
     set_option = { "app.GUI030100PartsDetail", "setOption(app.GUI030100.IDispData, app.GUIOptionDef.MODE, System.Int32)" },
     late = { "app.GUI030100PartsDetail", "onLateUpdate()" },
-    active = { "app.GUI030100PartsDetail", "isActive()" },
-    highlight = { "via.gui.FluentScrollList", "get_SelectedIndex()" },
     lines = { "via.gui.Text", "get_LineCount()" },
     frame = { "via.gui.Control", "get_PlayFrame()" },
     finish = { "via.gui.Control", "get_StateFinishFrame()" },
@@ -54,7 +51,7 @@ local available = {}
 local views = {}
 local by_address = {}
 local seen, marks, opening = {}, {}, {}
-local selected, warning
+local selected
 
 local function read(row)
     local n = row.key and core.cfg and core.cfg[row.key]
@@ -149,7 +146,7 @@ local function update_tab(gui, tab)
             end
 
             cur = cur + 1
-        elseif replacement and not replacement.extra and not replacement.override and filter == KEYBOARD then
+        elseif replacement and not replacement.override and filter == KEYBOARD then
             edits[#edits + 1] = { API.insert, cur, view(replacement) }
         end
 
@@ -172,9 +169,9 @@ local function update_tab(gui, tab)
     end
 end
 
-local function mark_locked(args, item)
+local function mark_locked(args)
     local row = by_address[sdk.to_int64(args[2])]
-    if row and (not row.native and not row.key or item and row.extra == (sdk.to_int64(args[3]) & 0xFFFFFFFF)) then
+    if row and not row.native and not row.key then
         thread.get_hook_storage().locked = true
     end
 end
@@ -189,7 +186,7 @@ end
 
 local function reset_menu()
     seen, marks, opening = {}, {}, {}
-    selected, warning = nil, nil
+    selected = nil
 end
 
 local function open_menu()
@@ -241,7 +238,6 @@ end
 
 -- The beta clears the previous row on a change of selection (setOption, 0x9164801).
 local function set_option(incoming)
-    warning = nil
     local row = selected
     selected = by_address[incoming]
     if not row or row == selected then
@@ -258,30 +254,6 @@ local function set_option(incoming)
     end
 end
 
-local function update_warning(detail, display, row, text)
-    local list = core.cfg.enabled and detail:call(API.active) and detail:get_field("_FluentScrollList")
-    local locked = list and list:call(API.highlight) == row.extra or false
-    if locked == (warning == row) then
-        return
-    end
-
-    local owner = detail:get_field("_MyOwner")
-    local data = display:get_field("_Data")
-
-    if locked then
-        core.write_guid(data, "_MsgHelp", row.locked_help)
-    end
-
-    local ok, err = pcall(display.call, display, API.help, owner, text)
-
-    if locked then
-        core.write_guid(data, "_MsgHelp", row.help)
-    end
-
-    assert(ok, err)
-    warning = locked and row or nil
-end
-
 local function update_help(detail)
     local display = detail:get_field("_DispData")
     local row = display and by_address[display:get_address()]
@@ -290,10 +262,6 @@ local function update_help(detail)
     end
 
     local text = detail:get_field("_TextOptionDescription")
-
-    if row.extra then
-        update_warning(detail, display, row, text)
-    end
 
     -- Frames 6 and 7 extend the normal layout for four and five lines of help.
     local panel = detail:get_field("_PanelRgihtLayout")
@@ -310,23 +278,31 @@ local function update_help(detail)
     end
 end
 
-local locale_installed = false
+local hooked = {}
 
 -- getOptionValue runs for every option, including camera and input settings.
-function settings.apply_locale_effects()
-    if core.cfg.enabled and core.cfg.locale_effects and not locale_installed then
-        locale_installed = true
+function settings.apply_overrides()
+    local wanted = {
+        install_locale = core.cfg.locale_effects,
+        install_focus = core.cfg.focus_hold and core.cfg.focus_off,
+    }
 
-        core.guard("locale effects", function()
-            require("ascendance.settings_effects").install_locale()
-        end)
+    for name, on in pairs(wanted) do
+        if core.cfg.enabled and on and not hooked[name] then
+            hooked[name] = true
+            core.guard(name, require("ascendance.settings_effects")[name])
+        end
     end
 end
 
 local function override(row, enabled, batch)
     if row.override and core.cfg.enabled and core.cfg[row.override] ~= enabled then
+        if row.override == "focus_hold" and enabled then
+            core.cfg.focus_off = require("ascendance.settings_effects").focus_off()
+        end
+
         core.cfg[row.override] = enabled
-        settings.apply_locale_effects()
+        settings.apply_overrides()
 
         if not batch then
             core.save_config()
@@ -348,7 +324,7 @@ local function decide(detail, row, item)
             return index < 2
         end
 
-        return row.items[index + 1] and index ~= row.extra
+        return row.items[index + 1] ~= nil
     end
 
     if change(row, index) then
@@ -394,7 +370,7 @@ function settings.install()
     for _, name in ipairs({
         "tab", "filter", "find", "refresh", "reset", "reset_tab", "reset_all", "count", "get", "put", "insert",
         "new_items", "add", "new_row", "setup", "id", "category", "length", "flags", "item_flags", "value",
-        "help", "set_option", "late", "active", "highlight", "decide", "index", "open", "close", "draw", "visible", "page", "color",
+        "set_option", "late", "decide", "index", "open", "close", "draw", "visible", "page", "color",
         "lines", "frame", "finish", "layout",
     }) do
 
@@ -405,7 +381,7 @@ function settings.install()
         require("ascendance.settings_effects").install(available)
     end)
 
-    settings.apply_locale_effects()
+    settings.apply_overrides()
 
     core.guard("settings controls", function()
         require("ascendance.settings_controls").install()
@@ -454,8 +430,8 @@ function settings.install()
         core.guard("settings defaults", reset_group, sdk.to_managed_object(args[2]), false)
     end)
 
-    sdk.hook(display:get_method(API.flags), function(args) mark_locked(args, false) end, lock_flags)
-    sdk.hook(display:get_method(API.item_flags), function(args) mark_locked(args, true) end, lock_flags)
+    sdk.hook(display:get_method(API.flags), mark_locked, lock_flags)
+    sdk.hook(display:get_method(API.item_flags), mark_locked, lock_flags)
 
     sdk.hook(display:get_method(API.value), function(args)
         local row = by_address[sdk.to_int64(args[2])]

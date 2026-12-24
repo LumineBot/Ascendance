@@ -2,6 +2,7 @@ local core = require("ascendance.core")
 local hud = require("ascendance.hud")
 local seikret = require("ascendance.data.seikret")
 local skill = require("ascendance.skill_notice")
+local texts = require("ascendance.data.settings").rows
 local spec = seikret.notice
 local notice = {}
 
@@ -85,14 +86,13 @@ local function weapon(hunter, info, sub)
     return item
 end
 
-local function chat(hunter)
+-- One of the beta's chat log texts. The base game has no log entry for them.
+function notice.chat(words, name)
     local manager = sdk.get_managed_singleton("app.ChatManager")
-    local item = manager and weapon(hunter)
-    if not item or not item.name then
+    if not manager then
         return
     end
 
-    local words = require("ascendance.data.settings").rows[461].chat
     local guid = ValueType.new(sdk.find_type_definition("System.Guid"))
 
     for i, word in ipairs(words) do
@@ -101,7 +101,7 @@ local function chat(hunter)
 
     local text = message:call(nil, guid)
     if text then
-        local line = text:gsub("{0}", function() return item.name end)
+        local line = text:gsub("{0}", function() return name end)
         manager:call(API.log, line)
     end
 end
@@ -121,7 +121,12 @@ function notice.swapped(hunter)
     reserve = not reserve
     local mode = core.cfg.weapon_switch_notice
     if mode == 1 then
-        chat(hunter)
+        local item = weapon(hunter)
+
+        if item and item.name then
+            notice.chat(texts[461].chat, item.name)
+        end
+
         return
     end
 

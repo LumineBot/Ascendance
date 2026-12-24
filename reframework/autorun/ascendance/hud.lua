@@ -332,7 +332,6 @@ end
 local params, sent, panel_cache
 local gauge, timer -- displayed values, they move toward the real ones
 local mode, stock, opener, smooth
-local window, state, drawn -- the root window, the gauge's WAIT, OPEN, VISIBLE or CLOSE, whether its object is drawn
 local sized -- the size option last applied
 local seen -- the guide row the gauge compared last
 
@@ -342,7 +341,7 @@ local function reset()
     gauge = { value = 0, from = 0, target = 0, time = 0 }
     timer = { value = 0, from = 0, target = 0, time = 0 }
     mode, stock, opener, smooth = nil, nil, nil, 0.1
-    window, state, drawn, sized = nil, "WAIT", true, nil
+    hud.window, hud.state, hud.drawn, sized = nil, "WAIT", true, nil
     seen = nil
 end
 
@@ -491,14 +490,15 @@ end
 
 -- A fade is over once the root window's state has played to its finish frame, where the engine calls the window's
 -- StateFinished (beta 0x5363640) and GUIBase's handler sets the trigger (beta 0x1b40b60, base 0x59529c0).
-local function faded(name)
+local function faded(window, name)
     return window:call(API.play_state) ~= name or window:call(API.frame) >= window:call(API.finish)
 end
 
 -- GUIBase.updateState (beta 0x56db800, base game 0x5951a30) updates through the first closing frame.
 -- Wait for the fade-out before reopening.
-local function show(on)
-    local was = state
+-- `screen` has the window, whether its object is drawn, and the state: WAIT, OPEN, VISIBLE or CLOSE.
+function hud.fade(screen, on)
+    local window, state = screen.window, screen.state
     local readable = window and API.common_state and API.play_state and API.frame and API.finish
 
     if not readable then
@@ -506,9 +506,9 @@ local function show(on)
     elseif state == "WAIT" and on then
         window:call(API.common_state, FADE_IN)
         state = "OPEN"
-    elseif state == "OPEN" and faded("FADE_IN") then
+    elseif state == "OPEN" and faded(window, "FADE_IN") then
         state = "VISIBLE"
-    elseif state == "CLOSE" and faded("FADE_OUT") then
+    elseif state == "CLOSE" and faded(window, "FADE_OUT") then
         state = "WAIT"
     end
 
@@ -517,22 +517,32 @@ local function show(on)
         state = "CLOSE"
     end
 
-    -- onHudVisible forgets the guide row (beta 0xafc9c10), so a Boost Action that still shows flashes again
-    if state == "VISIBLE" and was ~= "VISIBLE" then
-        seen = nil
+    local draw = state ~= "WAIT"
+    if draw ~= screen.drawn then
+        screen.object:call(API.draw, draw)
+        screen.drawn = draw
     end
 
-    local draw = state ~= "WAIT"
-    if draw ~= drawn then
-        hud.object:call(API.draw, draw)
-        drawn = draw
-    end
+    local was = screen.state
+    screen.state = state
 
     if not readable then
         return on
     end
 
     return was == "VISIBLE"
+end
+
+local function show(on)
+    local was = hud.state
+    local updates = hud.fade(hud, on)
+
+    -- onHudVisible forgets the guide row (beta 0xafc9c10), so a Boost Action that still shows flashes again
+    if hud.state == "VISIBLE" and was ~= "VISIBLE" then
+        seen = nil
+    end
+
+    return updates
 end
 
 function hud.hide()
@@ -742,20 +752,26 @@ local GAUGES = {
     },
 }
 
-local function change_gauge(screen, entry, simple)
+-- Quest Timer Placement moves the first and last gauge (requestTimerStateChange, beta 0x8e15a10 and 0x9d2d1e0).
+local LAYOUTS = {
+    { key = "health_stamina_display", panel = "PNL_EXP_ChangeGauge", state = "State_EXPGauge" },
+    { key = "quest_timer", panel = "PNL_EXP_PosTimer", state = "State_EXPTimer" },
+}
+
+local function change_gauge(screen, entry, layout, on)
     local root = screen and screen:call(API.valid_screen) and screen:get_field("_Root")
-    local panel = root and find(root, "PNL_paramSetters/PNL_EXP_ChangeGauge")
-    if not panel or panel:call(API.play_state) ~= (simple and "DEFAULT" or "SELECT") then
+    local panel = root and find(root, "PNL_paramSetters/" .. layout.panel)
+    if not panel or panel:call(API.play_state) ~= (on and "DEFAULT" or "SELECT") then
         return
     end
 
     local gui = screen:get_field("_GUI")
-    local display = gui and gui:call(API.find, "State_EXPGauge")
+    local display = gui and gui:call(API.find, layout.state)
     if not display or not display:call(API.is_valid) then
         return
     end
 
-    display:call(API.set_state, simple and "SELECT" or "DEFAULT")
+    display:call(API.set_state, on and "SELECT" or "DEFAULT")
 
     for _, name in ipairs(entry.values) do
         local param = gui:call(API.find, name)
@@ -765,21 +781,30 @@ local function change_gauge(screen, entry, simple)
     end
 end
 
-local gauge_display
-
-function hud.health_stamina(value)
-    if gauge_display == value or not API.get_gui then
-        return
-    end
-
+local function screens()
     local manager = sdk.get_managed_singleton("app.GUIManager")
-    if manager and manager:get_field("_AllGUI") then
-        for _, entry in ipairs(GAUGES) do
-            local screen = entry.id and manager:call(API.get_gui, entry.id)
-            core.guard("gauge display", change_gauge, screen, entry, value == 1)
-        end
+    return manager and manager:get_field("_AllGUI") and manager
+end
 
-        gauge_display = value
+function hud.screen(id)
+    local manager = screens()
+    local screen = manager and manager:call(API.get_gui, id)
+    return screen and screen:call(API.valid_screen) and screen or nil
+end
+
+function hud.gauge_layouts(cfg)
+    for _, layout in ipairs(LAYOUTS) do
+        local value = cfg[layout.key] or 0
+        local manager = layout.value ~= value and screens()
+
+        if manager then
+            for _, entry in ipairs(GAUGES) do
+                local screen = entry.id and manager:call(API.get_gui, entry.id)
+                core.guard("gauge display", change_gauge, screen, entry, layout, value == 1)
+            end
+
+            layout.value = value
+        end
     end
 end
 
@@ -842,9 +867,9 @@ function hud.install()
                 screen = args[2]
             end, function(retval)
 
-                if core.cfg.enabled then
-                    local simple = core.cfg.health_stamina_display == 1
-                    core.guard("gauge display", change_gauge, sdk.to_managed_object(screen), entry, simple)
+                for _, layout in ipairs(core.cfg.enabled and LAYOUTS or {}) do
+                    core.guard("gauge display", change_gauge, sdk.to_managed_object(screen), entry, layout,
+                        core.cfg[layout.key] == 1)
                 end
 
                 return retval
@@ -901,7 +926,7 @@ function hud.update(dt, p)
         end
 
         hud.ready = true
-        window = GUIDE.child and find(hud.gui:call(API.view), "RootWindow")
+        hud.window = GUIDE.child and find(hud.gui:call(API.view), "RootWindow")
         local time = variable("Time_Gauge")
         if time then
             smooth = math.max(time:call(API.get_float), 0.001)

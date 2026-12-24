@@ -7,6 +7,7 @@ local sound = require("ascendance.sound")
 local guide = require("ascendance.guide")
 local combo = require("ascendance.combo")
 local kit = require("ascendance.kit")
+local focus = require("ascendance.focus")
 local loading = require("ascendance.loading")
 local training = require("ascendance.training")
 local hints = require("ascendance.hints")
@@ -17,7 +18,10 @@ local counter = require("ascendance.counter")
 local departure = require("ascendance.departure")
 local camp_map = require("ascendance.camp_map")
 local locale_map = require("ascendance.locale_map")
+local quest_timer = require("ascendance.quest_timer")
+local scenes = require("ascendance.recurring_scenes")
 local seikret = require("ascendance.seikret")
+local supplies = require("ascendance.seikret_supplies")
 local flight = require("ascendance.seikret_air")
 local wp00 = require("ascendance.wp00")
 local wp01 = require("ascendance.wp01")
@@ -57,7 +61,11 @@ boost.setup(weapons[1].rules) -- gauge levels and shared rules are the same for 
 core.guard("install", boost.install, function(p) return weapon_of(p) ~= nil end)
 
 core.guard("install", kit.install)
+core.guard("install", focus.install)
+core.guard("quest timer", quest_timer.install)
+core.guard("recurring cutscenes", scenes.install)
 core.guard("Seikret", seikret.install)
+core.guard("Seikret supplies", supplies.install)
 core.guard("Seikret flight", flight.install)
 
 for _, weapon in ipairs(weapons) do
@@ -140,6 +148,7 @@ end
 kit.run = function()
     if pending and core.player then
         core.guard("Seikret input", seikret.input, core.player)
+        core.guard("Seikret supplies", supplies.input, core.player)
     end
 
     decide()
@@ -174,11 +183,14 @@ local function remove()
     local p = core.player
     core.guard("Seikret flight reset", flight.reset, p)
     core.guard("Seikret reset", seikret.reset, p)
+    supplies.reset()
     core.guard("play guide controls", guide.restore_controls)
     take(nil)
     core.guard("key delays", kit.restore_lags)
     core.guard("bracer", bracer.destroy, p and p.hunter)
-    core.guard("health and stamina", hud.health_stamina, 0)
+    core.guard("health and stamina", hud.gauge_layouts, {})
+    core.guard("quest timer", quest_timer.reset)
+    core.guard("recurring cutscenes", scenes.reset)
     clear_display()
     core.player, pending = nil, nil
 end
@@ -193,6 +205,7 @@ local function update()
     if not weapon then -- no hunter, or a weapon that is not supported yet
         core.guard("Seikret flight reset", flight.reset, p)
         core.guard("Seikret reset", seikret.reset, p)
+        supplies.reset()
         core.guard("key delays", kit.restore_lags)
 
         if p then
@@ -229,7 +242,7 @@ re.on_pre_application_entry("UpdateBehavior", function()
         return
     end
 
-    core.guard("health and stamina", hud.health_stamina, core.cfg.health_stamina_display)
+    core.guard("health and stamina", hud.gauge_layouts, core.cfg)
     core.guard("update", update)
 end)
 
@@ -244,6 +257,10 @@ re.on_pre_application_entry("LateUpdateBehavior", function()
     end
 
     core.guard("hints", hints.update)
+
+    if core.cfg.enabled then
+        core.guard("quest timer", quest_timer.update, core.delta_time())
+    end
 
     if not weapon then
         return
@@ -389,6 +406,10 @@ re.on_draw_ui(function()
         choice("Floating Text", "floating_text_size", "Small", "Default", "Large", "Hidden")
         choice("Boost Gauge Display", "hud_display", "Fixed", "Dynamic")
         choice("Health & Stamina Gauge Display", "health_stamina_display", "Type 1", "Type 2")
+        choice("Quest Timer Placement", "quest_timer", "Next to Objectives", "Next to Health Gauge")
+        choice("Next Targeted Monster", "camera_retarget", "Type 1", "Type 2")
+        choice("Seikret Supply Settings", "seikret_supply", "Type 1", "Type 2")
+        choice("Auto-skip Recurring Cutscenes", "skip_scenes", "On", "Off")
         choice("Evasion Input Settings for Weapons", "evade_input", "Type 1", "Type 2")
         choice("Seikret Auto-glide", "seikret_auto_glide", "On", "Off")
         choice("Terrain-based Auto-glide", "terrain_auto_glide", "On", "Off")
@@ -426,7 +447,7 @@ re.on_draw_ui(function()
     end
 
     if changed then
-        settings.apply_locale_effects()
+        settings.apply_overrides()
         core.save_config()
     end
 

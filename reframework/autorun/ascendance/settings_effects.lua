@@ -71,6 +71,8 @@ local function hide_pendant(charm)
 end
 
 local SKILL_EFFECT = core.enum("app.Option.ID", "SKILL_EFFECT")
+local CAMERA_LOCK = core.enum("app.Option.ID", "CAMERA_LOCK_ON")
+local option = sdk.find_type_definition("app.OptionUtil"):get_method(API.option)
 local visibility
 
 local function effect_option(method, args)
@@ -118,7 +120,7 @@ function effects.install_locale()
     effect_hook("app.cOtomoConditionEffectController", API.otomo)
     effect_hook("app.cOtomoConditionEffectController", API.otomo_hidden)
 
-    sdk.hook(sdk.find_type_definition("app.OptionUtil"):get_method(API.option), function(args)
+    sdk.hook(option, function(args)
         if visibility and sdk.to_int64(args[2]) & 0xFFFFFFFF == SKILL_EFFECT then
             thread.get_hook_storage().value = visibility
         end
@@ -126,6 +128,22 @@ function effects.install_locale()
 
         local value = visibility and thread.get_hook_storage().value
         return value and sdk.to_ptr(value) or ret
+    end)
+end
+
+function effects.focus_off()
+    return option:call(nil, CAMERA_LOCK) ~= 0
+end
+
+-- Type 3 over a disabled Focus Camera: the base game reads it as Type 1, its saved value stays.
+function effects.install_focus()
+    sdk.hook(option, function(args)
+        if core.cfg.enabled and core.cfg.focus_hold and sdk.to_int64(args[2]) & 0xFFFFFFFF == CAMERA_LOCK then
+            thread.get_hook_storage().focus = true
+        end
+    end, function(ret)
+
+        return thread.get_hook_storage().focus and sdk.to_ptr(0) or ret
     end)
 end
 

@@ -7,6 +7,7 @@ local sound = require("ascendance.sound")
 local common = require("ascendance.data.common")
 local slider_delays = require("ascendance.data.settings").delays
 local controls = require("ascendance.settings_controls")
+local focus = require("ascendance.focus")
 
 -- current: the parts of the weapon in hand (kit.new), actions: how many actions the hunter has started, run: what is to
 -- run once this frame's commands are known
@@ -2428,7 +2429,7 @@ end
 -- updateCameraLock (beta 0x691df0) toggles on release unless CAMERA_LOCK_RELEASE or an event intervened.
 -- The operator applies it two updates later (0x55c210). Quest preview gates long holds (0x33c8c2).
 local lock = { input = false, disabled = false, due = nil }
-local lock_operator, kept_target
+local lock_operator, lock_camera, kept_target
 
 function kit.key_down(p, index)
     local manager = sdk.get_managed_singleton("app.GameInputManager")
@@ -2444,13 +2445,18 @@ function kit.key_down(p, index)
     return nil, merged
 end
 
-function kit.lock_on(operator, p)
+function kit.lock_on(operator, camera, p)
+    core.guard("quest targets", focus.update, camera)
+
     if lock.due then
         lock.due = lock.due - 1
 
         if lock.due == 0 then
             lock.due = nil
-            operator:set_field("_CommandTarget", true)
+
+            if not focus.tap(camera, p) then
+                operator:set_field("_CommandTarget", true)
+            end
         end
     end
 
@@ -2469,6 +2475,7 @@ function kit.lock_on(operator, p)
 
     if not held then
         lock.disabled = false
+        focus.up()
 
         if release then
             lock.input, lock.disabled = false, true
@@ -2484,6 +2491,10 @@ function kit.lock_on(operator, p)
             lock.input, lock.disabled = false, true
         else
             lock.input = true
+
+            if focus.held(camera) then
+                lock.input, lock.disabled = false, true
+            end
         end
     end
 end
@@ -2834,6 +2845,7 @@ function kit.install()
                     local camera = controller and controller:get_field("<CameraController>k__BackingField")
                     local operator = camera and camera:get_type_definition():is_a("app.PlayerCameraController")
                         and camera:get_field("_CommandOperator")
+                    lock_camera = camera
                     lock_operator = operator and operator:get_type_definition():is_a("app.cPlayerCameraCommandOperator")
                         and operator or nil
                     kept_target = lock_operator and lock_operator:get_field("_CommandTarget") == true
@@ -2844,11 +2856,13 @@ function kit.install()
             if lock_operator and core.player then
                 core.guard("lock-on", function()
                     lock_operator:set_field("_CommandTarget", kept_target) -- drops the base game's toggle on the press
-                    kit.lock_on(lock_operator, core.player)
+                    kit.lock_on(lock_operator, lock_camera, core.player)
                 end)
+            else
+                focus.reset()
             end
 
-            lock_operator = nil
+            lock_operator, lock_camera = nil, nil
             return retval
         end)
     end
