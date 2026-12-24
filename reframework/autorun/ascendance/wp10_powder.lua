@@ -453,6 +453,7 @@ local function reached(cloud)
 end
 
 -- The dust timer expires at 0xc8270b. FadeRate reads the shell timer paused at 0x607cef8.
+-- cEffectItem.update (base game 0x99bdde0) ends a loop that was not requested again this frame.
 function powder.update()
     for id, cloud in pairs(clouds) do
         if not cloud.expired then
@@ -462,6 +463,8 @@ function powder.update()
             elseif shell.timing(cloud.shell) >= param.DustLifeSec then
                 end_loop(cloud)
                 cloud.expired = true
+            elseif cloud.tier then
+                cloud.loop = extra(cloud.shell, cloud.tier, true)
             end
         end
     end
