@@ -395,12 +395,6 @@ re.on_draw_ui(function()
 
     option("Enabled", "enabled")
 
-    if not core.guard("Go offline", disconnect.draw) then
-        imgui.text("Go offline is unavailable in this game build")
-    end
-
-    number("Boost Bracer level", "bracer_level", 1, #boost.rules.levels)
-
     if imgui.tree_node("Game Settings") then
         choice("Boost Gauge", "hud_size", "Small", "Default", "Large", "Hidden")
         choice("Floating Text", "floating_text_size", "Small", "Default", "Large", "Hidden")
@@ -443,6 +437,15 @@ re.on_draw_ui(function()
         keyboard_key("Keyboard, second key: Boost on", "key_boost_toggle_2")
         keyboard_key("Keyboard: Boost Action", "key_boost_action")
         keyboard_key("Keyboard, second key: Boost Action", "key_boost_action_2")
+        imgui.tree_pop()
+    end
+
+    if imgui.tree_node("Debug") then
+        if not core.guard("Go offline", disconnect.draw) then
+            imgui.text("Go offline is unavailable in this game build")
+        end
+
+        number("Boost Bracer level", "bracer_level", 1, #boost.rules.levels)
         imgui.tree_pop()
     end
 
