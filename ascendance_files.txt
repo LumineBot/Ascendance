@@ -341,6 +341,7 @@
   natives/STM/Ascendance/Player/Wp13/actionguidedata_wp13.user.3
   natives/STM/Ascendance/Player/Wp13/wp13_ascendance.motbank.4
   natives/STM/Ascendance/Player/actionguidedatacommon.user.3
+  natives/STM/Ascendance/Porter/PQSScoringData_CameraOutWarp.user.3
   natives/STM/Ascendance/Porter/plmovebank_ptrideglidedash.user.3
   natives/STM/Ascendance/Porter/pt00EX_Base.motbank.4
   natives/STM/Ascendance/Porter/pt00EX_Base.motlist.992
@@ -2422,6 +2423,7 @@
   reframework/autorun/ascendance/seikret_air_motion.lua
   reframework/autorun/ascendance/seikret_input.lua
   reframework/autorun/ascendance/seikret_motion.lua
+  reframework/autorun/ascendance/seikret_moves.lua
   reframework/autorun/ascendance/seikret_notice.lua
   reframework/autorun/ascendance/seikret_supplies.lua
   reframework/autorun/ascendance/seikret_terrain.lua

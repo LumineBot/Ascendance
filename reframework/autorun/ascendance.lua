@@ -23,6 +23,7 @@ local scenes = require("ascendance.recurring_scenes")
 local seikret = require("ascendance.seikret")
 local supplies = require("ascendance.seikret_supplies")
 local flight = require("ascendance.seikret_air")
+local moves = require("ascendance.seikret_moves")
 local wp00 = require("ascendance.wp00")
 local wp01 = require("ascendance.wp01")
 local wp02 = require("ascendance.wp02")
@@ -67,6 +68,7 @@ core.guard("recurring cutscenes", scenes.install)
 core.guard("Seikret", seikret.install)
 core.guard("Seikret supplies", supplies.install)
 core.guard("Seikret flight", flight.install)
+core.guard("Seikret moves", moves.install)
 
 for _, weapon in ipairs(weapons) do
     core.guard("install", weapon.install)
@@ -182,6 +184,7 @@ end
 local function remove()
     local p = core.player
     core.guard("Seikret flight reset", flight.reset, p)
+    core.guard("Seikret moves reset", moves.reset)
     core.guard("Seikret reset", seikret.reset, p)
     supplies.reset()
     core.guard("play guide controls", guide.restore_controls)
@@ -446,6 +449,7 @@ re.on_draw_ui(function()
         end
 
         number("Boost Bracer level", "bracer_level", 1, #boost.rules.levels)
+        option("Disable Seikret flap cooldown", "flap_no_cooldown")
         imgui.tree_pop()
     end
 

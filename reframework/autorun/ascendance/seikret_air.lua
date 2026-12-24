@@ -46,6 +46,7 @@ local CANCEL = core.enum("app.PorterDef.COMMUNICATOR_COMMAND", "CANCEL")
 local START = core.enum("app.PorterCommonAction.cGlide.PHASE", "FALL_START")
 local OPENING = core.enum("app.PorterCommonAction.cGlide.PHASE", "FALL_START2")
 local LOOP = core.enum("app.PorterCommonAction.cGlide.PHASE", "FALL_LOOP")
+local FLAP_PEAK = 86 -- the frame of the flap motion at its greatest height
 local active, cooldown
 
 local function gliding(index)
@@ -228,6 +229,14 @@ function flight.input(p)
     end
 end
 
+local function can_flap(s, id, frame)
+    if core.cfg.flap_no_cooldown then
+        return id ~= 20 or frame >= FLAP_PEAK
+    end
+
+    return id ~= 20 and (not cooldown or cooldown.porter ~= s.porter:get_address())
+end
+
 local function glide_update(s, p, action)
     s.wind_dt = nil
 
@@ -277,7 +286,7 @@ local function glide_update(s, p, action)
         return
     end
 
-    local launch = s.launch
+    local launch, flapped = s.launch, false
     s.launch = nil
 
     if s.sky and wind.glide(s, p, window, frame, ended, play, locked) then
@@ -286,9 +295,8 @@ local function glide_update(s, p, action)
 
     if launch and not id and index ~= 39 then
         play(s, p, index == 37 and 4 or 3)
-    elseif s.jump and id ~= 20 and (not cooldown or cooldown.porter ~= s.porter:get_address())
-        and (id ~= 110 or cancel) then
-        play(s, p, 20)
+    elseif s.jump and can_flap(s, id, frame) and (id ~= 110 or cancel) then
+        flapped = play(s, p, 20)
     elseif window.turn and frame >= window.turn then
         local dir, right = input.reverse(s)
         if dir then
@@ -297,7 +305,7 @@ local function glide_update(s, p, action)
         end
     end
 
-    if s.id == id then
+    if s.id == id and not flapped then
         if dash(id) then
             if not s.accelerate and window.release and frame >= window.release then
                 play(s, p, 2)

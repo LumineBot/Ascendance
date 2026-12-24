@@ -1,7 +1,7 @@
 local core = require("ascendance.core")
 local data = require("ascendance.data.seikret").air.wind
 local input = require("ascendance.seikret_input")
-local wind = {}
+local wind = { sealed = {} }
 
 local API = core.api {
     scene = { "via.SceneManager", "get_CurrentScene()" },
@@ -520,6 +520,7 @@ end
 function wind.glide(s, p, window, frame, ended, play, locked)
     local pos = core.position(s.porter)
     local zone = current(s, pos)
+    wind.sealed[s.porter:get_address()] = zone and zone.row._IsProhibitFall
     local dt = s.action:call(API.seconds)
     s.contact = zone
 
@@ -587,6 +588,7 @@ end
 function wind.clear(s)
     leave(s)
     s.wind_dt, s.lift, s.inertia = nil, nil, nil
+    wind.sealed[s.porter:get_address()] = nil
 end
 
 function wind.suppress_root(s)

@@ -38,6 +38,7 @@ local DEFAULTS = {
     hint_stocks_shown = 0,
     hint_boosted_shown = 0,
     bracer_level = 1, -- the beta reads this from the equipped bracer
+    flap_no_cooldown = false,
     pad_boost_toggle = 4096 + 8192, -- L3 + R3, as in the beta
     pad_boost_action = 1024 + 16 + 128, -- R1 + △ + ○
     -- names of ace.ACE_MKB_KEY.INDEX, each with a second key

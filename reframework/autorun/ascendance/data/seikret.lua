@@ -241,6 +241,140 @@ return {
     path = "Ascendance/Porter/pt00EX_Base.motbank",
     motion = 150,
   },
+  moves = {
+    drift = {
+      angle = 35.0,
+      curve = {
+        {0.0, 2.3},
+        {0.699707, 1.7},
+        {2.695312, 1.7},
+        {3.199219, 1.0},
+      },
+      gravity = 8.0,
+      effect = 1.0,
+      window = {
+        [0] = {
+          [126] = {0.0, 191.0},
+          [127] = {0.0, 146.0},
+        },
+        [1] = {
+          [126] = {0.0, 191.0},
+          [127] = {0.0, 146.0},
+        },
+      },
+    },
+    fall = {
+      [16] = 60.0,
+      [17] = 60.0,
+      [18] = 60.0,
+      [40] = 60.0,
+    },
+    flinch = 2.0,
+    radius = {
+      WallRun = 6.0,
+      Glide = 8.0,
+    },
+    links = 7,
+    call = {
+      distance = 42.0,
+      behind = 3.0,
+      owner = 5.0,
+      loop = 2.0,
+      away = 15.0,
+      wait = 0.3,
+      spots = "Ascendance/Porter/PQSScoringData_CameraOutWarp.user",
+    },
+    bonfire = {
+      _AvoidRadius = 8.0,
+      _AvoidRadiusCheckOffset = 3.0,
+    },
+    combat = {
+      spot = {
+        _AreaPointWaitPointForCombatRadiusMax = 20.0,
+        _AreaPointWaitPointForCombatForPlayerRadiusMax = 30.0,
+        _AreaPointWaitPointForCombatSearchRadius = 30.0,
+        _AreaPointWaitPointForCombatLeaveLength = 25.0,
+      },
+      areas = {
+        ST101 = {2, 4, 9},
+        ST102 = {1, 2, 7},
+        ST104 = {1, 18},
+        ST503 = {1},
+      },
+      area = {
+        _AreaPointWaitPointForCombatRadiusMax = 10.0,
+        _AreaPointWaitPointForCombatForPlayerRadiusMax = 30.0,
+        _AreaPointWaitPointForCombatSearchRadius = 30.0,
+        _AreaPointWaitPointForCombatLeaveLength = 20.0,
+      },
+      enemies = {
+        EM0078_00_0 = {
+          _AreaPointWaitPointForCombatRadiusMax = 40.0,
+          _AreaPointWaitPointForCombatForPlayerRadiusMax = 60.0,
+          _AreaPointWaitPointForCombatSearchRadius = 60.0,
+          _AreaPointWaitPointForCombatLeaveLength = 50.0,
+        },
+        EM0165_00_0 = {
+          _AreaPointWaitPointForCombatRadiusMax = 10.0,
+          _AreaPointWaitPointForCombatForPlayerRadiusMax = 30.0,
+          _AreaPointWaitPointForCombatSearchRadius = 30.0,
+          _AreaPointWaitPointForCombatLeaveLength = 20.0,
+        },
+      },
+      distance = {
+        _SearchDistances = 25.0,
+        _SearchDistancesRateWhenEnemyCount3Over = 1.0,
+      },
+      camp = {
+        {
+          id = 0,
+          value = {
+            _SearchDistances = 25.0,
+            _SearchDistancesRateWhenEnemyCount3Over = 1.0,
+          },
+        },
+      },
+    },
+    follow = 5,
+    check = {
+      [0] = {
+        [104] = {50.0, 135.0},
+      },
+      [1] = {
+        [104] = {50.0, 135.0},
+      },
+      [2] = {
+        [490] = {55.0, 86.0},
+      },
+      [3] = {
+        [490] = {55.0, 86.0},
+      },
+    },
+    speed = {
+      [0] = {
+        [104] = 25.203,
+      },
+      [1] = {
+        [104] = 25.203,
+      },
+      [2] = {
+        [490] = 41.502,
+      },
+      [3] = {
+        [490] = 41.502,
+      },
+      [7] = {
+        [71] = 0.42,
+        [76] = 0.42,
+        [150] = 7.689,
+        [155] = 7.689,
+        [160] = 4.929,
+        [170] = 7.689,
+        [175] = 7.689,
+        [180] = 4.929,
+      },
+    },
+  },
   air = {
     stick = 0.5,
     yaw = 100.0,
