@@ -78,15 +78,15 @@ local function action(row, data)
 end
 
 local function rows(kind, data, write, original)
-    local values = assert(sdk.create_managed_array(kind, #data), kind .. "[]")
+    local values = core.new_array(kind, #data)
 
     for i, entry in ipairs(data) do
         if type(entry) == "number" then
-            values[i - 1] = assert(original:get_element(entry))
+            values:call("Set", i - 1, assert(original:get_element(entry)))
         else
             local row = assert(sdk.create_instance(kind, true), kind)
             write(row, entry, original)
-            values[i - 1] = row
+            values:call("Set", i - 1, row)
         end
     end
 

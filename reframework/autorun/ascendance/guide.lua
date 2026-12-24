@@ -104,7 +104,7 @@ function guide.bind_keys()
     local functions = inputs and inputs:get_field("_UserMkbPlayerGameKeyDefData")
     local rows = functions and KEYS.rows and KEYS.keys and functions:call(KEYS.rows)
     local setting = inputs and KEYS.all and KEYS.all_keys and inputs:get_field("_Setting")
-    local all = setting and setting:call(KEYS.all):call(KEYS.all_keys)
+    local all = setting and core.array(setting:call(KEYS.all):call(KEYS.all_keys))
 
     if not rows or not all or rows:call("get_Count") <= core.KEY_ROW.toggle then
         return
@@ -438,6 +438,7 @@ local function number(x)
 end
 
 local function same_keys(keys, wanted, invalid)
+    keys = core.array(keys)
     if not keys then
         return false
     end
@@ -459,7 +460,7 @@ end
 
 -- Two rows can differ only in how the button is pressed (mashed or once).
 local function same_press(view, input)
-    local types = input and view:get_field("PadKeyInputTypes")
+    local types = input and core.array(view:get_field("PadKeyInputTypes"))
     return not types or types:get_size() == 0 or number(types:get_element(0)) == input
 end
 
@@ -501,7 +502,7 @@ end
 -- param is an app.ACTION_GUIDE_PL_PARAM, its rows are app.ACTION_GUIDE_VIEW_PARAM
 local function hide(param, weapon, rules)
     local rows = param and rules.conditional[param:get_field("ActionGuideID")]
-    local views = rows and param:get_field("TransitionActionParams")
+    local views = rows and core.array(param:get_field("TransitionActionParams"))
     local hidden, shown = {}, {}
 
     for i = 0, views and views:get_size() - 1 or -1 do
@@ -534,11 +535,11 @@ end
 -- Boost on there, which no base game function stands for.
 local function toggle_keys(param)
     local views = param and common.toggle_rows[param:get_field("ActionGuideID")]
-        and param:get_field("TransitionActionParams")
+        and core.array(param:get_field("TransitionActionParams"))
 
     for i = 0, views and views:get_size() - 1 or -1 do
         local view = views:get_element(i)
-        local keys = view and view:get_field("ActionGuideID") == common.toggle and view:get_field("MkbKeys")
+        local keys = view and view:get_field("ActionGuideID") == common.toggle and core.array(view:get_field("MkbKeys"))
 
         for k = 0, keys and keys:get_size() - 1 or -1 do
             keys:write_dword(ARRAY_DATA + 4 * k, k == 0 and core.KEY_ROW.toggle or 0xFFFFFFFF)
@@ -548,7 +549,7 @@ end
 
 local function adjust_rows(controller, p, rules, param, program)
     local adjusted = false
-    local views = param and param:get_field("TransitionActionParams")
+    local views = param and core.array(param:get_field("TransitionActionParams"))
     for i = 0, views and views:get_size() - 1 or -1 do
         local view = views:get_element(i)
         if not view then
@@ -578,7 +579,7 @@ end
 
 -- Older installations can still override the base game's guide tables.
 local function hide_added(param, added)
-    local views = param and param:get_field("ActionGuideID") ~= -1 and param:get_field("TransitionActionParams")
+    local views = param and param:get_field("ActionGuideID") ~= -1 and core.array(param:get_field("TransitionActionParams"))
     for i = 0, views and views:get_size() - 1 or -1 do
         local view = views:get_element(i)
         local id = view and view:get_field("ActionGuideID")
@@ -695,22 +696,26 @@ function guide.install(weapon_of, weapons, flight)
     end
 
     if API.view and shapes then
-        -- Unchanged bowgun rows get rebuilt from raw slots (0x72f77e5, 0x877efbe), bypassing the filtered program.
+        -- Unchanged bowgun rows get rebuilt from raw slots (0x72f77e5), bypassing the filtered program.
         local preserve
 
-        local function refresh()
-            local p = core.cfg.enabled and core.player
-            if p and preserve and p.weapon == preserve then
-                return sdk.PreHookResult.SKIP_ORIGINAL
-            end
-        end
-
         if API.training_refresh then
-            sdk.hook(sdk.find_type_definition("app.GUI600100"):get_method(API.training_refresh), refresh)
+            sdk.hook(sdk.find_type_definition("app.GUI600100"):get_method(API.training_refresh), function()
+                local p = core.cfg.enabled and core.player
+                if p and preserve and p.weapon == preserve then
+                    return sdk.PreHookResult.SKIP_ORIGINAL
+                end
+            end)
         end
 
+        -- 0x877efbe does the same for the Long Sword and the bowguns, so a hidden row shifts the names. Nothing is
+        -- lost without it: checkChangePattern (0x52ff110) compares the names and redraws the lines that changed.
         if API.hud_refresh then
-            sdk.hook(sdk.find_type_definition("app.GUI020014"):get_method(API.hud_refresh), refresh)
+            sdk.hook(sdk.find_type_definition("app.GUI020014"):get_method(API.hud_refresh), function()
+                if core.cfg.enabled and core.player then
+                    return sdk.PreHookResult.SKIP_ORIGINAL
+                end
+            end)
         end
 
         hook(API.view, function(object, p, weapon)
@@ -814,7 +819,7 @@ local function bind_media(page, entries, field, data_get, row_set, page_set, tab
     local manager = sdk.get_managed_singleton("app.VariousDataManager")
     local settings = manager and manager:call(PLAY.settings)
     local data = settings and settings:call(data_get)
-    local list = data and data:get_type_definition():is_a(table_type) and data:get_field("_DataList")
+    local list = data and data:get_type_definition():is_a(table_type) and core.array(data:get_field("_DataList"))
     local row = list and entry.index < list:get_size() and list:get_element(entry.index)
     local id = row and row:get_field("_IDSerializable")
     if id and id:get_type_definition():is_a(id_type) and number(id:get_field("_Value")) == fixed then
@@ -835,7 +840,7 @@ function guide.weapon_pages(play)
             return
         end
 
-        local values = tutorial:call(PLAY.entries)
+        local values = core.array(tutorial:call(PLAY.entries))
         for i = 0, values and values:get_size() - 1 or -1 do
             local page = values:get_element(i)
             bind_media(page, play.gauges, "_IconPicture", PLAY.gauges, PLAY.gauge_id, PLAY.set_gauge,
@@ -894,7 +899,7 @@ function guide.label_tabs(tabs)
 
     sdk.hook(list:get_method(API.play_guide_tab), function()
         core.guard("play guide", function()
-            local guids = labels:get_data(nil)
+            local guids = core.array(labels:get_data(nil))
 
             for _, tab in ipairs(tabs) do
                 if guids and tab.index < guids:get_size() then

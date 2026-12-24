@@ -205,7 +205,7 @@ function motions.set_sub(p, sub, bank, motion, o)
     local c = o.connect or {}
 
     local made, info, custom = pcall(function()
-        local linked = sdk.create_managed_array("System.UInt32", 1):add_ref()
+        local linked = core.new_array("System.UInt32", 1):add_ref()
         linked:write_dword(0x20, id) -- its only element
         local info = sdk.create_instance("app.mcSubMotionWatcher.cRegisterInfo"):add_ref()
         local group = NO_GROUP

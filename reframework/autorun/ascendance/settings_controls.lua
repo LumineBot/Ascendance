@@ -176,8 +176,8 @@ local function center(pattern)
     local first = points:get_element(0)
     if first then
         local copy = sdk.create_instance("app.cCameraTargetAttachParam.cPattern", true):add_ref()
-        local single = sdk.create_managed_array("app.cCameraTargetAttachParam.cPoint", 1)
-        single[0] = first
+        local single = core.new_array("app.cCameraTargetAttachParam.cPoint", 1)
+        single:call("Set", 0, first)
         copy:set_field("_Points", single)
         targeting.pattern = copy
         return sdk.to_ptr(copy:get_address())

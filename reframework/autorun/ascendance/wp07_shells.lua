@@ -125,7 +125,7 @@ end
 
 local function save_layer(p)
     local layers = p.hunter:call(API.weapon):call(API.support):get_field("_LayerInfo")
-    saved_layer = saved_layer or sdk.create_managed_array("app.Weapon.cWeaponMotionSupporter.LayerInfo", 1):add_ref()
+    saved_layer = saved_layer or core.new_array("app.Weapon.cWeaponMotionSupporter.LayerInfo", 1):add_ref()
     copy:call(nil, layers, saved_layer, 1)
     return layers
 end

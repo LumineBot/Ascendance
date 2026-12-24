@@ -340,13 +340,13 @@ local function attach_component(p, s, class)
         added:call(API.buried_awake)
     end
 
-    local next_list = sdk.create_managed_array("app.cCharacterActionComponentBase", size + 1):add_ref()
+    local next_list = core.new_array("app.cCharacterActionComponentBase", size + 1):add_ref()
 
     for i = 0, size - 1 do
-        next_list[i] = list:get_element(i)
+        next_list:call("Set", i, list:get_element(i))
     end
 
-    next_list[size] = added
+    next_list:call("Set", size, added)
     added:release()
     s.component_list = next_list
     weapon.replace(s, holder, "_DataArray", next_list)

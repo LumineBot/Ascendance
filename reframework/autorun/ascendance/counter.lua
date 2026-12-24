@@ -119,7 +119,7 @@ local function activate(parts)
     end
 
     local original = screen:call(API.get):add_ref()
-    local rows = sdk.create_managed_array("app.GUI050000.CategoryDispData", MAX):add_ref()
+    local rows = core.new_array("app.GUI050000.CategoryDispData", MAX):add_ref()
     local copy = sdk.find_type_definition("System.Array"):get_method(API.copy)
 
     for i, category in ipairs(mode.order) do

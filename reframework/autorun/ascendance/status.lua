@@ -31,8 +31,8 @@ local function bind(manager)
         manager = manager:add_ref(),
         active = active:add_ref(),
         bad = bad:add_ref(),
-        states = sdk.create_managed_array("app.StatusIconInfo.DispState", count):add_ref(),
-        flags = sdk.create_managed_array("System.Boolean", count):add_ref(),
+        states = core.new_array("app.StatusIconInfo.DispState", count):add_ref(),
+        flags = core.new_array("System.Boolean", count):add_ref(),
     }
 
     if view.states:read_dword(0x1c) ~= count or view.flags:read_dword(0x1c) ~= count then

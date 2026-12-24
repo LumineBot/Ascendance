@@ -33,7 +33,7 @@ local function select_rows(rules, data, values, boosted)
     end
 
     if not rules[#want] then
-        local rows = sdk.create_managed_array("ace.user_data.ExcelUserData.cData", #want):add_ref()
+        local rows = core.new_array("ace.user_data.ExcelUserData.cData", #want):add_ref()
         local offset = row:get_type_definition():get_field(NAME):get_offset_from_base()
 
         for i, entry in ipairs(want) do
@@ -45,7 +45,7 @@ local function select_rows(rules, data, values, boosted)
                 item:write_dword(offset + 4 * (k - 1), word)
             end
 
-            rows[i - 1] = item
+            rows:call("Set", i - 1, item)
             item:release()
         end
 

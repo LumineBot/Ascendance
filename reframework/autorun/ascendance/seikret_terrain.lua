@@ -125,7 +125,7 @@ local function auto(s, pos, sky)
     end
 
     local length = sky and data.auto.st106 or data.auto.length
-    local refs = sdk.create_managed_array("System.Object", 2):add_ref()
+    local refs = core.new_array("System.Object", 2):add_ref()
     local clear = core.guard("Seikret terrain", clear_below, voxels, refs, pos, length)
     refs:release()
     return clear and drop(s.porter, pos, length)

@@ -235,7 +235,7 @@ local function update(parts, index, item)
     show(panel, raw and "DEFAULT" or "DISABLE")
 
     if raw then
-        local params = sdk.create_managed_array("System.Int32", 2)
+        local params = core.new_array("System.Int32", 2)
         params[0], params[1] = raw, cap
         parts:call(API.screen):call(API.format, core.find_control(panel, "txt_lvNum_over"), title, nil, params)
     end

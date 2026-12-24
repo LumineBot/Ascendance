@@ -196,7 +196,7 @@ function power.sound(wp, p)
         return
     end
 
-    local ids = sdk.create_managed_array("System.UInt32", count)
+    local ids = core.new_array("System.UInt32", count)
     keys:call(API.copy, ids, 0)
     local trigger = wp.data.effects[b.effect or "POWER_GUARD_HIT_" .. b.level].sound
 

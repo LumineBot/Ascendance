@@ -205,7 +205,7 @@ local function start_hunter(scene, hunter)
 
     hunter:call(API.enter, spec.type)
     tent:call(API.scene, anchor)
-    local banks = sdk.create_managed_array("System.UInt32", 1)
+    local banks = core.new_array("System.UInt32", 1)
     banks:write_dword(0x20, static("app.HunterDef.cBankID", "Preparation"))
     hunter:call(API.load, preparation, banks)
     scene.loaded = true

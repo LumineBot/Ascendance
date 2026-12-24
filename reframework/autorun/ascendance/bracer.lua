@@ -570,8 +570,8 @@ local function rim_light(hunter)
     end
 
     if not bracer.group then
-        bracer.group = sdk.create_managed_array("via.GameObject", 1):add_ref()
-        bracer.group[0] = bracer.object
+        bracer.group = core.new_array("via.GameObject", 1):add_ref()
+        bracer.group:call("Set", 0, bracer.object)
     end
 
     if groups:call(API.set_emissive_part, bracer.group, ARROW) == true and API.set_emissive_value then

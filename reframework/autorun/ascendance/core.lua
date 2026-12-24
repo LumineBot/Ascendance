@@ -136,6 +136,22 @@ function core.enum(type_name, literal)
     return field and field:get_data(nil)
 end
 
+-- REFramework caches wrappers by address, so an array can come with the one of a freed object, without the array
+-- methods. release() makes it forget that wrapper and to_managed_object builds a new one.
+function core.array(object)
+    if not object or object.get_size then
+        return object
+    end
+
+    local address = object:get_address()
+    object:release()
+    return sdk.to_managed_object(address)
+end
+
+function core.new_array(element, count)
+    return core.array(assert(sdk.create_managed_array(element, count), element))
+end
+
 local API = core.api {
     master = { "app.PlayerManager", "getMasterPlayer()" },
     info_character = { "app.cPlayerManageInfo", "get_Character()" },

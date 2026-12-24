@@ -292,7 +292,7 @@ local function resize_box(ui)
 
     -- GUIPartsItemBox.onOpenBefore binds one grid part per cell.
     local total = spec.cols * spec.rows
-    local cells = sdk.create_managed_array("app.cGUIItemGridParts", total):add_ref()
+    local cells = core.new_array("app.cGUIItemGridParts", total):add_ref()
     local size = dims(spec.cols, spec.rows)
     ui.box_input:call(API.size_box, ui.box_grid, size, size, true)
     local actual = ui.box_grid:call(API.buttons)
