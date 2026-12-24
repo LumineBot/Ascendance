@@ -25,7 +25,8 @@ local API = core.api {
     update = { "app.PlayerCommonSubAction.cPorterRideItemReplenish", "doUpdate()" },
     supplies = { "app.FacilityManager", "get_SupplyItems()" },
     lists = { "app.FacilitySupplyItems", "get_SuppliedLists()" },
-    clone = { "app.FacilitySupplyItems", "cloneSuppliedLists(System.Collections.Generic.List`1<app.cSupplyInfo>[])" },
+    -- REFramework cannot match a signature with an array of a generic type.
+    clone = { "app.FacilitySupplyItems", "cloneSuppliedLists" },
     count = { "System.Collections.Generic.List`1<app.cSupplyInfo>", "get_Count()" },
     item = { "System.Collections.Generic.List`1<app.cSupplyInfo>", "get_Item(System.Int32)" },
     move = { "app.GUI030210PartsBox", "moveItemAll()" },
