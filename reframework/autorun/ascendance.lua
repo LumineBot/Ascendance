@@ -464,3 +464,8 @@ end)
 re.on_config_save(core.save_config)
 
 re.on_script_reset(remove)
+
+-- The game destroys its scenes from this entry on, so no cleanup can succeed any more.
+re.on_pre_application_entry("TerminateScene", function()
+    core.closing = true
+end)

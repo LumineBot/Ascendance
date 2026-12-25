@@ -78,7 +78,7 @@ local reported = {}
 
 function core.fail(where, err)
     local text = where .. ": " .. tostring(err)
-    if reported[text] then
+    if core.closing or reported[text] then
         return
     end
 
