@@ -18000,6 +18000,21 @@
   natives/STM/streaming/sound/wwise/st106_envposition.spck.1.x64
   natives/STM/streaming/sound/wwise/st517_envbase.spck.1.x64
 * natives/STM/system/collision/definition/common.cdef.7
+  pak_mods/Ascendance_Eyrie_00.sub_000.pak
+  pak_mods/Ascendance_Eyrie_01.sub_000.pak
+  pak_mods/Ascendance_Eyrie_02.sub_000.pak
+  pak_mods/Ascendance_Eyrie_03.sub_000.pak
+  pak_mods/Ascendance_Eyrie_04.sub_000.pak
+  pak_mods/Ascendance_Eyrie_05.sub_000.pak
+  pak_mods/Ascendance_Eyrie_06.sub_000.pak
+  pak_mods/Ascendance_Eyrie_07.sub_000.pak
+  pak_mods/Ascendance_Eyrie_08.sub_000.pak
+  pak_mods/Ascendance_Eyrie_09.sub_000.pak
+  pak_mods/Ascendance_Eyrie_10.sub_000.pak
+  pak_mods/Ascendance_Eyrie_11.sub_000.pak
+  pak_mods/Ascendance_Eyrie_12.sub_000.pak
+  pak_mods/Ascendance_Eyrie_13.sub_000.pak
+  pak_mods/Ascendance_Eyrie_14.sub_000.pak
   reframework/autorun/ascendance.lua
   reframework/autorun/ascendance/boost.lua
   reframework/autorun/ascendance/bowgun_custom.lua
