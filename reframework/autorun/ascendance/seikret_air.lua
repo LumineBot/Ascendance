@@ -16,6 +16,8 @@ local API = core.api {
     context = { "app.mcPorterCommunicator", "get_Context()" },
     command = { "app.mcPorterCommunicator", "isContainsCommand(app.PorterDef.COMMUNICATOR_COMMAND)" },
     owner = { "app.cPorterContext", "get_IsRideOwnerPlayerUserControl()" },
+    rider = { "app.cPorterContext", "get_RideOwner()" },
+    porter_context = { "app.PorterCharacter", "get_Context()" },
     mounted = { "app.cPorterContext", "get_IsRiding()" },
     move = { "app.cPorterContext", "get_MoveInfo()" },
     info = { "app.cPorterContext", "get_CommInfo()" },
@@ -37,6 +39,7 @@ local API = core.api {
     enter_fall = { "app.PorterCommonAction.cToLanding", "doEnter()" },
     next = { "ace.cActionController", "get_NextActionID()" },
     attr = { "app.PorterCharacter", "isOnActionAttrBit(app.PorterDef.ACTION_ATTR_BIT)" },
+    valid = { "via.Component", "get_Valid()" },
 }
 
 local TOP = core.enum("app.PorterDef.SPEED_LV", "TOP")
@@ -48,6 +51,7 @@ local OPENING = core.enum("app.PorterCommonAction.cGlide.PHASE", "FALL_START2")
 local LOOP = core.enum("app.PorterCommonAction.cGlide.PHASE", "FALL_LOOP")
 local FLAP_PEAK = 86 -- the frame of the flap motion at its greatest height
 local active, cooldown
+local companions, updates = {}, 0
 
 local function gliding(index)
     return index == 37 or index == 38 or index == 39
@@ -130,7 +134,7 @@ local function clear(s, p, resume, landing)
     s.action, s.toggled, s.accelerate, s.jump, s.launch = nil, nil, nil, nil, nil
 end
 
-function flight.reset(p)
+local function release(p)
     local s = active
     active, cooldown = nil, nil
 
@@ -144,6 +148,18 @@ function flight.reset(p)
     elseif s then
         motion.stop(s)
     end
+end
+
+function flight.reset(p)
+    release(p)
+
+    for _, s in pairs(companions) do
+        if s.porter:call(API.valid) then
+            core.guard("Seikret companion reset", clear, s, s.p, true)
+        end
+    end
+
+    companions = {}
 end
 
 local function mount(p)
@@ -168,10 +184,85 @@ local function mount(p)
     end
 end
 
+-- judgeUpwardAirStreamGlideStart and judgeAirStreamGlide run for every local Seikret, ridden or not (0x5481af0).
+local function companion(porter)
+    local ctx = porter:call(API.master) and porter:call(API.porter_context)
+    local mounted = ctx and ctx:call(API.mounted)
+    if not ctx or mounted and ctx:call(API.owner) then
+        return
+    end
+
+    local hunter = mounted and ctx:call(API.rider) or nil
+    local body = hunter and hunter:call(core.API.motion_component)
+
+    return {
+        companion = true,
+        started = updates,
+        porter = porter,
+        context = ctx,
+        move = ctx:call(API.move),
+        hunter = hunter,
+        comm = hunter and hunter:call(API.comm),
+        p = { hunter = hunter, motion = body, layer = body and body:call(core.API.layer, 0) },
+    }
+end
+
+-- ponytail: the ground start is polled every eighth update, poll each one if a Seikret runs past a current.
+local function scout(pointer)
+    if updates % 8 ~= 0 or not core.cfg.enabled or not wind.active() then
+        return
+    end
+
+    local porter = sdk.to_managed_object(pointer)
+    local category, index = core.live_action(porter)
+    if category ~= 0 or gliding(index) then
+        return
+    end
+
+    local s = index ~= 40 and not data.auto.frame[index] and companion(porter)
+    if s then
+        wind.ground(s, index)
+    end
+
+    companions[porter:get_address()] = s and s.lift and s or nil
+end
+
+local function find(key, address)
+    if active and active[key] and active[key]:get_address() == address then
+        return active
+    end
+
+    for _, s in pairs(companions) do
+        if s[key] and s[key]:get_address() == address then
+            return s
+        end
+    end
+end
+
+local function follow(s)
+    if not s.porter:call(API.valid) then
+        return
+    end
+
+    if not s.action then
+        return updates - s.started < 60
+    end
+
+    local category, index = core.live_action(s.porter)
+    if category == 0 and gliding(index) then
+        motion.sync(s, s.p, wind.upward(s) and "up" or nil)
+        return true
+    end
+
+    clear(s, s.p, false)
+end
+
 function flight.input(p)
     if p.paused then
         return
     end
+
+    updates = updates + 1
 
     if cooldown then
         cooldown.time = cooldown.time - (p.seconds or p.clock)
@@ -183,7 +274,15 @@ function flight.input(p)
     local s = mount(p)
     if s ~= active then
         local timer = cooldown
-        flight.reset(p)
+        release(p)
+
+        local key = s and s.porter:get_address()
+        local previous = companions[key]
+        if previous then
+            companions[key] = nil
+            clear(previous, previous.p, true)
+        end
+
         cooldown, active = timer, s
     end
 
@@ -293,6 +392,14 @@ local function glide_update(s, p, action)
         return
     end
 
+    if s.companion then
+        if ended then
+            play(s, p, nil)
+        end
+
+        return
+    end
+
     if launch and not id and index ~= 39 then
         play(s, p, index == 37 and 4 or 3)
     elseif s.jump and can_flap(s, id, frame) and (id ~= 110 or cancel) then
@@ -327,8 +434,18 @@ local function glide_update(s, p, action)
 end
 
 function flight.late(p)
+    if p.paused then
+        return
+    end
+
+    for key, s in pairs(companions) do
+        if not core.guard("Seikret companion", follow, s) then
+            companions[key] = nil
+        end
+    end
+
     local s = active
-    if not s or p.paused then
+    if not s then
         return
     end
 
@@ -388,6 +505,26 @@ local function local_action(args)
     end
 end
 
+local function companion_action(args)
+    local flying = wind.active()
+    if not core.cfg.enabled or not flying and not next(companions) then
+        return
+    end
+
+    local action = sdk.to_managed_object(args[2])
+    local porter = action and action:call(API.chara)
+    if not porter then
+        return
+    end
+
+    local key = porter:get_address()
+    local s = companions[key] or flying and companion(porter)
+    if s then
+        companions[key] = s
+        return s, s.p, action
+    end
+end
+
 function flight.install()
     local function hook(owner, method, fn)
         core.shared_pre(owner, method, function(args)
@@ -400,6 +537,10 @@ function flight.install()
 
     local function update(args)
         local s, p, action = local_action(args)
+        if not s then
+            s, p, action = companion_action(args)
+        end
+
         if s then
             glide_update(s, p, action)
 
@@ -415,12 +556,14 @@ function flight.install()
     end, function(ret)
 
         local s = thread.get_hook_storage().glide
-        if s and s == active and s.action then
+        if s and (s == active or s.companion) and s.action then
             if s.flow or s.id == 55 then
                 core.guard("Seikret current", wind.after_glide, s)
             end
 
-            core.guard("Seikret camera", motion.camera, s)
+            if s == active then
+                core.guard("Seikret camera", motion.camera, s)
+            end
         end
 
         return ret
@@ -436,11 +579,18 @@ function flight.install()
         end
     end)
 
+    core.shared_pre("app.cPorterMainActionBase", API.exit, function(args)
+        local s = find("action", sdk.to_int64(args[2]))
+        if s and s.companion then
+            companions[s.porter:get_address()] = nil
+            clear(s, s.p, false)
+        end
+    end)
+
     -- cGlideTurn180 and cAirStreamGlideTurnBase both gate steering on _CancelEnable (0x6094b30).
     core.shared_pre("app.PorterCommonAction.cDirectionTurnBase", API.steer, function(args)
-        local s = active
-        if s and s.action and s.id and s.id >= 100 and sdk.to_int64(args[2]) == s.action:get_address()
-            and not s.porter:call(API.basic):get_field("_CancelEnable") then
+        local s = find("action", sdk.to_int64(args[2]))
+        if s and s.id and s.id >= 100 and not s.porter:call(API.basic):get_field("_CancelEnable") then
             return sdk.PreHookResult.SKIP_ORIGINAL
         end
     end)
@@ -460,8 +610,8 @@ function flight.install()
         return active
     end
 
-    wind.install(state)
-    motion.install(state)
+    wind.install(find, scout)
+    motion.install(find)
     wall.install(state)
 end
 

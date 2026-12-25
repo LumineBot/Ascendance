@@ -53,8 +53,8 @@ local function provider()
         return
     end
 
-    local map = package.loaded["ascendance.skybound"]
-    local config = package.loaded["ascendance.data.skybound"]
+    local map = package.loaded["ascendance.eyrie"]
+    local config = package.loaded["ascendance.eyrie.data.eyrie"]
     if type(map) == "table" and type(config) == "table" and type(config.wind) == "table"
         and type(map.active) == "function" and type(map.busy) == "function" and map.active() and not map.busy() then
         return config.wind
@@ -164,8 +164,12 @@ local function current(s, pos)
 end
 
 local function auto(s)
+    if core.cfg.seikret_auto_glide == 0 or not s.comm then
+        return true
+    end
+
     local controller = s.comm:call(API.controller)
-    return core.cfg.seikret_auto_glide == 0 or controller and controller:call(API.mode) == AUTO
+    return controller and controller:call(API.mode) == AUTO
 end
 
 function wind.fall(s, pos)
@@ -313,7 +317,12 @@ end
 local function steer(s, p, flow, dt)
     local zone = flow.zone
     local row = zone.row
-    local magnitude, dir, enabled = input.movement(p)
+    local magnitude, dir, enabled
+
+    if not s.companion then
+        magnitude, dir, enabled = input.movement(p)
+    end
+
     local moving = not row._IsProhibitsMoveAndRotation and magnitude and magnitude >= data.stick
     local angle = moving and dir and math.abs(input.yaw(zone.facing, dir))
     local reverse = row._IsPossibleReverseGlide and enabled and angle and angle >= data.reverse
@@ -617,8 +626,11 @@ local function apply(s, p)
     local dt = s.wind_dt
     s.wind_dt = nil
 
-    if not dt or not s.action or not core.cfg.enabled or not p or p.paused or not core.same(p.hunter, s.hunter)
-        or not wind.active() then
+    if not dt or not s.action or not core.cfg.enabled or not wind.active() then
+        return
+    end
+
+    if not s.companion and (not p or p.paused or not core.same(p.hunter, s.hunter)) then
         return
     end
 
@@ -628,16 +640,18 @@ local function apply(s, p)
     transform:call(API.position, pos + delta)
 end
 
-function wind.install(active)
+function wind.install(find, scout)
     sdk.hook(sdk.find_type_definition("app.PorterCharacter"):get_method(API.applied), function(args)
-        local s = active()
-        if s and s.wind_dt and sdk.to_int64(args[2]) == s.porter:get_address() then
+        local s = find("porter", sdk.to_int64(args[2]))
+        if s and s.wind_dt then
             thread.get_hook_storage().wind = s
+        elseif not s or s.companion and not s.action then
+            core.guard("Seikret updraft start", scout, args[2])
         end
     end, function(ret)
 
         local s = thread.get_hook_storage().wind
-        if s and s == active() then
+        if s and s == find("porter", s.porter:get_address()) then
             core.guard("Seikret current", apply, s, core.player)
         end
 

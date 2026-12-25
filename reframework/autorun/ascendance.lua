@@ -483,3 +483,21 @@ re.on_script_reset(remove)
 re.on_pre_application_entry("TerminateScene", function()
     core.closing = true
 end)
+
+-- Skybound Eyrie is optional: the main mod also runs without its files.
+local has_eyrie, eyrie = pcall(require, "ascendance.eyrie")
+
+if has_eyrie then
+    core.guard("Eyrie install", eyrie.install)
+
+    core.guard("Eyrie title", function()
+        local title = require("ascendance.eyrie.stage.title")
+        title.install()
+
+        re.on_application_entry("LateUpdateBehavior", function()
+            core.guard("Eyrie title", title.update)
+        end)
+    end)
+elseif not tostring(eyrie):find("module 'ascendance.eyrie' not found", 1, true) then
+    core.fail("Eyrie", eyrie)
+end

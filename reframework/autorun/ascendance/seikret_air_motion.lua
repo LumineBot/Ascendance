@@ -184,7 +184,7 @@ end
 
 -- cPorterRidingBase.playMotionCore (0x4444e0) plays the second stance on layer 1.
 local function rider(s, p, sync)
-    if not glide_action(p.hunter) then
+    if not p.hunter or not glide_action(p.hunter) then
         return
     end
 
@@ -263,7 +263,7 @@ end
 function motion.play(s, p, id, right, opening)
     if id then
         if not core.attach_bank(s.component, seikret.porter.path, true)
-            or not core.attach_bank(p.motion, data.rider.path, true) then
+            or p.motion and not core.attach_bank(p.motion, data.rider.path, true) then
             return false
         end
 
@@ -306,7 +306,7 @@ function motion.sync(s, p, kind)
 
     if s.id or s.mount or s.rider then
         lean(s, "mount", s.porter, s.layer)
-        local rein = lean(s, "rider", p.hunter, p.layer)
+        local rein = p.hunter and lean(s, "rider", p.hunter, p.layer)
         if s.id and rein then
             s.rein = s.porter:call(API.rein)
             s.attach = s.attach or upward_grip()
@@ -336,11 +336,10 @@ function motion.stop(s)
     effect(s, nil)
 end
 
-function motion.install(active)
+function motion.install(find)
     local parts = sdk.find_type_definition("app.PorterCommonSubAction.c2WayPartsLayerMotionPlay")
     sdk.hook(parts:get_method(API.parts), function(args)
-        local s = active()
-        if s and s.flap and sdk.to_int64(args[2]) == s.flap:get_address() and sdk.to_int64(args[3]) == 0 then
+        if sdk.to_int64(args[3]) == 0 and find("flap", sdk.to_int64(args[2])) then
             thread.get_hook_storage().dash_flap = true
         end
     end, function(ret)
@@ -349,10 +348,8 @@ function motion.install(active)
     end)
 
     sdk.hook(sdk.find_type_definition("app.mcPorterRein"):get_method(API.attach), function(args)
-        local s = active()
-        if s and s.rein and s.attach and sdk.to_int64(args[2]) == s.rein:get_address() then
-            thread.get_hook_storage().upward_grip = s.attach
-        end
+        local s = find("rein", sdk.to_int64(args[2]))
+        thread.get_hook_storage().upward_grip = s and s.attach
     end, function(ret)
 
         local grip = thread.get_hook_storage().upward_grip

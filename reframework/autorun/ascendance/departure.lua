@@ -20,6 +20,7 @@ local API = core.api {
     kind = { "app.cStartPointInfo", "get_Type()" },
     base_camp = { "app.GimmickUtil", "isBaseCampFastTravelGimmick(app.GimmickDef.ID)" },
     temporary = { "app.GimmickUtil", "isTemporarilyCampFastTravelGimmick(app.GimmickDef.ID)" },
+    gimmick = { "app.GimmickDef", "Data(app.GimmickDef.ID)" },
     map_icon = { "app.IconUtil", "setIcon(via.gui.Control, app.IconDef.CATEGORY, System.Int32, app.ColorPreset.TYPE, app.IconDef.OBJECT_TYPE, System.Single)" },
     group = { "via.gui.FluentItemsControlLink", "get_SelectedFicIndex()" },
     select_group = { "via.gui.FluentItemsControlLink", "set_SelectedFicIndex(System.Int32)" },
@@ -86,7 +87,9 @@ local function map_icon(point)
         end
 
         if util:get_method(API.temporary):call(nil, id) then
-            return 30
+            -- Eyrie gives its camp the base camp's map icon.
+            local row = sdk.find_type_definition("app.GimmickDef"):get_method(API.gimmick):call(nil, id)
+            return row and row:get_field("_MapIconType") == 1 and 0 or 30
         end
     end
 end
