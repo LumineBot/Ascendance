@@ -1,0 +1,648 @@
+{
+  "_ArenaDataList": null,
+  "_BossZakoDataList": {
+    "_MainTargetDataList": [
+      {
+        "_EmID": 29221,
+        "_InitPos": "(248.380661,-108.769234,-115.315903)",
+        "_SetAreaNo": 3,
+        "_OptionTag": {
+          "Value": 0
+        },
+        "_RoleID": "BOSS",
+        "_LegendaryID": "NONE",
+        "_GroupID": 0,
+        "_DifficultyRankId": {
+          "Name": "",
+          "Value": "668ec1ba-9598-4267-94df-5328a3196970"
+        },
+        "_DifficultyAdjustRange": 0,
+        "_IsUseRandomSize": false,
+        "_FixedSize": 122,
+        "_RandomSizeTblId": {
+          "Name": "",
+          "Value": "00000000-0000-0000-0000-000000000000"
+        },
+        "_RouteID": {
+          "Name": "",
+          "_Value": "c8aa5482-497e-5470-8c69-12b0ce7a849c"
+        },
+        "_LayoutKeepID": -1,
+        "_EventTargetID": "INVALID",
+        "_StoryTargetID": 101,
+        "_AreaNo": 255,
+        "_AdvancedSettings": {
+          "_IsDeepSleepCreate": false
+        }
+      }
+    ],
+    "_SubBossLayoutID": {
+      "_ID": "d6983c52-a572-5a26-abae-05c1f7aa30f0",
+      "_Resource": null
+    },
+    "_ZakoLayoutID": {
+      "_ID": "00000000-0000-0000-0000-000000000000",
+      "_Resource": null
+    },
+    "_AnimalLayoutID": {
+      "_ID": "00000000-0000-0000-0000-000000000000",
+      "_Resource": null
+    },
+    "_ZakoLayoutTag": {
+      "_FieldID": {
+        "_Name": "ST405",
+        "_Value": 13836
+      },
+      "_Value": 32,
+      "_IsIntentionallyBlank": false
+    },
+    "_FieldID": {
+      "_Name": "ST405",
+      "_Value": 13836
+    }
+  },
+  "_DataList": {
+    "_Index": 0,
+    "_MissionId": {
+      "_Name": "MISSION_4_19",
+      "_Value": 19912
+    },
+    "_Version": 0,
+    "_QuestType": 0,
+    "_QuestAttribute": 0,
+    "_QuestLv": 12,
+    "_ClearCondition": {
+      "_TargetType": 1,
+      "_TargetInfoArray": [
+        {
+          "_RoleID": "BOSS",
+          "_LegendaryID": "NONE",
+          "_EmTargetID": 101,
+          "_ConditionalMoveData": {
+            "_IsUse": false,
+            "_RevertOnCompleted": false,
+            "_StartAfterFirstCondition": false,
+            "_DestArray": []
+          },
+          "_TargetIDValue": 29221,
+          "_TargetValue": 1,
+          "_ShowTargetGuide": true
+        }
+      ]
+    },
+    "_IconType": {
+      "_Name": "DEFAULT",
+      "_Value": 1927315328
+    },
+    "_OrderCondition": {
+      "_MaxPlayerNum": 4,
+      "_OrderHR": 1,
+      "_OrderMR": 0,
+      "_PremiseMission": {
+        "_Name": "INVALID",
+        "_Value": 0
+      }
+    },
+    "_TimeLimit": 30,
+    "_QuestLife": 3,
+    "_RemMoney": 0,
+    "_HRPoint": 0,
+    "_AddPoint": 0,
+    "_IsSettingSupply": true,
+    "_SupplyID": {
+      "_Name": "INVALID",
+      "_Value": 1966686080
+    },
+    "_EnableGuestNpc": false,
+    "_PartnerNpc": {
+      "_Name": "INVALID",
+      "_Value": 4
+    },
+    "_Stage": {
+      "_Name": "ST405",
+      "_Value": 13836
+    },
+    "_IsOverrideArenaFenceParam": false,
+    "_ArenaFenceStatus": "OPEN",
+    "_ArenaFenceInitWaitTime": 60,
+    "_ArenaFenceCloseTime": 60,
+    "_ArenaFenceReuseableTime": 120,
+    "_IsOverrideArenaPillarParam": false,
+    "_ArenaPillarStatus": "USE",
+    "_BattleBGM": 0,
+    "_ClearBGM": 0,
+    "_ExOverrideID": 0,
+    "_BossRushParams": [],
+    "_SubBossInfoArray": [
+      {
+        "_RoleID": "NORMAL",
+        "_LegendaryID": "NONE",
+        "_EmTargetID": 0,
+        "_ConditionalMoveData": {
+          "_IsUse": false,
+          "_RevertOnCompleted": false,
+          "_StartAfterFirstCondition": false,
+          "_DestArray": []
+        },
+        "_EmID": 29221
+      },
+      {
+        "_RoleID": "NORMAL",
+        "_LegendaryID": "NONE",
+        "_EmTargetID": 1,
+        "_ConditionalMoveData": {
+          "_IsUse": false,
+          "_RevertOnCompleted": false,
+          "_StartAfterFirstCondition": false,
+          "_DestArray": []
+        },
+        "_EmID": 29221
+      },
+      {
+        "_RoleID": "NORMAL",
+        "_LegendaryID": "NONE",
+        "_EmTargetID": 2,
+        "_ConditionalMoveData": {
+          "_IsUse": false,
+          "_RevertOnCompleted": false,
+          "_StartAfterFirstCondition": false,
+          "_DestArray": []
+        },
+        "_EmID": -1363370496
+      }
+    ],
+    "_QuestMsg": {
+      "_TitleMsg": "2c367f0e-4086-41c7-a908-26c46cacb18d",
+      "_ClientNameMsg": "f07b7c8c-f854-4c0a-8891-53a469e037ec",
+      "_DetailMsg": "70b564a7-76f8-41ae-819d-0f4d7c34aab0",
+      "_ClearConditionMsg": {
+        "_IsAuto": true,
+        "_MsgID": "00000000-0000-0000-0000-000000000000"
+      },
+      "_OrderConditionMsg": {
+        "_IsAuto": true,
+        "_MsgIDs": [
+          "00000000-0000-0000-0000-000000000000",
+          "00000000-0000-0000-0000-000000000000"
+        ]
+      },
+      "_OrderConditionMsg_StProgress": "805d701f-1af4-4025-8c08-78ab94b01533",
+      "_OrderConditionMsg_Other": "655e62ab-756c-436b-9d11-b7fc028321f8",
+      "_FailConditionMsg": {
+        "_IsAuto": true,
+        "_MsgIDs": [
+          "00000000-0000-0000-0000-000000000000",
+          "00000000-0000-0000-0000-000000000000"
+        ]
+      },
+      "_FailConditionMsg_Other": "bffe6cbf-a91d-4f49-bbda-7e38b27d65e0"
+    }
+  },
+  "_IsRecommended": false,
+  "_MessageAssetList": [
+    {
+      "Language": 0,
+      "MessageData": [
+        {
+          "Name": "Mission810000_MR_100",
+          "Text": "<REF EnemyText_MR_EXTRA_NAME_EM0167_00_0>の狩猟"
+        },
+        {
+          "Name": "Mission810000_MR_101",
+          "Text": "<REF Mission_Quest4100>"
+        },
+        {
+          "Name": "Mission810000_MR_102",
+          "Text": "<REF Mission_Quest5200>"
+        },
+        {
+          "Name": "Mission810000_MR_122",
+          "Text": ""
+        },
+        {
+          "Name": "Mission810000_MR_132",
+          "Text": ""
+        }
+      ]
+    },
+    {
+      "Language": 1,
+      "MessageData": [
+        {
+          "Name": "Mission810000_MR_100",
+          "Text": "Hunt the <REF EnemyText_MR_EXTRA_NAME_EM0167_00_0>"
+        },
+        {
+          "Name": "Mission810000_MR_101",
+          "Text": "<REF Mission_Quest4100>"
+        },
+        {
+          "Name": "Mission810000_MR_102",
+          "Text": "<REF Mission_Quest5200>"
+        },
+        {
+          "Name": "Mission810000_MR_122",
+          "Text": ""
+        },
+        {
+          "Name": "Mission810000_MR_132",
+          "Text": ""
+        }
+      ]
+    },
+    {
+      "Language": 2,
+      "MessageData": [
+        {
+          "Name": "Mission810000_MR_100",
+          "Text": "Chasser : <REF EnemyText_MR_EXTRA_NAME_EM0167_00_0>"
+        },
+        {
+          "Name": "Mission810000_MR_101",
+          "Text": "<REF Mission_Quest4100>"
+        },
+        {
+          "Name": "Mission810000_MR_102",
+          "Text": "<REF Mission_Quest5200>"
+        },
+        {
+          "Name": "Mission810000_MR_122",
+          "Text": ""
+        },
+        {
+          "Name": "Mission810000_MR_132",
+          "Text": ""
+        }
+      ]
+    },
+    {
+      "Language": 3,
+      "MessageData": [
+        {
+          "Name": "Mission810000_MR_100",
+          "Text": "Caccia: <REF EnemyText_MR_EXTRA_NAME_EM0167_00_0>"
+        },
+        {
+          "Name": "Mission810000_MR_101",
+          "Text": "<REF Mission_Quest4100>"
+        },
+        {
+          "Name": "Mission810000_MR_102",
+          "Text": "<REF Mission_Quest5200>"
+        },
+        {
+          "Name": "Mission810000_MR_122",
+          "Text": ""
+        },
+        {
+          "Name": "Mission810000_MR_132",
+          "Text": ""
+        }
+      ]
+    },
+    {
+      "Language": 4,
+      "MessageData": [
+        {
+          "Name": "Mission810000_MR_100",
+          "Text": "Erjage: <REF EnemyText_MR_EXTRA_NAME_EM0167_00_0>."
+        },
+        {
+          "Name": "Mission810000_MR_101",
+          "Text": "<REF Mission_Quest4100>"
+        },
+        {
+          "Name": "Mission810000_MR_102",
+          "Text": "<REF Mission_Quest5200>"
+        },
+        {
+          "Name": "Mission810000_MR_122",
+          "Text": ""
+        },
+        {
+          "Name": "Mission810000_MR_132",
+          "Text": ""
+        }
+      ]
+    },
+    {
+      "Language": 5,
+      "MessageData": [
+        {
+          "Name": "Mission810000_MR_100",
+          "Text": "Caza al <REF EnemyText_MR_EXTRA_NAME_EM0167_00_0>"
+        },
+        {
+          "Name": "Mission810000_MR_101",
+          "Text": "<REF Mission_Quest4100>"
+        },
+        {
+          "Name": "Mission810000_MR_102",
+          "Text": "<REF Mission_Quest5200>"
+        },
+        {
+          "Name": "Mission810000_MR_122",
+          "Text": ""
+        },
+        {
+          "Name": "Mission810000_MR_132",
+          "Text": ""
+        }
+      ]
+    },
+    {
+      "Language": 6,
+      "MessageData": [
+        {
+          "Name": "Mission810000_MR_100",
+          "Text": "Победите вожака аракет"
+        },
+        {
+          "Name": "Mission810000_MR_101",
+          "Text": "<REF Mission_Quest4100>"
+        },
+        {
+          "Name": "Mission810000_MR_102",
+          "Text": "<REF Mission_Quest5200>"
+        },
+        {
+          "Name": "Mission810000_MR_122",
+          "Text": ""
+        },
+        {
+          "Name": "Mission810000_MR_132",
+          "Text": ""
+        }
+      ]
+    },
+    {
+      "Language": 7,
+      "MessageData": [
+        {
+          "Name": "Mission810000_MR_100",
+          "Text": "Upoluj: <REF EnemyText_MR_EXTRA_NAME_EM0167_00_0>"
+        },
+        {
+          "Name": "Mission810000_MR_101",
+          "Text": "<REF Mission_Quest4100>"
+        },
+        {
+          "Name": "Mission810000_MR_102",
+          "Text": "<REF Mission_Quest5200>"
+        },
+        {
+          "Name": "Mission810000_MR_122",
+          "Text": ""
+        },
+        {
+          "Name": "Mission810000_MR_132",
+          "Text": ""
+        }
+      ]
+    },
+    {
+      "Language": 10,
+      "MessageData": [
+        {
+          "Name": "Mission810000_MR_100",
+          "Text": "Cace o <REF EnemyText_MR_EXTRA_NAME_EM0167_00_0>"
+        },
+        {
+          "Name": "Mission810000_MR_101",
+          "Text": "<REF Mission_Quest4100>"
+        },
+        {
+          "Name": "Mission810000_MR_102",
+          "Text": "<REF Mission_Quest5200>"
+        },
+        {
+          "Name": "Mission810000_MR_122",
+          "Text": ""
+        },
+        {
+          "Name": "Mission810000_MR_132",
+          "Text": ""
+        }
+      ]
+    },
+    {
+      "Language": 11,
+      "MessageData": [
+        {
+          "Name": "Mission810000_MR_100",
+          "Text": "<REF EnemyText_MR_EXTRA_NAME_EM0167_00_0> 사냥"
+        },
+        {
+          "Name": "Mission810000_MR_101",
+          "Text": "<REF Mission_Quest4100>"
+        },
+        {
+          "Name": "Mission810000_MR_102",
+          "Text": "<REF Mission_Quest5200>"
+        },
+        {
+          "Name": "Mission810000_MR_122",
+          "Text": ""
+        },
+        {
+          "Name": "Mission810000_MR_132",
+          "Text": ""
+        }
+      ]
+    },
+    {
+      "Language": 12,
+      "MessageData": [
+        {
+          "Name": "Mission810000_MR_100",
+          "Text": "狩獵<REF EnemyText_MR_EXTRA_NAME_EM0167_00_0>"
+        },
+        {
+          "Name": "Mission810000_MR_101",
+          "Text": "<REF Mission_Quest4100>"
+        },
+        {
+          "Name": "Mission810000_MR_102",
+          "Text": "<REF Mission_Quest5200>"
+        },
+        {
+          "Name": "Mission810000_MR_122",
+          "Text": ""
+        },
+        {
+          "Name": "Mission810000_MR_132",
+          "Text": ""
+        }
+      ]
+    },
+    {
+      "Language": 13,
+      "MessageData": [
+        {
+          "Name": "Mission810000_MR_100",
+          "Text": "狩猎<REF EnemyText_MR_EXTRA_NAME_EM0167_00_0>"
+        },
+        {
+          "Name": "Mission810000_MR_101",
+          "Text": "<REF Mission_Quest4100>"
+        },
+        {
+          "Name": "Mission810000_MR_102",
+          "Text": "<REF Mission_Quest5200>"
+        },
+        {
+          "Name": "Mission810000_MR_122",
+          "Text": ""
+        },
+        {
+          "Name": "Mission810000_MR_132",
+          "Text": ""
+        }
+      ]
+    },
+    {
+      "Language": 21,
+      "MessageData": [
+        {
+          "Name": "Mission810000_MR_100",
+          "Text": "صيد <REF EnemyText_MR_EXTRA_NAME_EM0167_00_0>"
+        },
+        {
+          "Name": "Mission810000_MR_101",
+          "Text": "<REF Mission_Quest4100>"
+        },
+        {
+          "Name": "Mission810000_MR_102",
+          "Text": "<REF Mission_Quest5200>"
+        },
+        {
+          "Name": "Mission810000_MR_122",
+          "Text": ""
+        },
+        {
+          "Name": "Mission810000_MR_132",
+          "Text": ""
+        }
+      ]
+    },
+    {
+      "Language": 26,
+      "MessageData": [
+        {
+          "Name": "Mission810000_MR_100",
+          "Text": "ล่า<REF EnemyText_MR_EXTRA_NAME_EM0167_00_0>"
+        },
+        {
+          "Name": "Mission810000_MR_101",
+          "Text": "<REF Mission_Quest4100>"
+        },
+        {
+          "Name": "Mission810000_MR_102",
+          "Text": "<REF Mission_Quest5200>"
+        },
+        {
+          "Name": "Mission810000_MR_122",
+          "Text": ""
+        },
+        {
+          "Name": "Mission810000_MR_132",
+          "Text": ""
+        }
+      ]
+    },
+    {
+      "Language": 32,
+      "MessageData": [
+        {
+          "Name": "Mission810000_MR_100",
+          "Text": "Caza a <REF EnemyText_MR_EXTRA_NAME_EM0167_00_0>"
+        },
+        {
+          "Name": "Mission810000_MR_101",
+          "Text": "<REF Mission_Quest4100>"
+        },
+        {
+          "Name": "Mission810000_MR_102",
+          "Text": "<REF Mission_Quest5200>"
+        },
+        {
+          "Name": "Mission810000_MR_122",
+          "Text": ""
+        },
+        {
+          "Name": "Mission810000_MR_132",
+          "Text": ""
+        }
+      ]
+    }
+  ],
+  "_StreamQuestData": {
+    "_IsFixWorldTime": false,
+    "_IsFixWorldTimeQuest": false,
+    "_IsSetWorldTime": false,
+    "_IsSetWorldTimeQuest": true,
+    "_IsStopTimeTiming": false,
+    "_IsStopTimeTimingQuest": false,
+    "_MissionTypeSerial": {
+      "_Name": "FREEQUEST",
+      "_Value": -1381773696
+    },
+    "_SetEnvironmentDataList": [
+      {
+        "_StageType": {
+          "_Name": "ST405",
+          "_Value": 13836
+        },
+        "_EnvType": {
+          "_Name": "FERTILITY",
+          "_Value": 1272023808
+        },
+        "_IsFixEnv": true,
+        "_IsTransitionEnv": false,
+        "_EnvTimeRate": 0,
+        "_StopTiming_EnvType": {
+          "_Name": "INVALID",
+          "_Value": 2110947200
+        },
+        "_ForcastDatas": []
+      }
+    ],
+    "_SetLGuideMsgData": {
+      "SetMsgID": "40e92074-8f01-499f-aa73-3e753e30ec4d",
+      "isGauge": false,
+      "gaugeSpritNum": 0,
+      "isCanSkip": false,
+      "IsSubOrder": false
+    },
+    "_SetMoonData": {
+      "_IsSetMoon": false,
+      "_MoonSetting": {
+        "_Name": "INVALID",
+        "_Value": -770399616
+      },
+      "_MoonOptionsVariationIndex": 0,
+      "_MoonTextureVariationIndex": 0
+    },
+    "_StopTimeTimingHour": 0,
+    "_StopTimeTimingHourQuest": 0,
+    "_StopTimeTimingMinute": 0,
+    "_StopTimeTimingMinuteQuest": 0,
+    "_WorldTimeHour": 0,
+    "_WorldTimeHourQuest": 8,
+    "_WorldTimeMinute": 0,
+    "_WorldTimeMinuteQuest": 0,
+    "_EmSetData": {
+      "_Stage": {
+        "_Name": "ST405",
+        "_Value": 13836
+      },
+      "_EmSet_AnimalTag": {
+        "_FieldID": {
+          "_Name": "ST405",
+          "_Value": 13836
+        },
+        "_Value": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,611 @@
+{
+  "_ArenaDataList": null,
+  "_BossZakoDataList": {
+    "_MainTargetDataList": [
+      {
+        "_EmID": 18117,
+        "_InitPos": "(0,0,0)",
+        "_SetAreaNo": 8,
+        "_OptionTag": {
+          "Value": 0
+        },
+        "_RoleID": "NORMAL",
+        "_LegendaryID": "NONE",
+        "_GroupID": 0,
+        "_DifficultyRankId": {
+          "Name": "",
+          "Value": "4937f962-fe53-47f3-84cd-5970eaa381c3"
+        },
+        "_DifficultyAdjustRange": 0,
+        "_IsUseRandomSize": false,
+        "_FixedSize": 100,
+        "_RandomSizeTblId": {
+          "Name": "",
+          "Value": "00000000-0000-0000-0000-000000000000"
+        },
+        "_RouteID": {
+          "Name": "",
+          "_Value": "5b8a8063-cb89-4010-9ef3-6576f2fd1c1c"
+        },
+        "_LayoutKeepID": -1,
+        "_EventTargetID": "INVALID",
+        "_StoryTargetID": 101,
+        "_AreaNo": 255,
+        "_AdvancedSettings": {
+          "_IsDeepSleepCreate": false
+        }
+      }
+    ],
+    "_SubBossLayoutID": {
+      "_ID": "507341d8-01a4-4136-a8f6-50bdf89e088c",
+      "_Resource": null
+    },
+    "_ZakoLayoutID": {
+      "_ID": "00000000-0000-0000-0000-000000000000",
+      "_Resource": null
+    },
+    "_AnimalLayoutID": {
+      "_ID": "00000000-0000-0000-0000-000000000000",
+      "_Resource": null
+    },
+    "_ZakoLayoutTag": {
+      "_FieldID": {
+        "_Name": "ST103",
+        "_Value": -1251081216
+      },
+      "_Value": 0,
+      "_IsIntentionallyBlank": false
+    },
+    "_FieldID": {
+      "_Name": "ST103",
+      "_Value": -1251081216
+    }
+  },
+  "_DataList": {
+    "_Index": 0,
+    "_MissionId": {
+      "_Name": "MISSION_5_29",
+      "_Value": 11670
+    },
+    "_Version": 0,
+    "_QuestType": 1,
+    "_QuestAttribute": 0,
+    "_QuestLv": 15,
+    "_ClearCondition": {
+      "_TargetType": 2,
+      "_TargetInfoArray": [
+        {
+          "_RoleID": "NORMAL",
+          "_LegendaryID": "NONE",
+          "_EmTargetID": 101,
+          "_ConditionalMoveData": {
+            "_IsUse": false,
+            "_RevertOnCompleted": false,
+            "_StartAfterFirstCondition": false,
+            "_DestArray": []
+          },
+          "_TargetIDValue": 18117,
+          "_TargetValue": 1,
+          "_ShowTargetGuide": true
+        }
+      ]
+    },
+    "_IconType": {
+      "_Name": "DEFAULT",
+      "_Value": 1927315328
+    },
+    "_OrderCondition": {
+      "_MaxPlayerNum": 4,
+      "_OrderHR": 1,
+      "_OrderMR": 0,
+      "_PremiseMission": {
+        "_Name": "INVALID",
+        "_Value": 0
+      }
+    },
+    "_TimeLimit": 30,
+    "_QuestLife": 3,
+    "_RemMoney": 0,
+    "_HRPoint": 0,
+    "_AddPoint": 0,
+    "_IsSettingSupply": true,
+    "_SupplyID": {
+      "_Name": "INVALID",
+      "_Value": 1966686080
+    },
+    "_EnableGuestNpc": false,
+    "_PartnerNpc": {
+      "_Name": "",
+      "_Value": -1
+    },
+    "_Stage": {
+      "_Name": "ST103",
+      "_Value": -1251081216
+    },
+    "_IsOverrideArenaFenceParam": false,
+    "_ArenaFenceStatus": "OPEN",
+    "_ArenaFenceInitWaitTime": 60,
+    "_ArenaFenceCloseTime": 60,
+    "_ArenaFenceReuseableTime": 120,
+    "_IsOverrideArenaPillarParam": false,
+    "_ArenaPillarStatus": "USE",
+    "_BattleBGM": 0,
+    "_ClearBGM": 0,
+    "_ExOverrideID": 0,
+    "_BossRushParams": [],
+    "_SubBossInfoArray": [],
+    "_QuestMsg": {
+      "_TitleMsg": "9a370676-2f30-41e6-8be3-030697c504f7",
+      "_ClientNameMsg": "a0a89983-0f74-4cb5-8d32-e79356774ba1",
+      "_DetailMsg": "e57178fc-d380-479d-93ae-459995db07f4",
+      "_ClearConditionMsg": {
+        "_IsAuto": true,
+        "_MsgID": "00000000-0000-0000-0000-000000000000"
+      },
+      "_OrderConditionMsg": {
+        "_IsAuto": true,
+        "_MsgIDs": [
+          "00000000-0000-0000-0000-000000000000",
+          "00000000-0000-0000-0000-000000000000"
+        ]
+      },
+      "_OrderConditionMsg_StProgress": "73f59c64-4850-48fc-8fae-c7d203934d6a",
+      "_OrderConditionMsg_Other": "8a2d90d5-92e2-427f-b30b-e962b6b94681",
+      "_FailConditionMsg": {
+        "_IsAuto": true,
+        "_MsgIDs": [
+          "00000000-0000-0000-0000-000000000000",
+          "00000000-0000-0000-0000-000000000000"
+        ]
+      },
+      "_FailConditionMsg_Other": "f8047bea-8154-4abe-9c46-52175648dcb4"
+    }
+  },
+  "_IsRecommended": false,
+  "_MessageAssetList": [
+    {
+      "Language": 0,
+      "MessageData": [
+        {
+          "Name": "Mission810001_MR_100",
+          "Text": "<REF EnemyText_MR_NAME_EM0027_00_0>の討伐"
+        },
+        {
+          "Name": "Mission810001_MR_101",
+          "Text": "<REF Mission_Quest4100>"
+        },
+        {
+          "Name": "Mission810001_MR_102",
+          "Text": "禁足地調査隊の隊員より、古龍の出現情報が共有されました。\r\n各調査隊員の皆様は依頼内容を確認の上、速やかに調査及び\r\n討伐へ向かってください。"
+        },
+        {
+          "Name": "Mission810001_MR_122",
+          "Text": ""
+        },
+        {
+          "Name": "Mission810001_MR_132",
+          "Text": ""
+        }
+      ]
+    },
+    {
+      "Language": 1,
+      "MessageData": [
+        {
+          "Name": "Mission810001_MR_100",
+          "Text": "Slay the <REF EnemyText_MR_NAME_EM0027_00_0>"
+        },
+        {
+          "Name": "Mission810001_MR_101",
+          "Text": "<REF Mission_Quest4100>"
+        },
+        {
+          "Name": "Mission810001_MR_102",
+          "Text": "An investigator surveying the Forbidden Lands has reported\r\nsightings of an Elder Dragon. Please check the request details\r\nand investigate immediately."
+        },
+        {
+          "Name": "Mission810001_MR_122",
+          "Text": ""
+        },
+        {
+          "Name": "Mission810001_MR_132",
+          "Text": ""
+        }
+      ]
+    },
+    {
+      "Language": 2,
+      "MessageData": [
+        {
+          "Name": "Mission810001_MR_100",
+          "Text": "Éliminer : <REF EnemyText_MR_NAME_EM0027_00_0>"
+        },
+        {
+          "Name": "Mission810001_MR_101",
+          "Text": "<REF Mission_Quest4100>"
+        },
+        {
+          "Name": "Mission810001_MR_102",
+          "Text": "Un membre de l'équipe d'expédition des Terres interdites\r\na signalé la présence d'un dragon ancien. Pense à consulter\r\nles détails et pars enquêter immédiatement."
+        },
+        {
+          "Name": "Mission810001_MR_122",
+          "Text": ""
+        },
+        {
+          "Name": "Mission810001_MR_132",
+          "Text": ""
+        }
+      ]
+    },
+    {
+      "Language": 3,
+      "MessageData": [
+        {
+          "Name": "Mission810001_MR_100",
+          "Text": "Abbatti: <REF EnemyText_MR_NAME_EM0027_00_0>"
+        },
+        {
+          "Name": "Mission810001_MR_101",
+          "Text": "<REF Mission_Quest4100>"
+        },
+        {
+          "Name": "Mission810001_MR_102",
+          "Text": "Un'unità di investigazione che sta esplorando le Terre proibite\r\nha riferito di aver avvistato un drago anziano. Verifica i\r\ndettagli del messaggio e investiga immediatamente."
+        },
+        {
+          "Name": "Mission810001_MR_122",
+          "Text": ""
+        },
+        {
+          "Name": "Mission810001_MR_132",
+          "Text": ""
+        }
+      ]
+    },
+    {
+      "Language": 4,
+      "MessageData": [
+        {
+          "Name": "Mission810001_MR_100",
+          "Text": "Erlege: <REF EnemyText_MR_NAME_EM0027_00_0>."
+        },
+        {
+          "Name": "Mission810001_MR_101",
+          "Text": "<REF Mission_Quest4100>"
+        },
+        {
+          "Name": "Mission810001_MR_102",
+          "Text": "Ein Mitglied des Expeditionsteams hat Sichtungen eines\r\nDrachenältesten gemeldet. Bitte sieh dir die Details der\r\nAnfrage an und brich dann sofort auf."
+        },
+        {
+          "Name": "Mission810001_MR_122",
+          "Text": ""
+        },
+        {
+          "Name": "Mission810001_MR_132",
+          "Text": ""
+        }
+      ]
+    },
+    {
+      "Language": 5,
+      "MessageData": [
+        {
+          "Name": "Mission810001_MR_100",
+          "Text": "Abate al <REF EnemyText_MR_NAME_EM0027_00_0>"
+        },
+        {
+          "Name": "Mission810001_MR_101",
+          "Text": "<REF Mission_Quest4100>"
+        },
+        {
+          "Name": "Mission810001_MR_102",
+          "Text": "Un investigador que estudiaba las Tierras Prohibidas\r\nha informado del avistamiento de un dragón anciano.\r\nConsulta la petición y parte a investigarlo de inmediato."
+        },
+        {
+          "Name": "Mission810001_MR_122",
+          "Text": ""
+        },
+        {
+          "Name": "Mission810001_MR_132",
+          "Text": ""
+        }
+      ]
+    },
+    {
+      "Language": 6,
+      "MessageData": [
+        {
+          "Name": "Mission810001_MR_100",
+          "Text": "Уничтожьте теостру"
+        },
+        {
+          "Name": "Mission810001_MR_101",
+          "Text": "<REF Mission_Quest4100>"
+        },
+        {
+          "Name": "Mission810001_MR_102",
+          "Text": "Во время изучения Запретной земли обнаружен\r\nдревний дракон. Внимательно изучите детали\r\nзапроса и приступите к исследованию как можно\r\nскорее."
+        },
+        {
+          "Name": "Mission810001_MR_122",
+          "Text": ""
+        },
+        {
+          "Name": "Mission810001_MR_132",
+          "Text": ""
+        }
+      ]
+    },
+    {
+      "Language": 7,
+      "MessageData": [
+        {
+          "Name": "Mission810001_MR_100",
+          "Text": "Zgładź: <REF EnemyText_MR_NAME_EM0027_00_0>"
+        },
+        {
+          "Name": "Mission810001_MR_101",
+          "Text": "<REF Mission_Quest4100>"
+        },
+        {
+          "Name": "Mission810001_MR_102",
+          "Text": "Badacz zajmujący się Zakazanymi Ziemiami doniósł\r\no zaobserwowaniu Starszego Smoka. Sprawdź\r\nszczegóły zadania i natychmiast rozpocznij śledztwo."
+        },
+        {
+          "Name": "Mission810001_MR_122",
+          "Text": ""
+        },
+        {
+          "Name": "Mission810001_MR_132",
+          "Text": ""
+        }
+      ]
+    },
+    {
+      "Language": 10,
+      "MessageData": [
+        {
+          "Name": "Mission810001_MR_100",
+          "Text": "Abata o <REF EnemyText_MR_NAME_EM0027_00_0>"
+        },
+        {
+          "Name": "Mission810001_MR_101",
+          "Text": "<REF Mission_Quest4100>"
+        },
+        {
+          "Name": "Mission810001_MR_102",
+          "Text": "Um investigador responsável pelas Terras Proibidas\r\navistou um Dragão Ancião. Confira os detalhes\r\ndo pedido e investigue imediatamente."
+        },
+        {
+          "Name": "Mission810001_MR_122",
+          "Text": ""
+        },
+        {
+          "Name": "Mission810001_MR_132",
+          "Text": ""
+        }
+      ]
+    },
+    {
+      "Language": 11,
+      "MessageData": [
+        {
+          "Name": "Mission810001_MR_100",
+          "Text": "<REF EnemyText_MR_NAME_EM0027_00_0> 토벌"
+        },
+        {
+          "Name": "Mission810001_MR_101",
+          "Text": "<REF Mission_Quest4100>"
+        },
+        {
+          "Name": "Mission810001_MR_102",
+          "Text": "금지된 땅 조사대원이 고룡 출현 정보를\r\n공유했습니다. 각 조사대원은 의뢰 내용을 확인하신 후\r\n신속히 조사 및 토벌에 임해 주세요."
+        },
+        {
+          "Name": "Mission810001_MR_122",
+          "Text": ""
+        },
+        {
+          "Name": "Mission810001_MR_132",
+          "Text": ""
+        }
+      ]
+    },
+    {
+      "Language": 12,
+      "MessageData": [
+        {
+          "Name": "Mission810001_MR_100",
+          "Text": "討伐<REF EnemyText_MR_NAME_EM0027_00_0>"
+        },
+        {
+          "Name": "Mission810001_MR_101",
+          "Text": "<REF Mission_Quest4100>"
+        },
+        {
+          "Name": "Mission810001_MR_102",
+          "Text": "封禁之地調查隊的成員分享了古龍的出現情報。請各位\r\n調查隊成員在確認任務內容後，開始著手調查和討伐。"
+        },
+        {
+          "Name": "Mission810001_MR_122",
+          "Text": ""
+        },
+        {
+          "Name": "Mission810001_MR_132",
+          "Text": ""
+        }
+      ]
+    },
+    {
+      "Language": 13,
+      "MessageData": [
+        {
+          "Name": "Mission810001_MR_100",
+          "Text": "讨伐<REF EnemyText_MR_NAME_EM0027_00_0>"
+        },
+        {
+          "Name": "Mission810001_MR_101",
+          "Text": "<REF Mission_Quest4100>"
+        },
+        {
+          "Name": "Mission810001_MR_102",
+          "Text": "封禁之地调查队队员分享了古龙的目击情报。\r\n请各调查队员在确认委托内容后，前往调查并讨伐。"
+        },
+        {
+          "Name": "Mission810001_MR_122",
+          "Text": ""
+        },
+        {
+          "Name": "Mission810001_MR_132",
+          "Text": ""
+        }
+      ]
+    },
+    {
+      "Language": 21,
+      "MessageData": [
+        {
+          "Name": "Mission810001_MR_100",
+          "Text": "ذبح <REF EnemyText_MR_NAME_EM0027_00_0>"
+        },
+        {
+          "Name": "Mission810001_MR_101",
+          "Text": "<REF Mission_Quest4100>"
+        },
+        {
+          "Name": "Mission810001_MR_102",
+          "Text": "أبلغ محققٌ يستقصي الأراضي المحظورة\r\nعن رصد تنين قديم.\r\nيُرجى التحقق من تفاصيل الطلب على الفور."
+        },
+        {
+          "Name": "Mission810001_MR_122",
+          "Text": ""
+        },
+        {
+          "Name": "Mission810001_MR_132",
+          "Text": ""
+        }
+      ]
+    },
+    {
+      "Language": 26,
+      "MessageData": [
+        {
+          "Name": "Mission810001_MR_100",
+          "Text": "สังหาร<REF EnemyText_MR_NAME_EM0027_00_0>"
+        },
+        {
+          "Name": "Mission810001_MR_101",
+          "Text": "<REF Mission_Quest4100>"
+        },
+        {
+          "Name": "Mission810001_MR_102",
+          "Text": "หน่วยสืบสวนที่เข้าไปลาดตระเวนในแดนต้องห้ามรายงานว่า\r\nพบเห็นมังกรเอลเดอร์ โปรดตรวจสอบรายละเอียดคำขอและ\r\nดำเนินการสืบหาเบาะแสทันที"
+        },
+        {
+          "Name": "Mission810001_MR_122",
+          "Text": ""
+        },
+        {
+          "Name": "Mission810001_MR_132",
+          "Text": ""
+        }
+      ]
+    },
+    {
+      "Language": 32,
+      "MessageData": [
+        {
+          "Name": "Mission810001_MR_100",
+          "Text": "Abate a <REF EnemyText_MR_NAME_EM0027_00_0>"
+        },
+        {
+          "Name": "Mission810001_MR_101",
+          "Text": "<REF Mission_Quest4100>"
+        },
+        {
+          "Name": "Mission810001_MR_102",
+          "Text": "Un investigador que estudiaba las Tierras Prohibidas\r\ninformó el avistamiento de un dragón anciano.\r\nConsulta los detalles del pedido y parte a investigarlo\r\nde inmediato."
+        },
+        {
+          "Name": "Mission810001_MR_122",
+          "Text": ""
+        },
+        {
+          "Name": "Mission810001_MR_132",
+          "Text": ""
+        }
+      ]
+    }
+  ],
+  "_StreamQuestData": {
+    "_IsFixWorldTime": false,
+    "_IsFixWorldTimeQuest": false,
+    "_IsSetWorldTime": false,
+    "_IsSetWorldTimeQuest": true,
+    "_IsStopTimeTiming": false,
+    "_IsStopTimeTimingQuest": false,
+    "_MissionTypeSerial": {
+      "_Name": "FREEQUEST",
+      "_Value": -1381773696
+    },
+    "_SetEnvironmentDataList": [
+      {
+        "_StageType": {
+          "_Name": "ST103",
+          "_Value": -1251081216
+        },
+        "_EnvType": {
+          "_Name": "RUIN",
+          "_Value": 1961958400
+        },
+        "_IsFixEnv": true,
+        "_IsTransitionEnv": false,
+        "_EnvTimeRate": 0,
+        "_StopTiming_EnvType": {
+          "_Name": "INVALID",
+          "_Value": 2110947200
+        },
+        "_ForcastDatas": []
+      }
+    ],
+    "_SetLGuideMsgData": {
+      "SetMsgID": "83874e76-e95b-4168-95ef-44ddace05371",
+      "isGauge": false,
+      "gaugeSpritNum": 0,
+      "isCanSkip": false,
+      "IsSubOrder": false
+    },
+    "_SetMoonData": {
+      "_IsSetMoon": false,
+      "_MoonSetting": {
+        "_Name": "INVALID",
+        "_Value": -770399616
+      },
+      "_MoonOptionsVariationIndex": 0,
+      "_MoonTextureVariationIndex": 0
+    },
+    "_StopTimeTimingHour": 0,
+    "_StopTimeTimingHourQuest": 0,
+    "_StopTimeTimingMinute": 0,
+    "_StopTimeTimingMinuteQuest": 0,
+    "_WorldTimeHour": 0,
+    "_WorldTimeHourQuest": 8,
+    "_WorldTimeMinute": 0,
+    "_WorldTimeMinuteQuest": 0,
+    "_EmSetData": {
+      "_Stage": {
+        "_Name": "ST103",
+        "_Value": -1251081216
+      },
+      "_EmSet_AnimalTag": {
+        "_FieldID": {
+          "_Name": "ST103",
+          "_Value": -1251081216
+        },
+        "_Value": 2
+      }
+    }
+  }
+}

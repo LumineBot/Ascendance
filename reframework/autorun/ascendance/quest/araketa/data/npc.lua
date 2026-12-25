@@ -1,0 +1,51 @@
+return {
+    emptyAction = 0,
+    conditionCount = 26,
+    rangeIndex = 8,
+    groups = {
+        { ids = { 7, 8, 83, 90, 94, 95, 190, 175, 177 }, attack = 177, delay = 2.5 },
+        { ids = { 9, 84, 91, 191, 182, 184 }, attack = 184, delay = 3.0 },
+    },
+    randomMax = 2.0,
+    duration = 1.0,
+    lead = -1.0,
+    aimRange = 2.0,
+    keepGroup = 2,
+    minAngle = -90.0,
+    maxAngle = 90.0,
+    escape = { "ESCAPE_DODGE", "ESCAPE_DODGE_LAND", "SLIP_BACK_TO_STAND_UP" },
+    slots = {
+        dismount = {
+            id = "c55348de-591a-4d5e-b773-b99da59bd3c7",
+            words = { 3310569694, 1298028826, 2646176695, 3352533925 },
+            path = "ascendance/araketa/enemy/partners/dive/cbtmeta_cmn_porterrideoff_streakaction.user",
+        },
+        shell = {
+            id = "dfb6534d-dd4f-454e-b15a-e60788222b9e",
+            words = { 3753268045, 1162796367, 132537009, 2653627016 },
+            path = "ascendance/araketa/enemy/partners/dive/cbtmeta_avoidobstacleshell_move_streakaction.user",
+        },
+        run = {
+            id = "fa8c4706-a4f4-4461-a89e-2e2e02ca64df",
+            words = { 4203497222, 1147249908, 774807208, 3747924482 },
+            path = "ascendance/araketa/enemy/partners/dive/cbtmeta_avoidenemy_streakaction.user",
+            early = true,
+        },
+        jump = {
+            id = "25a716d2-a707-4c54-820f-3cb6f21f1fbe",
+            words = { 631707346, 1280616199, 3057389442, 3189710834 },
+            path = "ascendance/araketa/enemy/partners/dive/cbtmeta_jumpdodge_streakaction.user",
+            early = false,
+        },
+        guard = {
+            id = "4f4c39f3-47f5-4115-85a2-a9882b98da18",
+            words = { 1330395635, 1091913717, 2292818565, 416978987 },
+            path = "ascendance/araketa/enemy/partners/dive/cbtmeta_wp07_guard_streakaction.user",
+        },
+    },
+    layer = "ascendance/araketa/enemy/partners/dive/cbtmeta_metaaction_aitablelayer.user",
+    action = "ascendance/araketa/enemy/partners/dive/cbtmeta_divedodge_aitableaction.user",
+    plan = "ascendance/araketa/enemy/partners/dive/cbtmeta_divedodge_streakplan.user",
+    meta = 209,
+    conditions = 2,
+}

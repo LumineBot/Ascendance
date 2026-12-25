@@ -484,6 +484,16 @@ re.on_pre_application_entry("TerminateScene", function()
     core.closing = true
 end)
 
+-- The quests are optional too. Araketa loads before Skybound Eyrie and Teostra after it.
+local function quest(name, module)
+    local ok, err = pcall(require, module)
+    if not ok and not tostring(err):find("module '" .. module .. "' not found", 1, true) then
+        core.fail(name, err)
+    end
+end
+
+quest("Araketa", "ascendance.quest.araketa")
+
 -- Skybound Eyrie is optional: the main mod also runs without its files.
 local has_eyrie, eyrie = pcall(require, "ascendance.eyrie")
 
@@ -501,3 +511,5 @@ if has_eyrie then
 elseif not tostring(eyrie):find("module 'ascendance.eyrie' not found", 1, true) then
     core.fail("Eyrie", eyrie)
 end
+
+quest("Teostra", "ascendance.quest.teostra")

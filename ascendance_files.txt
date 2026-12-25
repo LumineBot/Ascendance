@@ -3180,11 +3180,30 @@
   natives/STM/Art/Model/Character/ch80/600/0200/ch80_600_0200_common_mmi.user.3
   natives/STM/Art/Model/Character/ch80/600/0200/ch80_600_0200_jcus.user.3
   natives/STM/Art/Model/Character/ch80/600/0200/ch80_600_0200_unique_mmi.user.3
+  natives/STM/Art/Model/Character/ch90/027/0000/ch90_027_0000.chain2.14
+  natives/STM/Art/Model/Character/ch90/027/0000/ch90_027_0000.jcns.102
+  natives/STM/Art/Model/Character/ch90/027/0000/ch90_027_0000.mdf2.45
+  natives/STM/Art/Model/Character/ch90/027/0000/ch90_027_0000.mesh.241111606
+  natives/STM/Art/Model/Character/ch90/027/0000/ch90_027_0000_common_mmi.user.3
+  natives/STM/Art/Model/Character/ch90/027/0000/ch90_027_0000_common_mpi.user.3
+  natives/STM/Art/Model/Character/ch90/027/0000/ch90_027_0000_dd.jcns.102
+  natives/STM/Art/Model/Character/ch90/027/0000/ch90_027_0000_fur.sfur.5
+  natives/STM/Art/Model/Character/ch90/027/0000/ch90_027_0000_mpgd.user.3
+  natives/STM/Art/Model/Character/ch90/027/0000/ch90_027_0000_re_000.jcns.102
+  natives/STM/Art/Model/Character/ch90/027/0000/ch90_027_0000_re_001.jcns.102
+  natives/STM/Art/Model/Character/ch90/027/0000/ch90_027_0000_sc.jcns.102
+  natives/STM/Art/Model/Character/ch90/027/0000/ch90_027_0000_unique_mmi.user.3
+  natives/STM/Art/Model/Character/ch90/027/0000/ch90_027_0000_unique_mpi.user.3
+  natives/STM/Art/Model/Character/ch90/027/0000/ch90_027_0001.mdf2.45
+  natives/STM/Art/Model/Character/ch90/027/0000/ch90_027_0001.mesh.241111606
+  natives/STM/Art/Model/Character/ch90/027/0000/textures/partsbreak/ch90_027_0000_wingblend_1004.gpbf.3
   natives/STM/Art/Model/Character/ch90/167/0000/ch90_167_0000.mdf2.45
   natives/STM/Art/Model/Character/ch90/167/0000/ch90_167_0000.mesh.241111606
+  natives/STM/Art/Model/Character/ch90/167/0000/ch90_167_0000_ci.jcns.102
   natives/STM/Art/Model/Character/ch90/167/0000/ch90_167_0000_common_mmi.user.3
   natives/STM/Art/Model/Character/ch90/167/0000/ch90_167_0000_common_mpi.user.3
   natives/STM/Art/Model/Character/ch90/167/0000/ch90_167_0000_mpgd.user.3
+  natives/STM/Art/Model/Character/ch90/167/0000/ch90_167_0000_rs.jcns.102
   natives/STM/Art/Model/Character/ch90/167/0000/ch90_167_0000_unique_mpi.user.3
   natives/STM/Art/Model/Character/ch91/166/0000/ch91_166_0000.chain2.14
   natives/STM/Art/Model/Character/ch91/166/0000/ch91_166_0000.mdf2.45
@@ -4490,6 +4509,145 @@
   natives/STM/Art/VFX/EffectEditor/Weapon/it13/11_it13_512.efx.5571972
   natives/STM/Art/VFX/EffectEditor/Weapon/it13/11_it13_513.efx.5571972
   natives/STM/Art/VFX/EffectEditor/Weapon/it13/11_it13_514.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/common/elderdragonweather/elderdragonweather_0027.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/common/elderdragonweather/elderdragonweather_cm_out.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/common/guide/11_guide_201.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_000.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_001.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_002.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_003.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_004.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_005.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_006.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_007.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_008.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_009.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_010.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_011.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_012.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_013.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_014.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_020.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_021.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_022.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_023.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_024.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_025.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_026.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_028.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_030.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_031.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_032.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_033.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_034.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_035.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_036.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_037.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_038.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_050.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_051.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_052.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_053.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_056.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_057.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_058.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_059.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_069.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_070.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_071.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_073.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_074.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_075.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_076.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_077.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_078.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_079.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_080.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_081.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_082.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_083.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_084.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_085.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_086.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_087.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_090.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_091.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_092.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_100.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_101.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_105.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_106.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_107.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_108.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_109.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_110.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_111.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_112.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_113.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_114.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_200.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_600.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_601.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_602.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_603.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_604.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_605.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_700.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_701.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_900.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_901.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_902.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_903.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_950.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_951.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_952.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_953.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_954.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_955.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_956.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_957.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0027/11_em0027_00_collision.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0167/11_em0167_00_000.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0167/11_em0167_00_001.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0167/11_em0167_00_002.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0167/11_em0167_00_003.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0167/11_em0167_00_005.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0167/11_em0167_00_006.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0167/11_em0167_00_007.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0167/11_em0167_00_008.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0167/11_em0167_00_010.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0167/11_em0167_00_020.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0167/11_em0167_00_030.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0167/11_em0167_00_040.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0167/11_em0167_00_050.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0167/11_em0167_00_051.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0167/11_em0167_00_060.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0167/11_em0167_00_070.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0167/11_em0167_00_071.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0167/11_em0167_00_080.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0167/11_em0167_00_081.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0167/11_em0167_00_082.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0167/11_em0167_00_090.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0167/11_em0167_00_095.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0167/11_em0167_00_100.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0167/11_em0167_00_101.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0167/11_em0167_00_102.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0167/11_em0167_00_103.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0167/11_em0167_00_104.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0167/11_em0167_00_105.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0167/11_em0167_00_106.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0167/11_em0167_00_107.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0167/11_em0167_00_110.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0167/11_em0167_00_402.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0167/11_em0167_00_800.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0167/11_em0167_00_900.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0167/11_em0167_00_901.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0167/11_em0167_00_902.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0167/11_em0167_00_950.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0167/11_em0167_00_951.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0167/11_em0167_00_952.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0167/11_em0167_00_953.efx.5571972
+  natives/STM/Art/VFX/EffectEditor/enemy/em0167/11_em0167_00_collision.efx.5571972
   natives/STM/Art/VFX/EffectEditor/enemy/em1166/11_em1166_00_000.efx.5571972
   natives/STM/Art/VFX/EffectEditor/enemy/em1166/11_em1166_00_001.efx.5571972
   natives/STM/Art/VFX/EffectEditor/enemy/em1166/11_em1166_00_003.efx.5571972
@@ -4594,6 +4752,7 @@
   natives/STM/Art/VFX/EffectEditor/stage/st205/11_st205_camera_002.efx.5571972
   natives/STM/Art/VFX/EffectEditor/stage/st517/11_st517_000.efx.5571972
 * natives/STM/Art/VFX/EffectProvider/Common/EPVR_Common.pfb.18
+  natives/STM/Art/VFX/EffectProvider/Common/epvr_elderdragonweather.pfb.18
 * natives/STM/Art/VFX/EffectProvider/Otomo/otm_cm/epvr_otm_cm.pfb.18
   natives/STM/Art/VFX/EffectProvider/Otomo/otm_equip/ch05_100_0000/epvr_otm_ch05_100_0000.pfb.18
 * natives/STM/Art/VFX/EffectProvider/Weapon/it00/EPVR_it00.pfb.18
@@ -4629,6 +4788,8 @@
   natives/STM/Art/VFX/EffectProvider/Weapon/it12/epvr_it12_gunshell2.pfb.18
 * natives/STM/Art/VFX/EffectProvider/Weapon/it13/EPVR_it13.pfb.18
   natives/STM/Art/VFX/EffectProvider/Weapon/it13/epvr_it13_gunshell2.pfb.18
+  natives/STM/Art/VFX/EffectProvider/enemy/em0027/epvr_em0027_00.pfb.18
+  natives/STM/Art/VFX/EffectProvider/enemy/em0167/epvr_em0167_00.pfb.18
   natives/STM/Art/VFX/EffectProvider/enemy/em1166/epvr_em1166.pfb.18
   natives/STM/Art/VFX/EffectProvider/enemy/em1167/epvr_em1167.pfb.18
   natives/STM/Art/VFX/EffectProvider/envcreature/em5007/epvr_em5007_10.pfb.18
@@ -4637,6 +4798,13 @@
   natives/STM/Art/VFX/EffectProvider/envcreature/em5229/epvr_em5229.pfb.18
   natives/STM/Art/VFX/EffectProvider/envcreature/em5231/epvr_em5231.pfb.18
   natives/STM/Art/VFX/EffectProvider/props/gm/gm001/gm001_021/epvr_gm001_021_00.pfb.18
+  natives/STM/Art/VFX/EffectProvider/props/gm/gm030/gm030_157/epvr_gm030_157.pfb.18
+  natives/STM/Art/VFX/EffectProvider/props/gm/gm030/gm030_158/epvr_gm030_158.pfb.18
+  natives/STM/Art/VFX/EffectProvider/props/gm/gm030/gm030_159/epvr_gm030_159.pfb.18
+  natives/STM/Art/VFX/EffectProvider/props/gm/gm030/gm030_211/epvr_gm030_211.pfb.18
+  natives/STM/Art/VFX/EffectProvider/props/gm/gm030/gm030_212/epvr_gm030_212.pfb.18
+  natives/STM/Art/VFX/EffectProvider/props/gm/gm034/gm034_201/epvr_gm034_201.pfb.18
+  natives/STM/Art/VFX/EffectProvider/props/gm/gm034/gm034_240/epvr_gm034_240.pfb.18
   natives/STM/Art/VFX/EffectProvider/props/gm/gm507/gm507_000/epvr_gm507_001.pfb.18
   natives/STM/Art/VFX/EffectProvider/stage/st106/epvr_st106_border.pfb.18
   natives/STM/Art/VFX/EffectProvider/stage/st106/epvr_st106_flystone.pfb.18
@@ -4644,6 +4812,7 @@
   natives/STM/Art/VFX/EffectProvider/stage/st106/epvr_st106_tornado.pfb.18
   natives/STM/Art/VFX/Mesh/Common/PrimitiveMaterial/solidexp/11_solidexp_hahen_00_E.mdf2.45
   natives/STM/Art/VFX/Mesh/Common/PrimitiveMaterial/solidexp/11_solidexp_hahen_00_f.mdf2.45
+  natives/STM/Art/VFX/Mesh/Common/PrimitiveMaterial/solidexp/11_solidexp_liquid_00_f.mdf2.45
   natives/STM/Art/VFX/Mesh/Common/other/tornado/11_tornado_000.mesh.241111606
   natives/STM/Art/VFX/Mesh/PL/Collab01/11_collab01_bn_W11.mdf2.45
   natives/STM/Art/VFX/Mesh/PL/SFC/11_sfc_W11.mdf2.45
@@ -4654,6 +4823,10 @@
   natives/STM/Art/VFX/Mesh/Weapon/it12/11_it1299_0011_0.mesh.241111606
   natives/STM/Art/VFX/Mesh/Weapon/it12/11_it1299_0012_0.mdf2.45
   natives/STM/Art/VFX/Mesh/Weapon/it12/11_it1299_0012_0.mesh.241111606
+  natives/STM/Art/VFX/Mesh/enemy/em0027/11_em0027_00_005.mesh.241111606
+  natives/STM/Art/VFX/Mesh/enemy/em0027/11_em0027_00_020.mesh.241111606
+  natives/STM/Art/VFX/Mesh/enemy/em0167/11_em0167_00_00.mdf2.45
+  natives/STM/Art/VFX/Mesh/enemy/em0167/11_em0167_00_001.mesh.241111606
   natives/STM/Art/VFX/Mesh/enemy/em1166/11_em1166_00_000.mesh.241111606
   natives/STM/Art/VFX/Mesh/enemy/em1167/11_em1167_00_000.mesh.241111606
   natives/STM/Art/VFX/Mesh/props/gm507/gm507_000/11_gm507_001_00.mdf2.45
@@ -4663,6 +4836,23 @@
   natives/STM/Art/VFX/Mesh/stage/st106/11_st106_flystone_000.mesh.241111606
   natives/STM/Art/VFX/Mesh/stage/st106/11_st106_tornado_000.mdf2.45
   natives/STM/Art/VFX/Mesh/stage/st106/11_st106_tornado_001.mesh.241111606
+  natives/STM/Art/VFX/decal/em/em0167/11_em0167_00_000.mdf2.45
+  natives/STM/Art/VFX/decal/em/em0167/11_em0167_00_000.pfb.18
+  natives/STM/Art/VFX/decal/em/em0167/11_em0167_00_001.mdf2.45
+  natives/STM/Art/VFX/decal/em/em0167/11_em0167_00_001.pfb.18
+  natives/STM/Art/VFX/decal/prints/em/em0027/11_em0027_footstep_00.mdf2.45
+  natives/STM/Art/VFX/decal/prints/em/em0027/11_em0027_footstep_00.pfb.18
+  natives/STM/Art/VFX/decal/prints/em/em0027/11_em0027_footstep_01.mdf2.45
+  natives/STM/Art/VFX/decal/prints/em/em0027/11_em0027_footstep_01.pfb.18
+  natives/STM/Art/VFX/decal/prints/em/em0167/11_em0167_footstep_l.mdf2.45
+  natives/STM/Art/VFX/decal/prints/em/em0167/11_em0167_footstep_l.pfb.18
+  natives/STM/Art/VFX/decal/prints/em/em0167/11_em0167_footstep_l_01.mdf2.45
+  natives/STM/Art/VFX/decal/prints/em/em0167/11_em0167_footstep_l_01.pfb.18
+  natives/STM/Art/VFX/decal/prints/em/em0167/11_em0167_footstep_l_flow.mdf2.45
+  natives/STM/Art/VFX/decal/prints/em/em0167/11_em0167_footstep_l_flow.pfb.18
+  natives/STM/Art/VFX/decal/prints/em/em0167/11_em0167_footstep_l_flow_01.mdf2.45
+  natives/STM/Art/VFX/decal/prints/em/em0167/11_em0167_footstep_l_flow_01.pfb.18
+  natives/STM/Art/VFX/texture/enemy/em0167/11_em0167_000.user.3
   natives/STM/Art/VFX/userdata/stage/st_cm/udct_st106.user.3
   natives/STM/Art/VFX/uvs/enemy/em_cm/11_em_cm_mask_000.uvs.8
   natives/STM/Art/VFX/uvs/stage/st106/11_st106_cloud_000.uvs.8
@@ -5753,6 +5943,585 @@
   natives/STM/Ascendance/Porter/pt00_rein_glide_airflowup.user.3
   natives/STM/Ascendance/Porter/pt_reindata.user.3
   natives/STM/Ascendance/Porter/ptmovebank_glidedash.user.3
+  natives/STM/Ascendance/araketa/effects/em_cm/em_etc/11_em_bindvoise_000.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_etc/11_em_bui_000.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_etc/11_em_dmg_blust_000.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_etc/11_em_dmg_bomb_000.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_etc/11_em_dmg_fromem_000.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_etc/11_em_dmg_knife_000.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_etc/11_em_dmg_koyashi_000.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_etc/11_em_flood_000.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_etc/11_em_rain_000.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_etc/11_em_scar_000.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_etc/11_em_scar_004.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_ground/11_em_dig_000.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_ground/11_em_dig_001.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_ground/11_em_dig_002.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_ground/11_em_down_000.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_ground/11_em_drop_000.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_ground/11_em_hover_000.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_ground/11_em_in_000.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_ground/11_em_land_000.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_ground/11_em_land_001.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_ground/11_em_land_002.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_ground/11_em_land_004.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_ground/11_em_land_005.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_ground/11_em_moga_000.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_ground/11_em_moga_001.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_ground/11_em_out_000.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_ground/11_em_punch_000.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_ground/11_em_punch_001.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_ground/11_em_si_swim_001.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_ground/11_em_slap_100.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_ground/11_em_slid_000.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_ground/11_em_slid_001.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_ground/11_em_stab_000.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_ground/11_em_walk_000.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_ground/11_em_walk_001.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_ground/11_em_walk_002.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_ground/11_em_walk_003.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_ground/11_em_wind_000.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_state/11_em_ frenzy.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_state/11_em_fallivy_00.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_state/11_em_fallivy_01.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_state/11_em_fallivy_02.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_state/11_em_fallivy_03.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_state/11_em_fallivy_04.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_state/11_em_fallivy_05.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_state/11_em_ivytrap_00.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_state/11_em_molded.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_state/11_em_paint.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_state/11_em_rotten.efx.5571972
+  natives/STM/Ascendance/araketa/effects/em_cm/em_state/11_em_stun.efx.5571972
+  natives/STM/Ascendance/araketa/effects/pl_cm/pl_skill/11_pl_skill_006.efx.5571972
+  natives/STM/Ascendance/araketa/effects/pl_cm/pl_skill/11_pl_skill_012.efx.5571972
+  natives/STM/Ascendance/araketa/emcommonsize.user.3
+  natives/STM/Ascendance/araketa/enemy/camera.user.3
+  natives/STM/Ascendance/araketa/enemy/combat.user.3
+  natives/STM/Ascendance/araketa/enemy/count.user.3
+  natives/STM/Ascendance/araketa/enemy/data.user.3
+  natives/STM/Ascendance/araketa/enemy/guard.user.3
+  natives/STM/Ascendance/araketa/enemy/partners/common.user.3
+  natives/STM/Ascendance/araketa/enemy/partners/dive/cbtmeta_avoidenemy_streakaction.user.3
+  natives/STM/Ascendance/araketa/enemy/partners/dive/cbtmeta_avoidobstacleshell_move_streakaction.user.3
+  natives/STM/Ascendance/araketa/enemy/partners/dive/cbtmeta_cmn_porterrideoff_streakaction.user.3
+  natives/STM/Ascendance/araketa/enemy/partners/dive/cbtmeta_divedodge_aitableaction.user.3
+  natives/STM/Ascendance/araketa/enemy/partners/dive/cbtmeta_divedodge_streakplan.user.3
+  natives/STM/Ascendance/araketa/enemy/partners/dive/cbtmeta_jumpdodge_streakaction.user.3
+  natives/STM/Ascendance/araketa/enemy/partners/dive/cbtmeta_metaaction_aitablelayer.user.3
+  natives/STM/Ascendance/araketa/enemy/partners/dive/cbtmeta_wp07_guard_streakaction.user.3
+  natives/STM/Ascendance/araketa/enemy/partners/parts.user.3
+  natives/STM/Ascendance/araketa/enemy/shellpool.user.3
+  natives/STM/Ascendance/araketa/messages.msg.23
+  natives/STM/Ascendance/araketa/mmtrs/base_eye_emit_cirdiss.mmtr.240906211
+  natives/STM/Ascendance/araketa/mmtrs/basealpha_matcap_fx.mmtr.240906211
+  natives/STM/Ascendance/araketa/mmtrs/vfx_transparent_sfc_aura.mmtr.240906211
+  natives/STM/Ascendance/araketa/model/ch90/167/ch90_167_0000.mdf2.45
+  natives/STM/Ascendance/araketa/motion/em0167_00.motbank.4
+  natives/STM/Ascendance/araketa/motion/em0167_00.motlist.992
+  natives/STM/Ascendance/araketa/motion/em0167_01.motlist.992
+  natives/STM/Ascendance/araketa/motion/em0167_02.motlist.992
+  natives/STM/Ascendance/araketa/motion/em0167_03.motlist.992
+  natives/STM/Ascendance/araketa/motion/em0167_04.motlist.992
+  natives/STM/Ascendance/araketa/motion/em0167_05.motlist.992
+  natives/STM/Ascendance/araketa/motion/em0167_09.motlist.992
+  natives/STM/Ascendance/araketa/motion/em0167_15.motlist.992
+  natives/STM/Ascendance/araketa/motion/em0167_tree.motlist.992
+  natives/STM/Ascendance/araketa/quest/eyrie/_fsm/ms810000_restorefsm.fsmv2.41
+  natives/STM/Ascendance/araketa/quest/eyrie/_quest/ms810000_questdata.user.3
+  natives/STM/Ascendance/araketa/quest/eyrie/_quest/supplyitemdata.user.3
+  natives/STM/Ascendance/araketa/quest/eyrie/bosszakolayout_810000.user.3
+  natives/STM/Ascendance/araketa/quest/eyrie/gamedesign/stage/st106/layout/loaded/enemy/subboss/st106_subboss_field.pog.12
+  natives/STM/Ascendance/araketa/quest/eyrie/gamedesign/stage/st106/layout/loaded/enemy/subboss/st106_subboss_ms810000.pog.12
+  natives/STM/Ascendance/araketa/quest/eyrie/gamedesign/stage/st106/layout/loaded/enemy/subboss/st106_subboss_poglist.poglst.0
+  natives/STM/Ascendance/araketa/quest/eyrie/missions.user.3
+  natives/STM/Ascendance/araketa/quest/eyrie/ms810000.pfb.18
+  natives/STM/Ascendance/araketa/quest/eyrie/ms810000_msdata.user.3
+  natives/STM/Ascendance/araketa/quest/eyrie/ms810000_obdata.user.3
+  natives/STM/Ascendance/araketa/quest/eyrie/objective00/_fsm/ms810000_ob00_fsm00.fsmv2.41
+  natives/STM/Ascendance/araketa/quest/eyrie/objective00/_fsm/ms810000_ob00_restorefsm.fsmv2.41
+  natives/STM/Ascendance/araketa/quest/eyrie/objective00/_zone/ms810000_ob00_col.cset.6
+  natives/STM/Ascendance/araketa/quest/eyrie/objective00/ms810000_ob00.pfb.18
+  natives/STM/Ascendance/araketa/quest/eyrie/points.pfb.18
+  natives/STM/Ascendance/araketa/quest/eyrie/points.user.3
+  natives/STM/Ascendance/araketa/quest/eyrie/resident.user.3
+  natives/STM/Ascendance/araketa/quest/plains/araketa_stage.user.3
+  natives/STM/Ascendance/araketa/quest/plains/enemy/basic.user.3
+  natives/STM/Ascendance/araketa/quest/plains/enemy/character.pfb.18
+  natives/STM/Ascendance/araketa/quest/plains/enemy/character.user.3
+  natives/STM/Ascendance/araketa/quest/plains/enemy/common.user.3
+  natives/STM/Ascendance/araketa/quest/plains/enemy/controlgm.user.3
+  natives/STM/Ascendance/araketa/quest/plains/enemy/difficulty.user.3
+  natives/STM/Ascendance/araketa/quest/plains/enemy/em0070/em0070_00_0_pkg.user.3
+  natives/STM/Ascendance/araketa/quest/plains/enemy/em0070/em0070_00_0_resident.user.3
+  natives/STM/Ascendance/araketa/quest/plains/enemy/em0070/em0070_00_param_angry.user.3
+  natives/STM/Ascendance/araketa/quest/plains/enemy/em0070/em0070_00_param_attackareaparam.user.3
+  natives/STM/Ascendance/araketa/quest/plains/enemy/em0070/em0070_00_param_entrance.user.3
+  natives/STM/Ascendance/araketa/quest/plains/enemy/em0070/em0070_00_param_parts.user.3
+  natives/STM/Ascendance/araketa/quest/plains/enemy/em0070/em0070_00_param_stamina.user.3
+  natives/STM/Ascendance/araketa/quest/plains/enemy/em0070/em0070_00_parampack.user.3
+  natives/STM/Ascendance/araketa/quest/plains/enemy/entrance.user.3
+  natives/STM/Ascendance/araketa/quest/plains/enemy/package.user.3
+  natives/STM/Ascendance/araketa/quest/plains/enemy/parampack.user.3
+  natives/STM/Ascendance/araketa/quest/plains/enemy/quest.user.3
+  natives/STM/Ascendance/araketa/quest/plains/enemy/stageholder.pfb.18
+  natives/STM/Ascendance/araketa/quest/plains/gamedesign/enemy/em0070/00/data/em0070_00_param_areamove.user.3
+  natives/STM/Ascendance/araketa/quest/plains/gamedesign/enemy/em0167/00/data/em0167_00_param_areamove.user.3
+  natives/STM/Ascendance/araketa/quest/plains/nerscylla_stage.user.3
+  natives/STM/Ascendance/araketa/questtext.pfb.18
+  natives/STM/Ascendance/araketa/questtext.user.3
+  natives/STM/Ascendance/araketa/trace/catalog.user.3
+  natives/STM/Ascendance/araketa/trace/gm030_211_00.pfb.18
+  natives/STM/Ascendance/araketa/trace/gm030_212_00.pfb.18
+  natives/STM/Ascendance/araketa/trace/ground.user.3
+  natives/STM/Ascendance/araketa/ui/enemyicon.tex.241106027
+  natives/STM/Ascendance/araketa/ui/enemyicon.user.3
+  natives/STM/Ascendance/araketa/ui/enemysketch.tex.241106027
+  natives/STM/Ascendance/quest/badge/atlas.uvs.8
+  natives/STM/Ascendance/quest/badge/tex009900_0_imlm4.tex.241106027
+  natives/STM/Ascendance/quest/badge/tex050000_0_imlm4.tex.241106027
+  natives/STM/Ascendance/quest/support/bias.user.3
+  natives/STM/Ascendance/quest/support/m2/npc101_00_030.user.3
+  natives/STM/Ascendance/quest/support/m2/npc102_00_007.user.3
+  natives/STM/Ascendance/quest/support/m2/npc112_00_021.user.3
+  natives/STM/Ascendance/quest/support/m2/status.user.3
+  natives/STM/Ascendance/quest/support/m2/weapon.user.3
+  natives/STM/Ascendance/quest/support/m5/npc101_00_030.user.3
+  natives/STM/Ascendance/quest/support/m5/npc102_00_007.user.3
+  natives/STM/Ascendance/quest/support/m5/npc112_00_021.user.3
+  natives/STM/Ascendance/quest/support/m5/status.user.3
+  natives/STM/Ascendance/quest/support/m5/weapon.user.3
+  natives/STM/Ascendance/quest/support/npc102/models/ch00_609_0000.pfb.18
+  natives/STM/Ascendance/quest/support/npc102/models/ch01_609_0000.chain2.14
+  natives/STM/Ascendance/quest/support/npc102/models/ch01_609_0000.mdf2.45
+  natives/STM/Ascendance/quest/support/npc102/models/ch01_609_0000.mesh.241111606
+  natives/STM/Ascendance/quest/support/npc102/models/ch03_140_0106.chain2.14
+  natives/STM/Ascendance/quest/support/npc102/models/ch03_140_0106.mdf2.45
+  natives/STM/Ascendance/quest/support/npc102/models/ch03_140_0106.mesh.241111606
+  natives/STM/Ascendance/quest/support/npc102/models/ch03_140_0106.pfb.18
+  natives/STM/Ascendance/quest/support/npc102/models/ch04_109_0000.chain2.14
+  natives/STM/Ascendance/quest/support/npc102/models/ch04_109_0000.jcns.102
+  natives/STM/Ascendance/quest/support/npc102/models/ch04_109_0000.mdf2.45
+  natives/STM/Ascendance/quest/support/npc102/models/ch04_109_0000.mesh.241111606
+  natives/STM/Ascendance/quest/support/npc102/models/ch04_109_0000.pfb.18
+  natives/STM/Ascendance/quest/support/npc102/models/ch04_109_0000_exp.jcns.102
+  natives/STM/Ascendance/quest/support/npc102/models/ch04_109_0000_sc.jcns.102
+  natives/STM/Ascendance/quest/support/npc102/npc102_00_007_hunterequip_04.user.3
+  natives/STM/Ascendance/quest/support/npc102/npc102_00_007_visualsetting_04.user.3
+  natives/STM/Ascendance/quest/support/otomo.user.3
+  natives/STM/Ascendance/quest/support/otomo/ch04_210_0610.mesh.241111606
+  natives/STM/Ascendance/quest/support/otomo/ch04_210_0620.mesh.241111606
+  natives/STM/Ascendance/quest/support/otomo/ch04_310_0200.chain2.14
+  natives/STM/Ascendance/quest/support/otomo/ch04_310_0200.gpuc.241111760
+  natives/STM/Ascendance/quest/support/otomo/ch04_310_0200.mdf2.45
+  natives/STM/Ascendance/quest/support/otomo/ch04_310_0200.mesh.241111606
+  natives/STM/Ascendance/quest/support/otomo/ch05_135_0000.pfb.18
+  natives/STM/Ascendance/quest/support/otomo/ch05_135_1000.pfb.18
+  natives/STM/Ascendance/quest/support/otomo/ch05_135_2000.pfb.18
+  natives/STM/Ascendance/quest/support/otomo/otomobodypartsenabledata_135.user.3
+  natives/STM/Ascendance/quest/support/otomo/otomoheadpartsenabledata_135.user.3
+  natives/STM/Ascendance/quest/support/otomo/otomoweaponconstdata_135.user.3
+  natives/STM/Ascendance/quest/support/otomo/sound/ot_body_135_banklistdata.user.3
+  natives/STM/Ascendance/quest/support/otomo/sound/ot_body_135_m.sbnk.1.x64
+  natives/STM/Ascendance/quest/support/otomo/sound/ot_helm_135_banklistdata.user.3
+  natives/STM/Ascendance/quest/support/otomo/sound/ot_helm_135_m.sbnk.1.x64
+  natives/STM/Ascendance/quest/support/otomo/sound/ot_wp_135_banklistdata.user.3
+  natives/STM/Ascendance/quest/support/otomo/sound/ot_wp_135_m.sbnk.1.x64
+  natives/STM/Ascendance/quest/support/otomo_gear.user.3
+  natives/STM/Ascendance/quest/support/plans/sign/cbtcmn_areadodge_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/sign/cbtcmn_cleanup_aitablelayer.user.3
+  natives/STM/Ascendance/quest/support/plans/sign/cbtcmn_dodgearea_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/sign/cbtcmn_dodgeescape_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/sign/cbtcmn_passive_escapedodgearea_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/sign/cbtcmn_rideoffporter_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/sign/cbtcmn_rideoffporterwpon_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/sign/cbtcmn_ridewaitporter_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/sign/hntsign_active_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/sign/hntsign_active_aitablelayer.user.3
+  natives/STM/Ascendance/quest/support/plans/sign/hntsign_dive_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/sign/hntsign_dodge_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/sign/hntsign_selfheal_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/sign/hntsign_usebadconditionitem_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/sign/hntsign_useitem_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/sign/hntsign_useitemmove_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/sign/sptcmn_dodge_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtcmn_areadodge_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtcmn_areadodgeas004_aitablelayer.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtcmn_areadodgeas004wpoff_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtcmn_areadodgeas004wpon_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtcmn_dodgearea_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtcmn_dodgeescape_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtcmn_dodgeobstacle_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtcmn_failed_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtcmn_passive_escapedodgearea_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtcmn_passive_obstacledodge_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtcmn_weaponon_instantly_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtcmn_weaponon_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_aitableroot.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_approach_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_approach_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_areadodge_framedodge_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_areadodge_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_areadodgeescape_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_areasway_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_areasway_framedodge_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_areasway_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_bounceattack_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_bounceattack_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_bouncecharge_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_bouncefinish_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_chargeafter_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_chargeafter_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_chargecancel_end_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_chargecancel_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_chargelimit_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_chargelimit_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_chargelv1swing2_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_chargemove_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_chargemove_avoid_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_chargemove_fararound_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_chargemove_farfront_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_chargemove_neararound_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_chargemove_nearfront_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_chargemove_nearfrontpunish_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_chargemove_nearparts_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_chargemove_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_chargenonmove_avoid_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_chargenonmove_fararound_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_chargenonmove_farfront_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_chargenonmove_neararound_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_chargenonmove_nearfront_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_chargerangeout_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_chargereleaselv1_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_chargereleaselv2_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_chargereleaselv3_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_chargeswing2_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_chargeswinglv2_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_chargetimeout_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_checexistarea_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_combat_aitablelayer.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_combocontinue_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_combocontinue_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_dodgeforpunish_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_dodgefromarea_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_dodgefromchargecancel_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_dodgefromcomboend_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_dodgefromcombofailed_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_dodgetotarget_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_downmove_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_downmovecore_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_downmovefront_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_fullswing_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_fullswingcharge_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_fullswingcharge_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_move_approach_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_move_approachcharge_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_obstacledodge_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_parry_aitablelayer.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_parry_charge_to_uppersupercharge_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_parryfinishnothing_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_parryfinishsmash_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_parryrollingmove_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_parrysuccessed_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_parrysuccessedcombo_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_parryupper_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_parryuppercharge_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_parryuppersupercharge_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_passive_aitablelayer.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_punishsway_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_punishsway_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_scarattack_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_scarattack_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_scarattack_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_sswing_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_statefallcancel_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_supercharge_afterscarattack_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_supercharge_afterscarattack_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_supercharge_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_supercharge_to_superchargeswing_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_superchargecombo_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_superchargereleaselv3_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_superchargeswing_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_superchargeupper_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_swayforpunish_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_swayfromarea_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_targetdown_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_targetdown_aitablelayer.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_vswing1_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_vswing2_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_vswingmove2_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_vswingmove_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_vswingmovetocharge_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_wponswing2_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/cbtwp04_wponswing_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/positioning_pqsrelayingdata.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/wp04_approach_pqsscoringdata.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/wp04_chargemove_pqsrelayingdata.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/wp04_chargemovearound_pqsscoringdata.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/wp04_chargemoveavoid_pqsscoringdata.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/wp04_chargemovefront_pqsscoringdata.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/wp04_downmove_pqsrelayingdata.user.3
+  natives/STM/Ascendance/quest/support/plans/wp04/wp04_emdownchargemovefront_pqsscoringdata.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtcmn_dodgeescape_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtcmn_dodgeobstacle_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtcmn_passive_escapedodgearea_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtcmn_passive_obstacledodge_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtcmn_wpc_weaponoff_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_adjuststepfar_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_adjuststepnear_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_aitableroot.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_approach_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_approach_guarddash_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_areadodge_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_areadodgeescape_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_blockwinafter_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_clearaction_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_combat_aitablelayer.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_combat_blockwinafter_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_combat_clearaction_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_combat_guarddashcombo_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_combat_guardnormalafter_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_combat_guardpowerafter_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_combat_moveapproach_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_combat_movepositioning_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_combat_normalcombo_aitablelayer.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_combat_normalcombo_basic_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_combat_rush_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_combat_rushcombo_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_counterattack_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_counterattackstrongsuper_fromblockwin_head_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_counterattackstrongsuper_fromblockwin_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_counterattackstrongsuper_fromnopowerguard_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_counterattackstrongsuper_guardpowerafter_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_counterattackstrongsuper_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_counterguarddash_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_dodgefromarea_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_downcombo_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_downcombomiddle_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_downcorecombo_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_downstandupmove_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_downstandupmove_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_fullswing2_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_fullswing3_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_guard_toshieldcombo_normal_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_guarddash_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_guardjust_basic_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_guardnormal_basic_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_guardnormal_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_guardnormalafter_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_guardpower_basic_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_guardpower_continue_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_guardpower_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_guardpowerafter_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_guardpowerresume_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_idlefly_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_jumpstab_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_move_adjustattackdir_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_move_approach_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_move_positioningrun_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_move_positioningwalk_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_normalcombo_basic_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_obstacledodge_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_passive_adjuststep_aitablelayer.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_passive_adjuststepfar_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_passive_adjuststepnear_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_passive_aitablelayer.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_passive_areadodge_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_passive_downcombo_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_passive_downcombomiddle_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_passive_downstandupmove_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_passive_guard_aitablelayer.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_passive_guard_basic_aitablelayer.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_passive_guardnormal_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_passive_guardpower_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_passive_scarattack_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_passive_targetdown_aitablelayer.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_positioning_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_powerguardtochargestab_noguard_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_powerguardtochargestab_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_powerguardtostrongstab_noguard_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_powerguardtostrongstaba_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_rush_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_rushbeforeguard_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_rushcombo_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_rushing_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_rushingcore_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_rushjumpstinger_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_rushstart_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_rushstartcore_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_rushstinger_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_rushstingersliding_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_rushstingerstrong_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_rushstingerstrongsliding_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_rushstop_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_rushstopforce_areamove_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_rushstopforce_outofangle_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_rushstopforce_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_rushstopforce_timeout_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_rushtoturnstab_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_scarattack_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_scarattack_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_shieldbash_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_shieldstrongstab_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_stabfinish_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_stabfinishcharge_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_stabfinishchargesp_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_stabfront1_back_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_stabfront1_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_stabfront2_back_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_stabfront2_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_stabfront3_back_downcombo_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_stabfront3_back_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_stabfront3_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_stabup1_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_stabup2_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_stabup3_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_step_adjustfar_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_step_adjustinterruptfinish_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_step_adjustnear_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_step_navi_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_step_targetfar_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_step_targetnear_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_strongstab1_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_tocounter_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_tofinish_attackdetect_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_tofinishnormalcombo_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_tostep_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_weaponoff_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_weapononfly_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/cbtwp06_weapononmove_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/hntcmn_weaponoff_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/movementaway_pqsscoringdata.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/positioning_pqsrelayingdata.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/wp06_approach_pqsscoringdata.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/wp06_downstandup_pqsscoringdata.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/wp06_movepositioning_pqsscoringdata.user.3
+  natives/STM/Ascendance/quest/support/plans/wp06/wp06_step_pqsscoringdata.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/bulletlotterytable_wp12.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtcmn_areadodge_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtcmn_areadodgeas004_aitablelayer.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtcmn_areadodgeas004wpoff_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtcmn_areadodgeas004wpon_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtcmn_dodgearea_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtcmn_dodgeescape_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtcmn_dodgeobstacle_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtcmn_nothing_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtcmn_passive_escapedodgearea_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtcmn_passive_obstacledodge_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_aitableroot.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_appraochstep_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_appraochstep_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_approach_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_approachdodge_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_areadodge_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_areadodge_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_areadodgeescape_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_avoidcoverdash_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_avoidcoverdodge_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_avoidcoverrun_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_cancelparrywait_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_changeenergymode_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_changeenergymodewait_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_changeenerygymodeend_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_chargeparry_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_chargeparry_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_chargeparry_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_chargeparrydodge_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_combat_aitablelayer.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_combo_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_combo_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_comboen_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_comboen_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_desireenum.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_desirepack.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_dragonshot_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_dragonshotapproach_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_dragonshotreload_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_energymodeend_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_enshoot_end_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_escapedodge_wpoff_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_escapedodge_wpon_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_escapestep_wpon_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_grenadedodge_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_guard_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_guard_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_justguard_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_keepaway_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_keepawaydodge_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_keepawaystep_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_leavestep_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_leavestep_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_modeend_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_obstacledodge_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_parry_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_parry_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_passive_aitablelayer.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_reload_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_selectammo_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_shoot_endrange_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_shoot_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_shootarmor_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_shootenergygatling_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_shootenergygrenade_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_shootenergylaser_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_shootenergypower_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_shootenergyweekpoint_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_shootheal_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_shootkijin_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_standbyidle_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_standbymove_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_standbymove_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_standbymove_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_stepdodgeshootrangein_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_stepdodgeshootrangeout_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_targetdown_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_targetdown_aitablelayer.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_targetdown_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_targetdownen_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_targetdownen_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_targetdownengr_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_targetdownengr_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_tonormal_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_tonormalaim_en_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_tonormalaim_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_weak_desireparam.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_weaponon_streakplan.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwp12_wpswitchon_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwpgun_approach_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwpgun_approachstep_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwpgun_avoidcoverdash_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwpgun_avoidcoverdodge_2_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwpgun_avoidcoverdodge_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwpgun_avoidcoverrun_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwpgun_bgavoidcover_aitablelayer.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwpgun_bgavoidcoverdash_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwpgun_bgavoidcoverdashwpoff_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwpgun_bgavoidcoverdodge_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwpgun_bgavoidcoverdodgewait_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwpgun_bgavoidcoverrun_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwpgun_keepaway_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwpgun_leavestep_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwpgun_targetapproaching_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwpgun_targetkeepaway_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwpgun_weaponon_aitableaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/cbtwpgun_weaponspon_streakaction.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/wp12_approach_pqsscoringdata.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/wp12_combat_pqsrelayingdata.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/wp12_dragonshotapproach_pqsscoringdata.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/wp12_energieshooting_pqsscoringdata.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/wp12_standbymove_pqsscoringdata.user.3
+  natives/STM/Ascendance/quest/support/plans/wp12/wpgunshelltype.user.3
+  natives/STM/Ascendance/quest/support/skill.user.3
+  natives/STM/Ascendance/quest/support/slinger.user.3
+  natives/STM/Ascendance/quest/support/slinger/20.user.3
+  natives/STM/Ascendance/quest/support/slinger/31.user.3
+  natives/STM/Ascendance/quest/support/slinger/32.user.3
+  natives/STM/Ascendance/quest/support/slinger/33.user.3
+  natives/STM/Ascendance/quest/support/slinger/34.user.3
+  natives/STM/Ascendance/quest/support/slinger/37.user.3
+  natives/STM/Ascendance/quest/support/slinger/9.user.3
+  natives/STM/Ascendance/quest/support/slingerammo.user.3
+  natives/STM/Ascendance/quest/support/slingercombat.user.3
   natives/STM/Ascendance/skybound/areafieldzonepackages.user.3
   natives/STM/Ascendance/skybound/areafieldzonetype.user.3
   natives/STM/Ascendance/skybound/areaid.user.3
@@ -5851,6 +6620,66 @@
   natives/STM/Ascendance/skybound/terrain/st106_22.mcol.24022
   natives/STM/Ascendance/skybound/titlemusic.user.3
   natives/STM/Ascendance/skybound/windglobalanimationdata.user.3
+  natives/STM/Ascendance/teostra/enemy/camera.user.3
+  natives/STM/Ascendance/teostra/enemy/common.user.3
+  natives/STM/Ascendance/teostra/enemy/music.user.3
+  natives/STM/Ascendance/teostra/enemy/package.user.3
+  natives/STM/Ascendance/teostra/enemy/partners/nova/cbtmeta_avoidenemy_pqsmove_streakaction.user.3
+  natives/STM/Ascendance/teostra/enemy/partners/nova/cbtmeta_cmn_dodge_streakaction.user.3
+  natives/STM/Ascendance/teostra/enemy/partners/nova/cbtmeta_cmn_porterrideoff_streakaction.user.3
+  natives/STM/Ascendance/teostra/enemy/partners/nova/cbtmeta_cmn_wpoff_streakaction.user.3
+  natives/STM/Ascendance/teostra/enemy/partners/nova/cbtmeta_doublesupernova_aitableaction.user.3
+  natives/STM/Ascendance/teostra/enemy/partners/nova/cbtmeta_doublesupernova_streakplan.user.3
+  natives/STM/Ascendance/teostra/enemy/partners/nova/cbtmeta_metaaction_aitablelayer.user.3
+  natives/STM/Ascendance/teostra/enemy/partners/nova/cbtmeta_supernova_closeplayer_streakaction.user.3
+  natives/STM/Ascendance/teostra/enemy/partners/nova/cbtmeta_supernova_first_jumpdodge_streakaction.user.3
+  natives/STM/Ascendance/teostra/enemy/partners/nova/cbtmeta_supernova_firsttodive_jumpdodge_streakaction.user.3
+  natives/STM/Ascendance/teostra/enemy/partners/nova/cbtmeta_supernova_jumpdodge_streakaction.user.3
+  natives/STM/Ascendance/teostra/enemy/partners/nova/cbtmeta_supernova_second_jumpdodge_streakaction.user.3
+  natives/STM/Ascendance/teostra/enemy/partners/nova/cbtmeta_wp07_guard_streakaction.user.3
+  natives/STM/Ascendance/teostra/enemy/partners/nova/meta_cmn_avoidenemy_pqsscoringdata.user.3
+  natives/STM/Ascendance/teostra/enemy/shellpool.user.3
+  natives/STM/Ascendance/teostra/enemy/soundtriggers.user.3
+  natives/STM/Ascendance/teostra/enemy/stealth.user.3
+  natives/STM/Ascendance/teostra/mission810001/_fsm/ms810001_restorefsm.fsmv2.41
+  natives/STM/Ascendance/teostra/mission810001/_quest/difficulty.user.3
+  natives/STM/Ascendance/teostra/mission810001/_quest/emcommonsize.user.3
+  natives/STM/Ascendance/teostra/mission810001/_quest/enemycountdata.user.3
+  natives/STM/Ascendance/teostra/mission810001/_quest/enemydata.user.3
+  natives/STM/Ascendance/teostra/mission810001/_quest/enemyquestdata.user.3
+  natives/STM/Ascendance/teostra/mission810001/_quest/ms810001_questdata.user.3
+  natives/STM/Ascendance/teostra/mission810001/_quest/supplyitemdata.user.3
+  natives/STM/Ascendance/teostra/mission810001/bosszakolayout_810001.user.3
+  natives/STM/Ascendance/teostra/mission810001/mission810001_mr.msg.23
+  natives/STM/Ascendance/teostra/mission810001/missionlistdata.user.3
+  natives/STM/Ascendance/teostra/mission810001/missionresident.user.3
+  natives/STM/Ascendance/teostra/mission810001/ms810001.pfb.18
+  natives/STM/Ascendance/teostra/mission810001/ms810001_msdata.user.3
+  natives/STM/Ascendance/teostra/mission810001/ms810001_obdata.user.3
+  natives/STM/Ascendance/teostra/mission810001/objective00/_fsm/ms810001_ob00_fsm00.fsmv2.41
+  natives/STM/Ascendance/teostra/mission810001/objective00/_fsm/ms810001_ob00_restorefsm.fsmv2.41
+  natives/STM/Ascendance/teostra/mission810001/objective00/_zone/ms810001_ob00_col.cset.6
+  natives/STM/Ascendance/teostra/mission810001/objective00/ms810001_ob00.pfb.18
+  natives/STM/Ascendance/teostra/mission810001/questtext.pfb.18
+  natives/STM/Ascendance/teostra/mission810001/questtext.user.3
+  natives/STM/Ascendance/teostra/mission810001/ui/enemyicon.tex.241106027
+  natives/STM/Ascendance/teostra/mission810001/ui/enemyicon.user.3
+  natives/STM/Ascendance/teostra/mission810001/ui/enemysketch.tex.241106027
+  natives/STM/Ascendance/teostra/mission810001/ui/rank.tex.241106027
+  natives/STM/Ascendance/teostra/mission810001/ui/rank.uvs.8
+  natives/STM/Ascendance/teostra/st103/pointgraph/combatareamovelayout/st103_enemycombatareamovelayout_m5.pog.12
+  natives/STM/Ascendance/teostra/st103/pointgraph/st103_enemycombatareamovelayoutlist.poglst.0
+  natives/STM/Ascendance/teostra/st103/pointgraph/st103_enemystrolllayoutlist.poglst.0
+  natives/STM/Ascendance/teostra/st103/pointgraph/st103_enemyuniquelifelayoutlist.poglst.0
+  natives/STM/Ascendance/teostra/st103/pointgraph/st103_teostra_points.pfb.18
+  natives/STM/Ascendance/teostra/st103/pointgraph/strolllayout/st103_em0027_00_0_enemystrolllayout.pog.12
+  natives/STM/Ascendance/teostra/st103/pointgraph/uniquelifelayout/st103_em0027_00_0_enemyuniquelifelayout.pog.12
+  natives/STM/Ascendance/teostra/st103/points.user.3
+  natives/STM/Ascendance/teostra/st103/weather.user.3
+  natives/STM/Ascendance/teostra/trace/basic.user.3
+  natives/STM/Ascendance/teostra/trace/control.user.3
+  natives/STM/Ascendance/teostra/trace/list.user.3
+  natives/STM/Ascendance/teostra/trace/text.user.3
   natives/STM/GameDesign/Accessory/_Prefab/Player/Acc012_020.pfb.18
   natives/STM/GameDesign/Accessory/_Prefab/Player/Acc012_021.pfb.18
   natives/STM/GameDesign/Accessory/_Prefab/Player/Acc013_120.pfb.18
@@ -6505,11 +7334,14 @@
   natives/STM/GameDesign/animal/userdata/poplotterytable/num/multiple_animalpopnumlotterytable000_2.user.3
   natives/STM/GameDesign/animal/userdata/poplotterytable/num/multiple_animalpopnumlotterytable001_2.user.3
   natives/STM/GameDesign/animal/userdata/poplotterytable/single/multiple_animalpopsinglelotterytable005.user.3
+  natives/STM/GameDesign/camera/cameraworkdata/huntcomplete/em0027/motionlist/em0027huntcompletemotioncameralist.mcamlist.22
+  natives/STM/GameDesign/camera/cameraworkdata/huntcomplete/em0167/motion_list/em0167huntcompletemotioncameralist.mcamlist.22
   natives/STM/GameDesign/camera/overlaptransparency/cameraoverlaptransparencycondition_em1166.user.3
   natives/STM/GameDesign/camera/overlaptransparency/cameraoverlaptransparencycondition_em1167.user.3
   natives/STM/GameDesign/camera/overlaptransparency/cameraoverlaptransparencycondition_em5228_00.user.3
 * natives/STM/GameDesign/catalog/00_00/data/hairstylecatalogue.user.3
 * natives/STM/GameDesign/common/basictutorial.user.3
+  natives/STM/GameDesign/common/enemy/em0027_00_0.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp00always.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp00combodetail.user.3
 * natives/STM/GameDesign/common/player/actionguide/actionguidedata_wp00name.user.3
@@ -6559,6 +7391,8 @@
   natives/STM/GameDesign/e_106/_prefab/hair/ch01_000_0530.pfb.18
   natives/STM/GameDesign/e_106/_prefab/hair/ch01_001_0526.pfb.18
   natives/STM/GameDesign/e_106/_prefab/hair/ch01_001_0530.pfb.18
+  natives/STM/GameDesign/enemy/_prefab/character/em0027_00_0.pfb.18
+  natives/STM/GameDesign/enemy/_prefab/character/em0167_00_0.pfb.18
   natives/STM/GameDesign/enemy/_prefab/character/em1166_00_0.pfb.18
   natives/STM/GameDesign/enemy/_prefab/character/em1167_00_0.pfb.18
   natives/STM/GameDesign/enemy/_prefab/character/em5007_10_0.pfb.18
@@ -6571,6 +7405,8 @@
   natives/STM/GameDesign/enemy/_prefab/character/em5230_00_0.pfb.18
   natives/STM/GameDesign/enemy/_prefab/character/em5231_00_0.pfb.18
   natives/STM/GameDesign/enemy/_prefab/character/em5320_00_0.pfb.18
+  natives/STM/GameDesign/enemy/_prefab/lostparts/em0027_00_lostparts_00.pfb.18
+  natives/STM/GameDesign/enemy/_prefab/package/em0027_00_0_pkg.pfb.18
   natives/STM/GameDesign/enemy/_prefab/package/em1166_00_0_pkg.pfb.18
   natives/STM/GameDesign/enemy/_prefab/package/em1167_00_0_pkg.pfb.18
   natives/STM/GameDesign/enemy/_prefab/package/em5007_10_0_pkg.pfb.18
@@ -6583,7 +7419,10 @@
   natives/STM/GameDesign/enemy/_prefab/package/em5230_00_0_pkg.pfb.18
   natives/STM/GameDesign/enemy/_prefab/package/em5231_00_0_pkg.pfb.18
   natives/STM/GameDesign/enemy/_prefab/package/em5320_00_0_pkg.pfb.18
+  natives/STM/GameDesign/enemy/_prefab/stageresident/em0027_00_0_stageresidentholder.pfb.18
   natives/STM/GameDesign/enemy/_prefab/system/acc011_203.pfb.18
+  natives/STM/GameDesign/enemy/_prefab/system/acc011_402.pfb.18
+  natives/STM/GameDesign/enemy/commondata/stageresident/data/em0027_00_0_stageresident.user.3
   natives/STM/GameDesign/enemy/commondata/stageresident/data/em5007_10_0_stageresident.user.3
   natives/STM/GameDesign/enemy/commondata/stageresident/data/em5012_00_0_stageresident.user.3
   natives/STM/GameDesign/enemy/commondata/stageresident/data/em5012_09_0_stageresident.user.3
@@ -6594,6 +7433,288 @@
   natives/STM/GameDesign/enemy/commondata/stageresident/data/em5230_00_0_stageresident.user.3
   natives/STM/GameDesign/enemy/commondata/stageresident/data/em5231_00_0_stageresident.user.3
   natives/STM/GameDesign/enemy/commondata/stageresident/data/em5320_00_0_stageresident.user.3
+  natives/STM/GameDesign/enemy/em0027/00/action/em0027_00_actionid.user.3
+  natives/STM/GameDesign/enemy/em0027/00/action/em0027_00_actionparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/animation/ikcontrol/em0027_00_ikctrlsetup.user.3
+  natives/STM/GameDesign/enemy/em0027/00/animation/ikcontrol/em0027_00_iklegspinectrlsetup.user.3
+  natives/STM/GameDesign/enemy/em0027/00/animation/ikcontrol/em0027_00_ikmultibonectrlsetup.user.3
+  natives/STM/GameDesign/enemy/em0027/00/btable/em0027_00_btable_areamove.user.3
+  natives/STM/GameDesign/enemy/em0027/00/btable/em0027_00_btable_attackstay.user.3
+  natives/STM/GameDesign/enemy/em0027/00/btable/em0027_00_btable_caution.user.3
+  natives/STM/GameDesign/enemy/em0027/00/btable/em0027_00_btable_combat.user.3
+  natives/STM/GameDesign/enemy/em0027/00/btable/em0027_00_btable_combatem.user.3
+  natives/STM/GameDesign/enemy/em0027/00/btable/em0027_00_btable_commonattack.user.3
+  natives/STM/GameDesign/enemy/em0027/00/btable/em0027_00_btable_damage.user.3
+  natives/STM/GameDesign/enemy/em0027/00/btable/em0027_00_btable_entryexit.user.3
+  natives/STM/GameDesign/enemy/em0027/00/btable/em0027_00_btable_find.user.3
+  natives/STM/GameDesign/enemy/em0027/00/btable/em0027_00_btable_flash.user.3
+  natives/STM/GameDesign/enemy/em0027/00/btable/em0027_00_btable_grapple.user.3
+  natives/STM/GameDesign/enemy/em0027/00/btable/em0027_00_btable_leadchase.user.3
+  natives/STM/GameDesign/enemy/em0027/00/btable/em0027_00_btable_life.user.3
+  natives/STM/GameDesign/enemy/em0027/00/btable/em0027_00_btable_loopinsurance.user.3
+  natives/STM/GameDesign/enemy/em0027/00/btable/em0027_00_btable_obstacle.user.3
+  natives/STM/GameDesign/enemy/em0027/00/btable/em0027_00_btable_returnareacenter.user.3
+  natives/STM/GameDesign/enemy/em0027/00/btable/em0027_00_btable_ride.user.3
+  natives/STM/GameDesign/enemy/em0027/00/btable/em0027_00_btable_rideother.user.3
+  natives/STM/GameDesign/enemy/em0027/00/btable/em0027_00_btable_statesign.user.3
+  natives/STM/GameDesign/enemy/em0027/00/btable/em0027_00_btablelist.user.3
+  natives/STM/GameDesign/enemy/em0027/00/btable/em0027_00_btableorderbank.user.3
+  natives/STM/GameDesign/enemy/em0027/00/btable/em0027_00_btableorderlist.user.3
+  natives/STM/GameDesign/enemy/em0027/00/btable/em0027_00_btablevariable.user.3
+  natives/STM/GameDesign/enemy/em0027/00/btable/em0027_00_btablevariablelist.user.3
+  natives/STM/GameDesign/enemy/em0027/00/collision/collider/em0027_00_attack.rcol.38
+  natives/STM/GameDesign/enemy/em0027/00/collision/collider/em0027_00_body.rcol.38
+  natives/STM/GameDesign/enemy/em0027/00/collision/collider/em0027_00_sensor.rcol.38
+  natives/STM/GameDesign/enemy/em0027/00/data/em0027_00_characterparampack.user.3
+  natives/STM/GameDesign/enemy/em0027/00/data/em0027_00_meshconstraintdata.user.3
+  natives/STM/GameDesign/enemy/em0027/00/data/em0027_00_param_actiondictionary.user.3
+  natives/STM/GameDesign/enemy/em0027/00/data/em0027_00_param_actionsync.user.3
+  natives/STM/GameDesign/enemy/em0027/00/data/em0027_00_param_angry.user.3
+  natives/STM/GameDesign/enemy/em0027/00/data/em0027_00_param_areamove.user.3
+  natives/STM/GameDesign/enemy/em0027/00/data/em0027_00_param_attackareaparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/data/em0027_00_param_basic.user.3
+  natives/STM/GameDesign/enemy/em0027/00/data/em0027_00_param_caution.user.3
+  natives/STM/GameDesign/enemy/em0027/00/data/em0027_00_param_combat.user.3
+  natives/STM/GameDesign/enemy/em0027/00/data/em0027_00_param_combatem.user.3
+  natives/STM/GameDesign/enemy/em0027/00/data/em0027_00_param_constraint.user.3
+  natives/STM/GameDesign/enemy/em0027/00/data/em0027_00_param_constraintassistdata.user.3
+  natives/STM/GameDesign/enemy/em0027/00/data/em0027_00_param_controlgm.user.3
+  natives/STM/GameDesign/enemy/em0027/00/data/em0027_00_param_dying.user.3
+  natives/STM/GameDesign/enemy/em0027/00/data/em0027_00_param_entrance.user.3
+  natives/STM/GameDesign/enemy/em0027/00/data/em0027_00_param_erasedie.user.3
+  natives/STM/GameDesign/enemy/em0027/00/data/em0027_00_param_feel.user.3
+  natives/STM/GameDesign/enemy/em0027/00/data/em0027_00_param_hagitori.user.3
+  natives/STM/GameDesign/enemy/em0027/00/data/em0027_00_param_legendarymr.user.3
+  natives/STM/GameDesign/enemy/em0027/00/data/em0027_00_param_parts.user.3
+  natives/STM/GameDesign/enemy/em0027/00/data/em0027_00_param_partsbreakreward.user.3
+  natives/STM/GameDesign/enemy/em0027/00/data/em0027_00_param_partseffect.user.3
+  natives/STM/GameDesign/enemy/em0027/00/data/em0027_00_param_partslost.user.3
+  natives/STM/GameDesign/enemy/em0027/00/data/em0027_00_param_relation.user.3
+  natives/STM/GameDesign/enemy/em0027/00/data/em0027_00_param_ride.user.3
+  natives/STM/GameDesign/enemy/em0027/00/data/em0027_00_param_sense.user.3
+  natives/STM/GameDesign/enemy/em0027/00/data/em0027_00_param_stamina.user.3
+  natives/STM/GameDesign/enemy/em0027/00/data/em0027_00_param_unique.user.3
+  natives/STM/GameDesign/enemy/em0027/00/data/em0027_00_param_uniqueleveledvalue.user.3
+  natives/STM/GameDesign/enemy/em0027/00/data/em0027_00_param_visual.user.3
+  natives/STM/GameDesign/enemy/em0027/00/data/em0027_00_parampack.user.3
+  natives/STM/GameDesign/enemy/em0027/00/data/teostra/emparambadcondition2.user.3
+  natives/STM/GameDesign/enemy/em0027/00/data/teostra/emparambadconditionpreset.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_bindvoiceeffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_bindvoicemainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_bite_explodeflameeffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_bite_flameeffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_boddypressflameeffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_boddypressflamemainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_closedbreath_neareffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_closedbreatheffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_ctriplechaseattack_finisheffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_diagonalbiteeffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_dusrtimelimit_s_shorteffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_dusrtimelimit_s_shortmainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_dust_explosion_meffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_dust_explosion_mmainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_dust_explosion_seffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_dust_explosion_smainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_dust_leffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_dust_lmainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_dust_meffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_dust_mmainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_dust_seffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_dust_smainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_dusteffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_dustexplosion_hotaireffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_dustexplosioneffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_dustexplosionmainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_dustignition_quickmoveeffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_dustignition_quickmovemainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_dustignition_slowmoveeffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_dustignition_slowmovemainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_dustignitioneffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_dustignitionfloateffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_dustignitionfloatmainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_dustignitionmainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_dustl_hotaireffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_dustl_hotairmainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_dustmainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_dusttimelimit_leffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_dusttimelimit_lmainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_dusttimelimit_meffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_dusttimelimit_mmainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_dusttimelimit_quickmoveeffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_dusttimelimit_quickmovemainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_dusttimelimit_seffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_dusttimelimit_slowmoveeffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_dusttimelimit_slowmovemainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_dusttimelimit_smainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_dusttimelimiteffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_dusttimelimitfloateffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_dusttimelimitfloatmainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_dusttimelimitmainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_emberseffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_embersmainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_explosionl_hotairmainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_explosionleffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_explosionlmainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_explosionmeffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_explosionmmainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_explosionseffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_explosionsmainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_flamebreathflyleffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_flamebreathflylmainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_flamebreathflyseffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_flamebreathflysmainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_flamebreathlaftereffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_flamebreathlaftermainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_flamebreathleffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_flamebreathlmainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_flamebreathsaftereffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_flamebreathsaftermainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_flamebreathseffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_flamebreathsmainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_flameleffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_flamelmainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_flamem_damagecountereffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_flamemeffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_flamemmainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_flameseffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_flamesmainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_novaexplosioneffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_novaexplosionmainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_novasigneffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_novasignmainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_resethotairaddhit_oneeffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_resethotairaddhit_onemainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_resethotairaddhit_secondeffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_resethotairaddhit_secondmainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_resethotairemissionchaseeffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_resethotairemissionchasemainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_resethotairemissioneffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_resethotairemissionmainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_resethotairlandinglv1effectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_resethotairlandinglv1mainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_resethotairlandinglv2_chaseeffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_resethotairlandinglv2_chasemainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_resethotairlandinglv2effectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_resethotairlandinglv2mainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_rockexplode_reserveeffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_rockexplode_reservemainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_rockexploveeffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_rockexplovemainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_shell.pfb.18
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_shell_attack.rcol.38
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_shellcreatorinfo.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_shelllist.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_shelloem.pfb.18
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_smallnova2_threeway_explosioneffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_smallnova2_threeway_explosionmainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_smallnova2_threewayeffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_smallnova2_threewaymainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_smallnova_threeway_explosioneffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_smallnova_threeway_explosionmainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_smallnova_threewayeffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_smallnova_threewaymainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_superdustexplosioneffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_superdustexplosionmainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_supernova_dusteffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_supernova_dustexplosioneffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_supernova_dustexplosionmainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_supernova_dustmainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_supernovaeffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_supernovamainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_supernovaseffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_supernovasmainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_trample_novaeffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_trample_novamainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_windpressureeffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_windpressuremainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_windpressureshoteffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_windpressureshotmainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_zero_distance_nova_omeneffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_zero_distance_nova_omenmainparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_zero_distance_novaeffectparam.user.3
+  natives/STM/GameDesign/enemy/em0027/00/shell/em0027_00_zero_distance_novamainparam.user.3
+  natives/STM/GameDesign/enemy/em0167/00/action/em0167_00_actionid.user.3
+  natives/STM/GameDesign/enemy/em0167/00/action/em0167_00_actionparam.user.3
+  natives/STM/GameDesign/enemy/em0167/00/animation/ikcontrol/em0167_00_ikctrlsetup.user.3
+  natives/STM/GameDesign/enemy/em0167/00/animation/ikcontrol/em0167_00_iklegspinectrlsetup.user.3
+  natives/STM/GameDesign/enemy/em0167/00/animation/ikcontrol/em0167_00_ikmultibonectrlsetup.user.3
+  natives/STM/GameDesign/enemy/em0167/00/btable/em0167_00_btable_areamove.user.3
+  natives/STM/GameDesign/enemy/em0167/00/btable/em0167_00_btable_attackstay.user.3
+  natives/STM/GameDesign/enemy/em0167/00/btable/em0167_00_btable_caution.user.3
+  natives/STM/GameDesign/enemy/em0167/00/btable/em0167_00_btable_combat.user.3
+  natives/STM/GameDesign/enemy/em0167/00/btable/em0167_00_btable_combatem.user.3
+  natives/STM/GameDesign/enemy/em0167/00/btable/em0167_00_btable_commonattack.user.3
+  natives/STM/GameDesign/enemy/em0167/00/btable/em0167_00_btable_damage.user.3
+  natives/STM/GameDesign/enemy/em0167/00/btable/em0167_00_btable_entryexit.user.3
+  natives/STM/GameDesign/enemy/em0167/00/btable/em0167_00_btable_find.user.3
+  natives/STM/GameDesign/enemy/em0167/00/btable/em0167_00_btable_flash.user.3
+  natives/STM/GameDesign/enemy/em0167/00/btable/em0167_00_btable_gatherleader.user.3
+  natives/STM/GameDesign/enemy/em0167/00/btable/em0167_00_btable_grapple.user.3
+  natives/STM/GameDesign/enemy/em0167/00/btable/em0167_00_btable_hunt.user.3
+  natives/STM/GameDesign/enemy/em0167/00/btable/em0167_00_btable_life.user.3
+  natives/STM/GameDesign/enemy/em0167/00/btable/em0167_00_btable_loopinsurance.user.3
+  natives/STM/GameDesign/enemy/em0167/00/btable/em0167_00_btable_obstacle.user.3
+  natives/STM/GameDesign/enemy/em0167/00/btable/em0167_00_btable_predator.user.3
+  natives/STM/GameDesign/enemy/em0167/00/btable/em0167_00_btable_reactiongm.user.3
+  natives/STM/GameDesign/enemy/em0167/00/btable/em0167_00_btable_returnareacenter.user.3
+  natives/STM/GameDesign/enemy/em0167/00/btable/em0167_00_btable_ride.user.3
+  natives/STM/GameDesign/enemy/em0167/00/btable/em0167_00_btable_rideother.user.3
+  natives/STM/GameDesign/enemy/em0167/00/btable/em0167_00_btable_statesign.user.3
+  natives/STM/GameDesign/enemy/em0167/00/btable/em0167_00_btable_takeoutapproach.user.3
+  natives/STM/GameDesign/enemy/em0167/00/btable/em0167_00_btable_unique00.user.3
+  natives/STM/GameDesign/enemy/em0167/00/btable/em0167_00_btable_unique01.user.3
+  natives/STM/GameDesign/enemy/em0167/00/btable/em0167_00_btablelist.user.3
+  natives/STM/GameDesign/enemy/em0167/00/btable/em0167_00_btableorderbank.user.3
+  natives/STM/GameDesign/enemy/em0167/00/btable/em0167_00_btableorderlist.user.3
+  natives/STM/GameDesign/enemy/em0167/00/btable/em0167_00_btablevariable.user.3
+  natives/STM/GameDesign/enemy/em0167/00/btable/em0167_00_btablevariablelist.user.3
+  natives/STM/GameDesign/enemy/em0167/00/collision/collider/em0167_00_attack.rcol.38
+  natives/STM/GameDesign/enemy/em0167/00/collision/collider/em0167_00_body.rcol.38
+  natives/STM/GameDesign/enemy/em0167/00/collision/collider/em0167_00_sensor.rcol.38
+  natives/STM/GameDesign/enemy/em0167/00/data/araketa/emparambadcondition2.user.3
+  natives/STM/GameDesign/enemy/em0167/00/data/araketa/emparambadconditionpreset.user.3
+  natives/STM/GameDesign/enemy/em0167/00/data/em0167_00_characterparampack.user.3
+  natives/STM/GameDesign/enemy/em0167/00/data/em0167_00_meshconstraintdata.user.3
+  natives/STM/GameDesign/enemy/em0167/00/data/em0167_00_param_actiondictionary.user.3
+  natives/STM/GameDesign/enemy/em0167/00/data/em0167_00_param_actionsync.user.3
+  natives/STM/GameDesign/enemy/em0167/00/data/em0167_00_param_angry.user.3
+  natives/STM/GameDesign/enemy/em0167/00/data/em0167_00_param_attackareaparam.user.3
+  natives/STM/GameDesign/enemy/em0167/00/data/em0167_00_param_caution.user.3
+  natives/STM/GameDesign/enemy/em0167/00/data/em0167_00_param_combat.user.3
+  natives/STM/GameDesign/enemy/em0167/00/data/em0167_00_param_combatem.user.3
+  natives/STM/GameDesign/enemy/em0167/00/data/em0167_00_param_constraint.user.3
+  natives/STM/GameDesign/enemy/em0167/00/data/em0167_00_param_dying.user.3
+  natives/STM/GameDesign/enemy/em0167/00/data/em0167_00_param_erasedie.user.3
+  natives/STM/GameDesign/enemy/em0167/00/data/em0167_00_param_feel.user.3
+  natives/STM/GameDesign/enemy/em0167/00/data/em0167_00_param_group.user.3
+  natives/STM/GameDesign/enemy/em0167/00/data/em0167_00_param_hagitori.user.3
+  natives/STM/GameDesign/enemy/em0167/00/data/em0167_00_param_legendarymr.user.3
+  natives/STM/GameDesign/enemy/em0167/00/data/em0167_00_param_parts.user.3
+  natives/STM/GameDesign/enemy/em0167/00/data/em0167_00_param_partsbreakreward.user.3
+  natives/STM/GameDesign/enemy/em0167/00/data/em0167_00_param_partseffect.user.3
+  natives/STM/GameDesign/enemy/em0167/00/data/em0167_00_param_relation.user.3
+  natives/STM/GameDesign/enemy/em0167/00/data/em0167_00_param_ride.user.3
+  natives/STM/GameDesign/enemy/em0167/00/data/em0167_00_param_scale.user.3
+  natives/STM/GameDesign/enemy/em0167/00/data/em0167_00_param_sense.user.3
+  natives/STM/GameDesign/enemy/em0167/00/data/em0167_00_param_stamina.user.3
+  natives/STM/GameDesign/enemy/em0167/00/data/em0167_00_param_unique.user.3
+  natives/STM/GameDesign/enemy/em0167/00/data/em0167_00_param_visual.user.3
+  natives/STM/GameDesign/enemy/em0167/00/shell/em0167_00_backjetjabattackmainparam.user.3
+  natives/STM/GameDesign/enemy/em0167/00/shell/em0167_00_backjetjabeffectparam.user.3
+  natives/STM/GameDesign/enemy/em0167/00/shell/em0167_00_backjetjabmainparam.user.3
+  natives/STM/GameDesign/enemy/em0167/00/shell/em0167_00_backjettakeoff_attackeffectparam.user.3
+  natives/STM/GameDesign/enemy/em0167/00/shell/em0167_00_backjettakeoff_attackmainparam.user.3
+  natives/STM/GameDesign/enemy/em0167/00/shell/em0167_00_backjettakeoff_windeffectparam.user.3
+  natives/STM/GameDesign/enemy/em0167/00/shell/em0167_00_backjettakeoff_windmainparam.user.3
+  natives/STM/GameDesign/enemy/em0167/00/shell/em0167_00_bindvoiceeffectparam.user.3
+  natives/STM/GameDesign/enemy/em0167/00/shell/em0167_00_bindvoicemainparam.user.3
+  natives/STM/GameDesign/enemy/em0167/00/shell/em0167_00_formationattackimpactmainparam.user.3
+  natives/STM/GameDesign/enemy/em0167/00/shell/em0167_00_jetstepattackimpactmainparam.user.3
+  natives/STM/GameDesign/enemy/em0167/00/shell/em0167_00_shell.pfb.18
+  natives/STM/GameDesign/enemy/em0167/00/shell/em0167_00_shell_attack.rcol.38
+  natives/STM/GameDesign/enemy/em0167/00/shell/em0167_00_shellcreatorinfo.user.3
+  natives/STM/GameDesign/enemy/em0167/00/shell/em0167_00_shelllist.user.3
+  natives/STM/GameDesign/enemy/em0167/00/shell/em0167_00_shelloem.pfb.18
   natives/STM/GameDesign/enemy/em1166/00/accessory/em1166_00_accessorylist.user.3
   natives/STM/GameDesign/enemy/em1166/00/action/em1166_00_actionid.user.3
   natives/STM/GameDesign/enemy/em1166/00/action/em1166_00_actionparam.user.3
@@ -6797,6 +7918,7 @@
   natives/STM/GameDesign/enemy/em5320/00/data/em5320_00_param_unique.user.3
   natives/STM/GameDesign/enemy/em5320/00/data/em5320_00_param_visual.user.3
   natives/STM/GameDesign/enemy/em5320/00/data/em5320_00_parampack.user.3
+  natives/STM/GameDesign/enemy/package/em0027_00_0_pkg.user.3
   natives/STM/GameDesign/enemy/package/em1166_00_0_pkg.user.3
   natives/STM/GameDesign/enemy/package/em1167_00_0_pkg.user.3
   natives/STM/GameDesign/enemy/package/em5007_10_0_pkg.user.3
@@ -6829,6 +7951,8 @@
   natives/STM/GameDesign/enemy/prop/_prefab/entity/emprop0100_02_entity.pfb.18
   natives/STM/GameDesign/enemy/prop/_prefab/entity/emprop1002_00_entity.pfb.18
   natives/STM/GameDesign/enemy/prop/_prefab/entity/emprop1002_01_entity.pfb.18
+  natives/STM/GameDesign/enemy/resident/em0027_00_0_resident.user.3
+  natives/STM/GameDesign/enemy/resident/em0167_00_0_resident.user.3
   natives/STM/GameDesign/enemy/resident/em1166_00_0_resident.user.3
   natives/STM/GameDesign/enemy/resident/em1167_00_0_resident.user.3
   natives/STM/GameDesign/enemy/resident/em5007_10_0_resident.user.3
@@ -6843,6 +7967,7 @@
   natives/STM/GameDesign/enemy/resident/em5320_00_0_resident.user.3
   natives/STM/GameDesign/environment/pointgraph/pointgraph_edgeopacity_tornado.pog.12
   natives/STM/GameDesign/environment/pointgraph/pointgraphlist_edgeopacity_tornado.poglst.0
+  natives/STM/GameDesign/environment/prefab/elderdragonweathereffect.pfb.18
   natives/STM/GameDesign/environment/userdata/floatingobjectmovesetting_st106_00.user.3
   natives/STM/GameDesign/environment/userdata/floatingobjectmovesetting_st106_01.user.3
 * natives/STM/GameDesign/event/evc/evc2060/evc2060.scn.21
@@ -6902,6 +8027,9 @@
   natives/STM/GameDesign/facility/actingparam/st106bc_supportcatleader.user.3
   natives/STM/GameDesign/facility/actingparam/st106bc_supportcatleader_collider.pfb.18
   natives/STM/GameDesign/gimmick/_prefab/gm001_021_00.pfb.18
+  natives/STM/GameDesign/gimmick/_prefab/gm030_157_00.pfb.18
+  natives/STM/GameDesign/gimmick/_prefab/gm030_158_00.pfb.18
+  natives/STM/GameDesign/gimmick/_prefab/gm030_159_00.pfb.18
   natives/STM/GameDesign/gimmick/_prefab/gm034_209_00.pfb.18
   natives/STM/GameDesign/gimmick/_prefab/gm034_210_00.pfb.18
   natives/STM/GameDesign/gimmick/_prefab/gm043_000_00.pfb.18
@@ -6921,6 +8049,20 @@
   natives/STM/GameDesign/gimmick/gm001/gm001_021/shell/gm001_021_shelloem.pfb.18
   natives/STM/GameDesign/gimmick/gm001/gm001_021/userdata/gm001_021_interactdata.user.3
   natives/STM/GameDesign/gimmick/gm001/gm001_021_00/gm001_021_00_commonparam.user.3
+  natives/STM/GameDesign/gimmick/gm030/gm030_157/accessory/gm030_157_accessorylist.user.3
+  natives/STM/GameDesign/gimmick/gm030/gm030_157/collision/gm030_157_sensor.rcol.38
+  natives/STM/GameDesign/gimmick/gm030/gm030_157/userdata/gm030_157_interactdata.user.3
+  natives/STM/GameDesign/gimmick/gm030/gm030_157_00/gm030_157_00_commonparam.user.3
+  natives/STM/GameDesign/gimmick/gm030/gm030_158/accessory/gm030_158_accessorylist.user.3
+  natives/STM/GameDesign/gimmick/gm030/gm030_158/collision/gm030_158_sensor.rcol.38
+  natives/STM/GameDesign/gimmick/gm030/gm030_158/userdata/gm030_158_interactdata.user.3
+  natives/STM/GameDesign/gimmick/gm030/gm030_158_00/gm030_158_00_commonparam.user.3
+  natives/STM/GameDesign/gimmick/gm030/gm030_159/accessory/gm030_159_accessorylist.user.3
+  natives/STM/GameDesign/gimmick/gm030/gm030_159/collision/gm030_159_sensor.rcol.38
+  natives/STM/GameDesign/gimmick/gm030/gm030_159/userdata/gm030_159_interactdata.user.3
+  natives/STM/GameDesign/gimmick/gm030/gm030_159_00/gm030_159_00_commonparam.user.3
+  natives/STM/GameDesign/gimmick/gm030/gm030_211/collision/gm030_211_sensor.rcol.38
+  natives/STM/GameDesign/gimmick/gm030/gm030_212/collision/gm030_212_sensor.rcol.38
   natives/STM/GameDesign/gimmick/gm034/gm034_209/collision/gm034_209_sensor.rcol.38
   natives/STM/GameDesign/gimmick/gm034/gm034_209/minicomponent/gm034_209_mcparamgetreward.user.3
   natives/STM/GameDesign/gimmick/gm034/gm034_209/minicomponent/gm034_209_mcparamgroundforcebroken.user.3
@@ -7064,12 +8206,25 @@
   natives/STM/GameDesign/gui/common/_prefab/actionguidancetexture/actionguidancetex0420.pfb.18
   natives/STM/GameDesign/gui/common/_prefab/actionguidancetexture/actionguidancetex0422.pfb.18
   natives/STM/GameDesign/gui/common/_prefab/actionguidancetexture/actionguidancetex0423.pfb.18
+  natives/STM/GameDesign/gui/common/_prefab/enemyreportbosssketchtexture/enemyreportbosssketch_em0027_00_0.pfb.18
+  natives/STM/GameDesign/gui/common/_prefab/enemyreportbosssketchtexture/enemyreportbosssketch_em0167_00_0.pfb.18
 * natives/STM/GameDesign/gui/common/_userdata/actionguidancegaugetexturedata.user.3
 * natives/STM/GameDesign/gui/common/_userdata/actionguidancemoviedata.user.3
 * natives/STM/GameDesign/gui/common/_userdata/actionguidancetexturedata.user.3
 * natives/STM/GameDesign/gui/common/_userdata/guicontentsmaskdata.user.3
   natives/STM/GameDesign/gui/gui060000/model/_prefab/mapmodel_st106.pfb.18
   natives/STM/GameDesign/gui/gui060000/model/_userdata/st106_mapstagemodeldata.user.3
+  natives/STM/GameDesign/mission/mission810001/em0027/em0027_00_0_pkg.pfb.18
+  natives/STM/GameDesign/mission/mission810001/em0027/em0027_00_0_pkg.user.3
+  natives/STM/GameDesign/mission/mission810001/em0027/em0027_00_0_resident.user.3
+  natives/STM/GameDesign/mission/mission810001/em0027/em0027_00_0_stageresident.user.3
+  natives/STM/GameDesign/mission/mission810001/em0027/em0027_00_0_stageresidentholder.pfb.18
+  natives/STM/GameDesign/mission/mission810001/em0027/em0027_00_param_angry.user.3
+  natives/STM/GameDesign/mission/mission810001/em0027/em0027_00_param_constraint.user.3
+  natives/STM/GameDesign/mission/mission810001/em0027/em0027_00_param_partsbreakreward.user.3
+  natives/STM/GameDesign/mission/mission810001/em0027/em0027_00_param_partslost.user.3
+  natives/STM/GameDesign/mission/mission810001/em0027/em0027_00_parampack.user.3
+  natives/STM/GameDesign/mission/mission810001/em0027/enemypackagelist.user.3
   natives/STM/GameDesign/npc/_prefab/model/human/ch04_106_0000.pfb.18
   natives/STM/GameDesign/npc/_prefab/model/humanface/ch00_607_0000.pfb.18
   natives/STM/GameDesign/npc/character/expmain/npc101_02_001/data/npc101_02_001_hunterequip.user.3
@@ -7209,6 +8364,9 @@
   natives/STM/GameDesign/npc/partner/aithinkdata/advisor/u00001/1_aitablelayer/advlifeu00001_st206_freeact_aitablelayer.user.3
   natives/STM/GameDesign/npc/partner/aithinkdata/advisor/u00001/2_aitableaction/advlifeu00001_st206_wait_aitableaction.user.3
   natives/STM/GameDesign/npc/partner/aithinkdata/advisor/u00001/6_taskdata/advlifeu00001_st206_wait_taskdata.user.3
+  natives/STM/GameDesign/npc/partner/commondata/emcommon/em0027_00_emcommondata.user.3
+  natives/STM/GameDesign/npc/partner/commondata/emparts/em0027_00_empartsdata.user.3
+  natives/STM/GameDesign/npc/partner/commondata/emshell/em0027_00_emobstacleshelldata.user.3
   natives/STM/GameDesign/stage/st106/_export/ecol_grid/colgrid_64_n01_n01_n03_e.mcol.24022
   natives/STM/GameDesign/stage/st106/_export/ecol_grid/colgrid_64_n01_n01_n04_e.mcol.24022
   natives/STM/GameDesign/stage/st106/_export/ecol_grid/colgrid_64_n01_n01_n05_e.mcol.24022
@@ -14628,6 +15786,8 @@
 * natives/STM/GameDesign/text/reference/refitem.msg.23
 * natives/STM/GameDesign/text/reference/refmenu.msg.23
 * natives/STM/GameDesign/text/reference/refquest.msg.23
+  natives/STM/MaterialShader/Variation/Em027_BaseAlpha_Emit.mmtr.240906211
+  natives/STM/MaterialShader/Variation/Em27Alpha_Emit_RoughTransparent.mmtr.240906211
   natives/STM/MaterialShader/Variation/VFX_Standard_Unique_FPL.mmtr.240906211
   natives/STM/MaterialShader/Variation/VFX_Transparent_SFC_WP11.mmtr.240906211
   natives/STM/MaterialShader/Variation/VFX_Transparent_Unique_Bn_W11.mmtr.240906211
@@ -14677,6 +15837,10 @@
   natives/STM/MaterialShader/Variation/decal_basealpha_tile_flow_scroll_fixalpha_volumeblend_vcolor.mmtr.240906211
   natives/STM/MaterialShader/Variation/du_ch90_167_0000.mmtr.240906211
   natives/STM/MaterialShader/Variation/du_ch91_vat.mmtr.240906211
+  natives/STM/MaterialShader/Variation/du_okmr04.mmtr.240906211
+  natives/STM/MaterialShader/Variation/du_okmr04_hair.mmtr.240906211
+  natives/STM/MaterialShader/Variation/du_okmr04_hair_ribbon.mmtr.240906211
+  natives/STM/MaterialShader/Variation/du_okmr04_shellfur.mmtr.240906211
   natives/STM/MaterialShader/Variation/simple_alba_uvscroll_bab.mmtr.240906211
   natives/STM/MaterialShader/Variation/su_basealpha_emit_fx_roughtransparent_sdfshadow.mmtr.240906211
   natives/STM/MaterialShader/Variation/volumedecal_noiseemit_fx_babfx.mmtr.240906211
@@ -15035,12 +16199,271 @@
 * natives/STM/Motion/Porter/Common/pt00_common.motbank.4
 * natives/STM/Motion/Porter/Common/pt00_common_mcb.user.3
 * natives/STM/Motion/Porter/Common/pt00_common_meb.user.3
+  natives/STM/Motion/enemy/em0024/00/common/jointmap/em0024_jointgroup.user.3
+  natives/STM/Motion/enemy/em0024/00/em0024_00/em0024_00.motlist.992
+  natives/STM/Motion/enemy/em0024/00/em0024_00/em0024_00_mct.user.3
+  natives/STM/Motion/enemy/em0024/00/em0024_00/em0024_00_mex.user.3
+  natives/STM/Motion/enemy/em0024/00/em0024_00_meb.user.3
+  natives/STM/Motion/enemy/em0024/00/em0024_01/em0024_01.motlist.992
+  natives/STM/Motion/enemy/em0024/00/em0024_01/em0024_01_mct.user.3
+  natives/STM/Motion/enemy/em0024/00/em0024_01/em0024_01_mex.user.3
+  natives/STM/Motion/enemy/em0024/00/em0024_02/em0024_02_mex.user.3
+  natives/STM/Motion/enemy/em0024/00/em0024_03/em0024_03.motlist.992
+  natives/STM/Motion/enemy/em0024/00/em0024_03/em0024_03_mct.user.3
+  natives/STM/Motion/enemy/em0024/00/em0024_03/em0024_03_mex.user.3
+  natives/STM/Motion/enemy/em0024/00/em0024_04/em0024_04.motlist.992
+  natives/STM/Motion/enemy/em0024/00/em0024_04/em0024_04_mct.user.3
+  natives/STM/Motion/enemy/em0024/00/em0024_04/em0024_04_mex.user.3
+  natives/STM/Motion/enemy/em0024/00/em0024_05/em0024_05_mct.user.3
+  natives/STM/Motion/enemy/em0024/00/em0024_05/em0024_05_mex.user.3
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_100.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_101.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_102.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_103.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_104.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_105.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_107.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_108.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_109.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_110.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_111.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_112.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_114.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_115.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_116.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_117.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_118.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_119.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_121.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_122.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_123.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_124.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_125.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_126.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_128.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_129.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_130.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_131.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_132.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_133.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_142.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_143.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_144.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_146.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_147.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_148.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_153.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_154.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_155.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_167.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_168.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_169.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_174.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_175.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_176.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_178.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_179.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_180.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_182.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_185.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_186.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_187.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_189.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_190.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_191.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_193.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_194.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_195.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_197.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_198.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_199.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_201.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_202.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_203.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_205.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_206.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_216_loop.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_220.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_221.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_222.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_223.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_225.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_227.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_228.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_229.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_230.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_261.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_262.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_263.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_266.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_267.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_268.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_271.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_05/fbx/em0024_05_272.mot.932
+  natives/STM/Motion/enemy/em0024/00/em0024_06/em0024_06.motlist.992
+  natives/STM/Motion/enemy/em0024/00/em0024_06/em0024_06_mct.user.3
+  natives/STM/Motion/enemy/em0024/00/em0024_06/em0024_06_mex.user.3
+  natives/STM/Motion/enemy/em0024/00/em0024_09/em0024_09.motlist.992
+  natives/STM/Motion/enemy/em0024/00/em0024_09/em0024_09_mct.user.3
+  natives/STM/Motion/enemy/em0024/00/em0024_09/em0024_09_mex.user.3
+  natives/STM/Motion/enemy/em0024/00/em0024_10/em0024_10_mex.user.3
+  natives/STM/Motion/enemy/em0024/00/em0024_detach/em0024_00_tail_mex.user.3
+  natives/STM/Motion/enemy/em0024/00/em0024_tree/em0024_tree.motlist.992
+  natives/STM/Motion/enemy/em0024/00/em0024_tree/em0024_tree_mct.user.3
+  natives/STM/Motion/enemy/em0024/00/em0024_tree/em0024_tree_mex.user.3
+  natives/STM/Motion/enemy/em0027/00/common/bendfilter/em0027_benddash.user.3
+  natives/STM/Motion/enemy/em0027/00/common/bendfilter/em0027_bendfly.user.3
+  natives/STM/Motion/enemy/em0027/00/common/bendfilter/em0027_bendwalk.user.3
+  natives/STM/Motion/enemy/em0027/00/common/em0027_trapivy.user.3
+  natives/STM/Motion/enemy/em0027/00/common/ik/em0027_iklegspine.ikls.28
+  natives/STM/Motion/enemy/em0027/00/common/ik/em0027_ikmultibone.ikmulti.4
+  natives/STM/Motion/enemy/em0027/00/common/ik/em0027_shockabsorberparameter.user.3
+  natives/STM/Motion/enemy/em0027/00/common/jointlod/em0027_jointlod.jointlodgroup.2
+  natives/STM/Motion/enemy/em0027/00/common/jointmap/em0027_jointgroup.user.3
+  natives/STM/Motion/enemy/em0027/00/common/jointmap/em0027_jointmap.jmap.26
+  natives/STM/Motion/enemy/em0027/00/common/lookat/em0027_lookat2.iklookat2.26
+  natives/STM/Motion/enemy/em0027/00/common/movebank/em0027_movebank_air.user.3
+  natives/STM/Motion/enemy/em0027/00/common/movebank/em0027_movebank_dash.user.3
+  natives/STM/Motion/enemy/em0027/00/common/movebank/em0027_movebank_walk.user.3
+  natives/STM/Motion/enemy/em0027/00/common/movebank/em0027_movebankpack.user.3
+  natives/STM/Motion/enemy/em0027/00/common/movebank/em0027_movebanksetting.user.3
+  natives/STM/Motion/enemy/em0027/00/em0027_00.motbank.4
+  natives/STM/Motion/enemy/em0027/00/em0027_00/em0027_00.motlist.992
+  natives/STM/Motion/enemy/em0027/00/em0027_00/em0027_00_mct.user.3
+  natives/STM/Motion/enemy/em0027/00/em0027_00/em0027_00_mex.user.3
+  natives/STM/Motion/enemy/em0027/00/em0027_00_mcb.user.3
+  natives/STM/Motion/enemy/em0027/00/em0027_00_meb.user.3
+  natives/STM/Motion/enemy/em0027/00/em0027_01/em0027_01.motlist.992
+  natives/STM/Motion/enemy/em0027/00/em0027_01/em0027_01_mct.user.3
+  natives/STM/Motion/enemy/em0027/00/em0027_01/em0027_01_mex.user.3
+  natives/STM/Motion/enemy/em0027/00/em0027_02/em0027_02.motlist.992
+  natives/STM/Motion/enemy/em0027/00/em0027_02/em0027_02_mct.user.3
+  natives/STM/Motion/enemy/em0027/00/em0027_02/em0027_02_mex.user.3
+  natives/STM/Motion/enemy/em0027/00/em0027_03/em0027_03.motlist.992
+  natives/STM/Motion/enemy/em0027/00/em0027_03/em0027_03_mct.user.3
+  natives/STM/Motion/enemy/em0027/00/em0027_03/em0027_03_mex.user.3
+  natives/STM/Motion/enemy/em0027/00/em0027_04/em0027_04.motlist.992
+  natives/STM/Motion/enemy/em0027/00/em0027_04/em0027_04_mct.user.3
+  natives/STM/Motion/enemy/em0027/00/em0027_04/em0027_04_mex.user.3
+  natives/STM/Motion/enemy/em0027/00/em0027_05/em0027_05.motlist.992
+  natives/STM/Motion/enemy/em0027/00/em0027_05/em0027_05_mct.user.3
+  natives/STM/Motion/enemy/em0027/00/em0027_05/em0027_05_mex.user.3
+  natives/STM/Motion/enemy/em0027/00/em0027_06/em0027_06.motlist.992
+  natives/STM/Motion/enemy/em0027/00/em0027_06/em0027_06_mct.user.3
+  natives/STM/Motion/enemy/em0027/00/em0027_06/em0027_06_mex.user.3
+  natives/STM/Motion/enemy/em0027/00/em0027_08/em0027_08.motlist.992
+  natives/STM/Motion/enemy/em0027/00/em0027_08/em0027_08_mct.user.3
+  natives/STM/Motion/enemy/em0027/00/em0027_08/em0027_08_mex.user.3
+  natives/STM/Motion/enemy/em0027/00/em0027_09/em0027_09.motlist.992
+  natives/STM/Motion/enemy/em0027/00/em0027_09/em0027_09_mct.user.3
+  natives/STM/Motion/enemy/em0027/00/em0027_09/em0027_09_mex.user.3
+  natives/STM/Motion/enemy/em0027/00/em0027_detach/em0027_00_tail.motlist.992
+  natives/STM/Motion/enemy/em0027/00/em0027_detach/em0027_00_tail_mct.user.3
+  natives/STM/Motion/enemy/em0027/00/em0027_detach/em0027_00_tail_mex.user.3
+  natives/STM/Motion/enemy/em0027/00/em0027_tree/em0027_tree.motlist.992
+  natives/STM/Motion/enemy/em0027/00/em0027_tree/em0027_tree_mct.user.3
+  natives/STM/Motion/enemy/em0027/00/em0027_tree/em0027_tree_mex.user.3
+  natives/STM/Motion/enemy/em0167/00/common/bendfilter/em0167_benddash.user.3
+  natives/STM/Motion/enemy/em0167/00/common/bendfilter/em0167_bendfly.user.3
+  natives/STM/Motion/enemy/em0167/00/common/bendfilter/em0167_bendwalk.user.3
+  natives/STM/Motion/enemy/em0167/00/common/em0167_trapivy.user.3
+  natives/STM/Motion/enemy/em0167/00/common/ik/em0167_iklegspine.ikls.28
+  natives/STM/Motion/enemy/em0167/00/common/ik/em0167_ikmultibone.ikmulti.4
+  natives/STM/Motion/enemy/em0167/00/common/ik/em0167_shockabsorberparameter.user.3
+  natives/STM/Motion/enemy/em0167/00/common/jointlod/em0167_jointlod.jointlodgroup.2
   natives/STM/Motion/enemy/em0167/00/common/jointmap/em0167_jointmap.jmap.26
+  natives/STM/Motion/enemy/em0167/00/common/lookat/em0167_lookat2.iklookat2.26
+  natives/STM/Motion/enemy/em0167/00/common/movebank/em0167_movebank_air.user.3
+  natives/STM/Motion/enemy/em0167/00/common/movebank/em0167_movebank_dash.user.3
+  natives/STM/Motion/enemy/em0167/00/common/movebank/em0167_movebankpack.user.3
+  natives/STM/Motion/enemy/em0167/00/common/movebank/em0167_movebanksetting.user.3
   natives/STM/Motion/enemy/em0167/00/em0167_00.motbank.4
   natives/STM/Motion/enemy/em0167/00/em0167_00/em0167_00.motlist.992
+  natives/STM/Motion/enemy/em0167/00/em0167_00/em0167_00_mct.user.3
+  natives/STM/Motion/enemy/em0167/00/em0167_00/em0167_00_mex.user.3
+  natives/STM/Motion/enemy/em0167/00/em0167_00_mcb.user.3
+  natives/STM/Motion/enemy/em0167/00/em0167_00_meb.user.3
   natives/STM/Motion/enemy/em0167/00/em0167_01/em0167_01.motlist.992
+  natives/STM/Motion/enemy/em0167/00/em0167_01/em0167_01_mct.user.3
+  natives/STM/Motion/enemy/em0167/00/em0167_01/em0167_01_mex.user.3
+  natives/STM/Motion/enemy/em0167/00/em0167_02/em0167_02_mct.user.3
+  natives/STM/Motion/enemy/em0167/00/em0167_02/em0167_02_mex.user.3
+  natives/STM/Motion/enemy/em0167/00/em0167_03/em0167_03_mct.user.3
+  natives/STM/Motion/enemy/em0167/00/em0167_03/em0167_03_mex.user.3
   natives/STM/Motion/enemy/em0167/00/em0167_04/em0167_04.motlist.992
+  natives/STM/Motion/enemy/em0167/00/em0167_04/em0167_04_mct.user.3
+  natives/STM/Motion/enemy/em0167/00/em0167_04/em0167_04_mex.user.3
+  natives/STM/Motion/enemy/em0167/00/em0167_05/em0167_05_mct.user.3
+  natives/STM/Motion/enemy/em0167/00/em0167_05/em0167_05_mex.user.3
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_010_loop.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_013.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_016_loop.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_017.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_019.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_020_loop.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_021.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_022.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_023.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_024.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_025.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_026.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_027.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_028.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_029.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_034_loop.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_035.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_036_loop.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_037_loop.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_041.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_042.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_043.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_045.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_046.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_050.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_051.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_052.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_053_loop.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_054_loop.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_055_loop.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_056.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_057.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_058.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_101.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_102.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_103.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_105.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_106.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_107.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_111.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_112.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_113.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_115.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_116.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_117.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_121.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_122.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_123.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_125.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_126.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_127.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_133.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_135.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_141.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_142.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_143.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_144.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_145.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_146.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_147.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_148.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_05/fbx/em0167_05_149.mot.932
+  natives/STM/Motion/enemy/em0167/00/em0167_09/em0167_09_mct.user.3
+  natives/STM/Motion/enemy/em0167/00/em0167_09/em0167_09_mex.user.3
+  natives/STM/Motion/enemy/em0167/00/em0167_15/em0167_15_mct.user.3
+  natives/STM/Motion/enemy/em0167/00/em0167_15/em0167_15_mex.user.3
   natives/STM/Motion/enemy/em0167/00/em0167_tree/em0167_tree.motlist.992
+  natives/STM/Motion/enemy/em0167/00/em0167_tree/em0167_tree_mct.user.3
+  natives/STM/Motion/enemy/em0167/00/em0167_tree/em0167_tree_mex.user.3
   natives/STM/Motion/enemy/em1166/00/common/bendfilter/em1166_bendfly.user.3
   natives/STM/Motion/enemy/em1166/00/common/ik/em1166_iklegspine.ikls.28
   natives/STM/Motion/enemy/em1166/00/common/jointmap/em1166_jointmap.jmap.26
@@ -15301,6 +16724,8 @@
   natives/STM/Sound/UserData/01_ir/2_00_00/reverb/st106/st106_sound_reverb_auto_pointgraph.pog.12
   natives/STM/Sound/UserData/01_ir/2_00_00/reverb/st106/st106_sound_reverb_pointgraph.pog.12
   natives/STM/Sound/UserData/01_ir/2_00_00/reverb/st106/st106_sound_reverb_pointgraphlist.poglst.0
+  natives/STM/Sound/UserData/02_Container/2_00_00/enemy/enemyboss/em0027_00_0_containerlistdata.user.3
+  natives/STM/Sound/UserData/02_Container/2_00_00/enemy/enemyboss/em0167_00_0_containerlistdata.user.3
   natives/STM/Sound/UserData/02_Container/2_00_00/enemy/enemysmall/em1166_00_0_containerlistdata.user.3
   natives/STM/Sound/UserData/02_Container/2_00_00/enemy/enemysmall/em1167_00_0_containerlistdata.user.3
   natives/STM/Sound/UserData/02_Container/2_00_00/enemy/environmentcreature/em5007_10_containerlistdata.user.3
@@ -15322,8 +16747,10 @@
   natives/STM/Sound/UserData/02_Container/2_00_00/environment/setmodel/sm66_022_00_containerlistdata.user.3
   natives/STM/Sound/UserData/02_Container/2_00_00/environment/setmodel/sm_lantern_small_containerlistdata.user.3
   natives/STM/Sound/UserData/02_Container/2_00_00/environment/stageepv/st106_envepv_containerlistdata.user.3
+  natives/STM/Sound/UserData/02_Container/2_00_00/environment/unique/envunique_em0027_elderdragonweathereffect_containerlistdata.user.3
   natives/STM/Sound/UserData/02_Container/2_00_00/environment/unique/envunique_tornado_containerlistdata.user.3
   natives/STM/Sound/UserData/02_Container/2_00_00/gimmick/gm0xx/gm001_021_00_containerlistdata.user.3
+  natives/STM/Sound/UserData/02_Container/2_00_00/gimmick/gm0xx/gm030_157_00_containerlistdata.user.3
 * natives/STM/Sound/UserData/02_Container/Hunter/HunterWeapon_ContainerListData.user.3
 * natives/STM/Sound/UserData/02_Container/Hunter/Hunter_ContainerListData.user.3
 * natives/STM/Sound/UserData/02_Container/Porter/Porter_ContainerListData.user.3
@@ -15350,6 +16777,8 @@
 * natives/STM/Sound/UserData/02_Container/Weapon/wp13base_containerlistdata.user.3
   natives/STM/Sound/UserData/02_Container/gimmick/gm500/gm507_001_00_containerlistdata.user.3
 * natives/STM/Sound/UserData/02_Container/otomo/otomobase_containerlistdata.user.3
+  natives/STM/Sound/UserData/03_raycastsettings/2_00_00/enemy/enemyboss/em0027_raycastsettingslistdata.user.3
+  natives/STM/Sound/UserData/03_raycastsettings/2_00_00/enemy/enemyboss/em0167_raycastsettingslistdata.user.3
   natives/STM/Sound/UserData/03_raycastsettings/2_00_00/enemy/enemysmall/em1166_cmn_raycastsettingslistdata.user.3
   natives/STM/Sound/UserData/03_raycastsettings/2_00_00/enemy/enemysmall/em1167_cmn_raycastsettingslistdata.user.3
   natives/STM/Sound/UserData/03_raycastsettings/2_00_00/enemy/environmentcreature/em5012_raycastsettingslistdata.user.3
@@ -15404,6 +16833,10 @@
   natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/Weapon/HunterWp_Bowgun_Effect_2_00_00_TriggerInfoListData.user.3
   natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/Weapon/Wp07Shell/Wp07Shell_Shot_2_00_00_TriggerInfoListData.user.3
   natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/Weapon/Wp11Shell/Wp11Shell_Shot_2_00_00_TriggerInfoListData.user.3
+  natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/enemy/enemyboss/em0027_00_0_shell_soundtriggerinfolistdata.user.3
+  natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/enemy/enemyboss/em0027_00_0_soundtriggerinfolistdata.user.3
+  natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/enemy/enemyboss/em0167_00_0_shell_soundtriggerinfolistdata.user.3
+  natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/enemy/enemyboss/em0167_00_0_soundtriggerinfolistdata.user.3
   natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/enemy/enemysmall/em1166_00_0_triggerinfolistdata.user.3
   natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/enemy/enemysmall/em1166_cmn_triggerinfolistdata.user.3
   natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/enemy/enemysmall/em1167_00_0_triggerinfolistdata.user.3
@@ -15427,9 +16860,11 @@
   natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/environment/setmodel/sm66_022_00_triggerinfolistdata.user.3
   natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/environment/setmodel/sm_lantern_small_triggerinfolistdata.user.3
   natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/environment/stageepv/st106_envepv_triggerinfolistdata.user.3
+  natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/environment/unique/envunique_em0027_elderdragonweathereffect_triggerinfolistdata.user.3
   natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/environment/unique/envunique_tornado_triggerinfolistdata.user.3
   natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/fsm/fsm_mission_2_00_00_triggerinfolistdata.user.3
   natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/gimmick/gm0xx/gm001_021_00_triggerinfolistdata.user.3
+  natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/gimmick/gm0xx/gm031_157_00_triggerinfolistdata.user.3
   natives/STM/Sound/UserData/11_TriggerInfoList/2_00_00/otomo/otomocmnfoley_2_00_00_triggerinfolistdata.user.3
 * natives/STM/Sound/UserData/11_TriggerInfoList/Hit/Wp10_Hit_TriggerInfoListData.user.3
 * natives/STM/Sound/UserData/11_TriggerInfoList/environment/contact/stcmn_envcontact_triggerinfolistdata.user.3
@@ -15466,13 +16901,40 @@
   natives/STM/Sound/UserData/13_package/2_00_00/environment/base/st106_envbase_packagelistdata.user.3
   natives/STM/Sound/UserData/13_package/2_00_00/environment/base/st517_envbase_packagelistdata.user.3
   natives/STM/Sound/UserData/13_package/2_00_00/environment/position/st106_envposition_packagelistdata.user.3
+  natives/STM/Sound/UserData/13_package/2_00_00/environment/unique/envunique_em0027_elderdragonweathereffect_packagelistdata.user.3
   natives/STM/Sound/UserData/13_package/2_00_00/environment/unique/envunique_tornado_packagelistdata.user.3
   natives/STM/Sound/UserData/13_package/2_00_00/environment/unique/envunique_tornado_soundeffectev_packagelistdata.user.3
 * natives/STM/Sound/UserData/13_package/bgm/bgm_1st_packagelistdata.user.3
 * natives/STM/Sound/UserData/13_package/event/event_title_packagelistdata.user.3
+  natives/STM/Sound/UserData/21_gameparameter/2_00_00/enemy/enemyboss/em0027/em0027_angryvaluerate_gameparameterappdata.user.3
+  natives/STM/Sound/UserData/21_gameparameter/2_00_00/enemy/enemyboss/em0027/em0027_fs_actseqtrack_0_gameparameterappdata.user.3
+  natives/STM/Sound/UserData/21_gameparameter/2_00_00/enemy/enemyboss/em0027/em0027_fs_jointvelocity_0_gameparameterappdata.user.3
+  natives/STM/Sound/UserData/21_gameparameter/2_00_00/enemy/enemyboss/em0027/em0027_fs_jointvelocityrtpclistdata.user.3
+  natives/STM/Sound/UserData/21_gameparameter/2_00_00/enemy/enemyboss/em0027/em0027_waterdepthget_0_gameparameterappdata.user.3
+  natives/STM/Sound/UserData/21_gameparameter/2_00_00/enemy/enemyboss/em0027/em0027_waterdepthget_1_gameparameterappdata.user.3
+  natives/STM/Sound/UserData/21_gameparameter/2_00_00/enemy/enemyboss/em0027/em0027_waterdepthget_2_gameparameterappdata.user.3
+  natives/STM/Sound/UserData/21_gameparameter/2_00_00/enemy/enemyboss/em0027/em0027_waterdepthget_3_gameparameterappdata.user.3
+  natives/STM/Sound/UserData/21_gameparameter/2_00_00/enemy/enemyboss/em0027/em0027_waterdepthget_4_gameparameterappdata.user.3
+  natives/STM/Sound/UserData/21_gameparameter/2_00_00/enemy/enemyboss/em0167/em0167_angryvaluerate_gameparameterappdata.user.3
+  natives/STM/Sound/UserData/21_gameparameter/2_00_00/enemy/enemyboss/em0167/em0167_fs_actseqtrack_0_gameparameterappdata.user.3
+  natives/STM/Sound/UserData/21_gameparameter/2_00_00/enemy/enemyboss/em0167/em0167_fs_jointvelocity_0_gameparameterappdata.user.3
+  natives/STM/Sound/UserData/21_gameparameter/2_00_00/enemy/enemyboss/em0167/em0167_fs_jointvelocityrtpclistdata.user.3
+  natives/STM/Sound/UserData/21_gameparameter/2_00_00/enemy/enemyboss/em0167/em0167_timelinevelocity_actseqtrack_1_gameparameterappdata.user.3
+  natives/STM/Sound/UserData/21_gameparameter/2_00_00/enemy/enemyboss/em0167/em0167_waterdepthget_0_gameparameterappdata.user.3
+  natives/STM/Sound/UserData/21_gameparameter/2_00_00/enemy/enemyboss/em0167/em0167_waterdepthget_1_gameparameterappdata.user.3
+  natives/STM/Sound/UserData/21_gameparameter/2_00_00/enemy/enemyboss/em0167/em0167_waterdepthget_2_gameparameterappdata.user.3
+  natives/STM/Sound/UserData/21_gameparameter/2_00_00/enemy/enemyboss/em0167/em0167_waterdepthget_3_gameparameterappdata.user.3
+  natives/STM/Sound/UserData/21_gameparameter/2_00_00/enemy/enemyboss/em0167/em0167_waterdepthget_4_gameparameterappdata.user.3
   natives/STM/Sound/UserData/21_gameparameter/2_00_00/enemy/enemysmall/em1166/em1166_waterdepthget_0_gameparameterappdata.user.3
   natives/STM/Sound/UserData/21_gameparameter/2_00_00/enemy/enemysmall/em1167/em1167_waterdepthget_0_gameparameterappdata.user.3
   natives/STM/Sound/UserData/22_Switch/2_00_00/Weapon/HunterWeapon_MaterialGroupNameSwitchListData.user.3
+  natives/STM/Sound/UserData/22_Switch/2_00_00/enemy/enemyboss/em0027_epv_materialgroupnameswitchlistdata.user.3
+  natives/STM/Sound/UserData/22_Switch/2_00_00/enemy/enemyboss/em0027_footmaterial_switchappdata.user.3
+  natives/STM/Sound/UserData/22_Switch/2_00_00/enemy/enemyboss/em0027_materialid_switchappdata.user.3
+  natives/STM/Sound/UserData/22_Switch/2_00_00/enemy/enemyboss/em0167_00_0_optionid_switchappdata.user.3
+  natives/STM/Sound/UserData/22_Switch/2_00_00/enemy/enemyboss/em0167_epv_materialgroupnameswitchlistdata.user.3
+  natives/STM/Sound/UserData/22_Switch/2_00_00/enemy/enemyboss/em0167_footmaterial_switchappdata.user.3
+  natives/STM/Sound/UserData/22_Switch/2_00_00/enemy/enemyboss/em0167_materialid_switchappdata.user.3
   natives/STM/Sound/UserData/22_Switch/2_00_00/enemy/enemysmall/em1166_footmaterial_switchappdata.user.3
   natives/STM/Sound/UserData/22_Switch/2_00_00/enemy/enemysmall/em1166_materialid_switchappdata.user.3
   natives/STM/Sound/UserData/22_Switch/2_00_00/enemy/enemysmall/em1167_footmaterial_switchappdata.user.3
@@ -15482,10 +16944,31 @@
   natives/STM/Sound/UserData/22_Switch/2_00_00/enemy/environmentcreature/em5229_materialid_switchappdata.user.3
   natives/STM/Sound/UserData/22_Switch/2_00_00/enemy/environmentcreature/em5230_materialid_switchappdata.user.3
   natives/STM/Sound/UserData/22_Switch/2_00_00/enemy/environmentcreature/em5231_materialid_switchappdata.user.3
+  natives/STM/Sound/UserData/31_automation/2_00_00/enemy/enemyboss/em0027/em0027_extrajointlistdata.user.3
+  natives/STM/Sound/UserData/31_automation/2_00_00/enemy/enemyboss/em0027/em0027_jointangletriggerlistdata.user.3
+  natives/STM/Sound/UserData/31_automation/2_00_00/enemy/enemyboss/em0027/em0027_jointcontacttriggerwithiklegspinedata.user.3
+  natives/STM/Sound/UserData/31_automation/2_00_00/enemy/enemyboss/em0027/em0027_jointdistancetriggerlistdata.user.3
+  natives/STM/Sound/UserData/31_automation/2_00_00/enemy/enemyboss/em0027/em0027_junctiontriggerlistdata.user.3
+  natives/STM/Sound/UserData/31_automation/2_00_00/enemy/enemyboss/em0167/em0167_extrajointlistdata.user.3
+  natives/STM/Sound/UserData/31_automation/2_00_00/enemy/enemyboss/em0167/em0167_jointangletriggerlistdata.user.3
+  natives/STM/Sound/UserData/31_automation/2_00_00/enemy/enemyboss/em0167/em0167_jointcontacttriggerwithiklegspinedata.user.3
+  natives/STM/Sound/UserData/31_automation/2_00_00/enemy/enemyboss/em0167/em0167_jointdistancetriggerlistdata.user.3
+  natives/STM/Sound/UserData/31_automation/2_00_00/enemy/enemyboss/em0167/em0167_junctiontriggerlistdata.user.3
   natives/STM/Sound/UserData/31_automation/2_00_00/gimmick/gm001_021_jointangletriggerlistdata.user.3
 * natives/STM/Sound/UserData/31_automation/human/human_junctiontriggerlistdata.user.3
   natives/STM/Sound/UserData/32_gimmicktrigger/2_00_00/gm0xx_xxx_xx/gm001_021_00_gimmickactionlistdata.user.3
 * natives/STM/Sound/UserData/33_hittriggerlist/hunter/hunterhitinfolistdata.user.3
+  natives/STM/Sound/UserData/36_actionusercurve/2_00_00/enemy/enemyboss/em0027/action/em0027_aseq_enemy_reaction_usercurve.ucurve.86
+  natives/STM/Sound/UserData/36_actionusercurve/2_00_00/enemy/enemyboss/em0027/em0027_00_0_actionusercurvelistdata.user.3
+  natives/STM/Sound/UserData/36_actionusercurve/2_00_00/enemy/enemyboss/em0027/em0027_aseq_vo_dmg_critical_usercurve.ucurve.86
+  natives/STM/Sound/UserData/36_actionusercurve/2_00_00/enemy/enemyboss/em0027/em0027_aseq_vo_dmg_max_usercurve.ucurve.86
+  natives/STM/Sound/UserData/36_actionusercurve/2_00_00/enemy/enemyboss/em0027/em0027_aseq_vo_dmg_min_usercurve.ucurve.86
+  natives/STM/Sound/UserData/36_actionusercurve/2_00_00/enemy/enemyboss/em0167/em0167_00_0_actionusercurvelistdata.user.3
+  natives/STM/Sound/UserData/36_actionusercurve/2_00_00/enemy/enemyboss/em0167/em0167_aseq_vo_dmg_critical_usercurve.ucurve.86
+  natives/STM/Sound/UserData/36_actionusercurve/2_00_00/enemy/enemyboss/em0167/em0167_aseq_vo_dmg_max_usercurve.ucurve.86
+  natives/STM/Sound/UserData/36_actionusercurve/2_00_00/enemy/enemyboss/em0167/em0167_aseq_vo_dmg_min_usercurve.ucurve.86
+  natives/STM/Sound/UserData/36_actionusercurve/2_00_00/enemy/enemyboss/em0167/em0167_jc_wingweak_active_usercurve.ucurve.86
+  natives/STM/Sound/UserData/36_actionusercurve/2_00_00/enemy/enemyboss/em0167/em0167_rtpc_m6_usercurve.ucurve.86
   natives/STM/Sound/UserData/36_actionusercurve/2_00_00/player/weaponcommon/wpcmn_jc_boostlight_usercurve.ucurve.86
   natives/STM/Sound/UserData/36_actionusercurve/2_00_00/player/weaponcommon/wpcmn_jc_boostresume_usercurve.ucurve.86
   natives/STM/Sound/UserData/36_actionusercurve/2_00_00/player/wp09/wp09_jc_boostcombo_usercurve.ucurve.86
@@ -15495,6 +16978,22 @@
 * natives/STM/Sound/UserData/36_actionusercurve/player/wp08/wp08_actionusercurvelistdata.user.3
   natives/STM/Sound/UserData/38_timelineevent/2_00_00/se/evc2060_70_flow00_timelineeventlistuserdata.user.3
   natives/STM/Sound/UserData/38_timelineevent/2_00_00/se/evc2060_71_flow00_timelineeventlistuserdata.user.3
+  natives/STM/Sound/UserData/39_Shell/2_00_00/enemy/enemyboss/em0027/em0027_boddypressflame_shelltriggerlistdataapp.user.3
+  natives/STM/Sound/UserData/39_Shell/2_00_00/enemy/enemyboss/em0027/em0027_dust_shelltriggerlistdataapp.user.3
+  natives/STM/Sound/UserData/39_Shell/2_00_00/enemy/enemyboss/em0027/em0027_dustexplosion_m_shelltriggerlistdataapp.user.3
+  natives/STM/Sound/UserData/39_Shell/2_00_00/enemy/enemyboss/em0027/em0027_dustexplosion_s_shelltriggerlistdataapp.user.3
+  natives/STM/Sound/UserData/39_Shell/2_00_00/enemy/enemyboss/em0027/em0027_dustexplosion_shelltriggerlistdataapp.user.3
+  natives/STM/Sound/UserData/39_Shell/2_00_00/enemy/enemyboss/em0027/em0027_dusttimelimit_shelltriggerlistdataapp.user.3
+  natives/STM/Sound/UserData/39_Shell/2_00_00/enemy/enemyboss/em0027/em0027_firebreath_shelltriggerlistdataapp.user.3
+  natives/STM/Sound/UserData/39_Shell/2_00_00/enemy/enemyboss/em0027/em0027_firebreathcmn_lasershelltriggerlistdata.user.3
+  natives/STM/Sound/UserData/39_Shell/2_00_00/enemy/enemyboss/em0027/em0027_resethotairemission_lasershelltriggerlistdataapp.user.3
+  natives/STM/Sound/UserData/39_Shell/2_00_00/enemy/enemyboss/em0027/em0027_resethotairemissionchase_lasershelltriggerlistdata.user.3
+  natives/STM/Sound/UserData/39_Shell/2_00_00/enemy/enemyboss/em0027/em0027_shelllistdata.user.3
+  natives/STM/Sound/UserData/39_Shell/2_00_00/enemy/enemyboss/em0027/em0027_supernova_shelltriggerlistdataapp.user.3
+  natives/STM/Sound/UserData/39_Shell/2_00_00/enemy/enemyboss/em0027/em0027_trample_nova_shelltriggerlistdataapp.user.3
+  natives/STM/Sound/UserData/39_Shell/2_00_00/enemy/enemyboss/em0027/em0027_zero_distancenova_shelltriggerlistdataapp.user.3
+  natives/STM/Sound/UserData/39_Shell/2_00_00/enemy/enemyboss/em0167/em0167_backjet_shelltriggerlistdataapp.user.3
+  natives/STM/Sound/UserData/39_Shell/2_00_00/enemy/enemyboss/em0167/em0167_shelllistdata.user.3
 * natives/STM/Sound/UserData/39_Shell/Weapon/Wp07/Wp07_ShellListData.user.3
   natives/STM/Sound/UserData/39_Shell/Weapon/Wp07/Wp07_ShotBomb_Child_ShellTriggerListDataApp.user.3
   natives/STM/Sound/UserData/39_Shell/Weapon/Wp07/Wp07_ShotBomb_ShellTriggerListDataApp.user.3
@@ -15516,6 +17015,7 @@
 * natives/STM/Sound/UserData/39_Shell/Weapon/Wp12_13/Wp13_ShellListData.user.3
   natives/STM/Sound/UserData/39_Shell/Weapon/Wp12_13/WpGunBoost_LaserShellTriggerListData.user.3
   natives/STM/Sound/UserData/39_Shell/Weapon/Wp12_13/WpGunBoost_ShellTriggerListDataApp.user.3
+  natives/STM/Sound/UserData/40_culling/2_00_00/enemy/em0167_cullingsettings.user.3
   natives/STM/Sound/UserData/41_env/2_00_00/base/st106/st106_sound_envbase_auto_pointgraph.pog.12
   natives/STM/Sound/UserData/41_env/2_00_00/base/st106/st106_sound_envbase_pointgraph.pog.12
   natives/STM/Sound/UserData/41_env/2_00_00/base/st106/st106_sound_envbase_pointgraphlist.poglst.0
@@ -15546,6 +17046,8 @@
   natives/STM/Sound/UserData/41_env/2_00_00/pos/st106/st106_tropicaltree_h_a10_envfoliage_pointgraph.pog.12
   natives/STM/Sound/UserData/41_env/2_00_00/stageepv/st106/st106_envepv_effectsourcetriggerlistdata.user.3
 * natives/STM/Sound/UserData/41_env/pos/soundenvpossettings.user.3
+  natives/STM/Sound/UserData/42_waterdepth/2_00_00/enemy/enemyboss/em0027_waterdepthgetlistdata.user.3
+  natives/STM/Sound/UserData/42_waterdepth/2_00_00/enemy/enemyboss/em0167_waterdepthgetlistdata.user.3
   natives/STM/Sound/UserData/42_waterdepth/2_00_00/enemy/enemysmall/em1166_waterdepthgetlistdata.user.3
   natives/STM/Sound/UserData/42_waterdepth/2_00_00/enemy/enemysmall/em1167_waterdepthgetlistdata.user.3
   natives/STM/Sound/Wwise/Acc013_120_2_00_00.sbnk.1.x64
@@ -15645,12 +17147,17 @@
 * natives/STM/Sound/Wwise/Wp13_Cmn_Effect.sbnk.1.x64
   natives/STM/Sound/Wwise/Wp13_Cmn_Effect_2_00_00.sbnk.1.x64
 * natives/STM/Sound/Wwise/Wp13_Cmn_m.sbnk.1.x64
+  natives/STM/Sound/Wwise/ascendance_em0027_bgm_00_m.spck.1.x64
   natives/STM/Sound/Wwise/ascendance_evc2060_bgm_m.spck.1.x64
   natives/STM/Sound/Wwise/ascendance_evc2060_m.spck.1.x64
   natives/STM/Sound/Wwise/ascendance_st106_bgm_00_m.spck.1.x64
   natives/STM/Sound/Wwise/ascendance_st106_bgm_01_m.spck.1.x64
 * natives/STM/Sound/Wwise/bgm_resident_1st_m.sbnk.1.x64
 * natives/STM/Sound/Wwise/bgm_resident_ev.sbnk.1.x64
+  natives/STM/Sound/Wwise/em0027_00_0.sbnk.1.x64
+  natives/STM/Sound/Wwise/em0027_00_0_shell.sbnk.1.x64
+  natives/STM/Sound/Wwise/em0167_00_0.sbnk.1.x64
+  natives/STM/Sound/Wwise/em0167_00_0_shell.sbnk.1.x64
   natives/STM/Sound/Wwise/em1166_00_0.sbnk.1.x64
   natives/STM/Sound/Wwise/em1166_00_cmn.sbnk.1.x64
   natives/STM/Sound/Wwise/em1167_00_0.sbnk.1.x64
@@ -15666,6 +17173,9 @@
   natives/STM/Sound/Wwise/em5230_00.sbnk.1.x64
   natives/STM/Sound/Wwise/em5230_cmn.sbnk.1.x64
   natives/STM/Sound/Wwise/em5231_cmn.sbnk.1.x64
+* natives/STM/Sound/Wwise/em_cmn_boss.sbnk.1.x64
+  natives/STM/Sound/Wwise/envunique_em0027_elderdragonweathereffect.sbnk.1.x64
+  natives/STM/Sound/Wwise/envunique_em0027_elderdragonweathereffect.spck.1.x64
   natives/STM/Sound/Wwise/envunique_tornado.sbnk.1.x64
   natives/STM/Sound/Wwise/envunique_tornado.spck.1.x64
   natives/STM/Sound/Wwise/envunique_tornado_soundeffectev.sbnk.1.x64
@@ -15674,6 +17184,8 @@
 * natives/STM/Sound/Wwise/event_title_m.sbnk.1.x64
   natives/STM/Sound/Wwise/fsm_mission_2_00_00.sbnk.1.x64
   natives/STM/Sound/Wwise/gm001_021_00.sbnk.1.x64
+  natives/STM/Sound/Wwise/gm030_157_00.sbnk.1.x64
+* natives/STM/Sound/Wwise/init.sbnk.1.x64
 * natives/STM/Sound/Wwise/it0000_0000_m.sbnk.1.x64
 * natives/STM/Sound/Wwise/it0000_0005_m.sbnk.1.x64
 * natives/STM/Sound/Wwise/it0000_0009_m.sbnk.1.x64
@@ -16008,7 +17520,10 @@
   natives/STM/Sound/Wwise/ot_body_101_m.sbnk.1.x64
   natives/STM/Sound/Wwise/ot_helm_100_m.sbnk.1.x64
   natives/STM/Sound/Wwise/ot_helm_101_m.sbnk.1.x64
+* natives/STM/Sound/Wwise/otomo_equipment_body_cmn.sbnk.1.x64
+* natives/STM/Sound/Wwise/otomo_equipment_helm_cmn.sbnk.1.x64
   natives/STM/Sound/Wwise/otomo_foley_cmn_2_00_0.sbnk.1.x64
+* natives/STM/Sound/Wwise/otomo_weapon_cmn.sbnk.1.x64
   natives/STM/Sound/Wwise/sm61_705.sbnk.1.x64
   natives/STM/Sound/Wwise/sm66_022.sbnk.1.x64
   natives/STM/Sound/Wwise/sm_lantern_small.sbnk.1.x64
@@ -16026,6 +17541,12 @@
 * natives/STM/Sound/Wwise/stcmn_envpositionfoliage.sbnk.1.x64
   natives/STM/Sound/Wwise/stcmn_envpositionfoliage_crystal_wind_m.sbnk.1.x64
   natives/STM/Sound/Wwise/stcmn_envpositionfoliage_tree_saboten_trunk_m.sbnk.1.x64
+  natives/STM/Sound/advibration/userdata/2_00_00/em/sound_em0027_advibrationpresetlist.user.3
+  natives/STM/Sound/advibration/userdata/2_00_00/em/sound_em0027_padvibrationpresetlist.user.3
+  natives/STM/Sound/advibration/userdata/2_00_00/em/sound_em0027_vibrationtriggerlistdata.user.3
+  natives/STM/Sound/advibration/userdata/2_00_00/em/sound_em0167_advibrationpresetlist.user.3
+  natives/STM/Sound/advibration/userdata/2_00_00/em/sound_em0167_padvibrationpresetlist.user.3
+  natives/STM/Sound/advibration/userdata/2_00_00/em/sound_em0167_vibrationtriggerlistdata.user.3
 * natives/STM/Sound/advibration/userdata/player/sound_pl_advibrationpresetlist.user.3
 * natives/STM/Sound/advibration/userdata/player/sound_pl_padvibrationpresetlist.user.3
 * natives/STM/Sound/advibration/userdata/player/sound_pl_vibrationtriggerlistdata.user.3
@@ -16054,6 +17575,14 @@
 * natives/STM/Sound/advibration/userdata/weapon/wp12/sound_wp12_vibrationtriggerlistdata.user.3
 * natives/STM/Sound/advibration/userdata/weapon/wp13/sound_wp13_advibrationpresetlist.user.3
 * natives/STM/Sound/advibration/userdata/weapon/wp13/sound_wp13_vibrationtriggerlistdata.user.3
+  natives/STM/Sound/advibration/wav/2_00_00/em0027_vo_bind.vsrc.21
+  natives/STM/Sound/advibration/wav/2_00_00/em0027_vo_bind_angry.vsrc.21
+  natives/STM/Sound/advibration/wav/2_00_00/em0027_vo_bind_fly2.vsrc.21
+  natives/STM/Sound/advibration/wav/2_00_00/em0027_vo_bind_short.vsrc.21
+  natives/STM/Sound/advibration/wav/2_00_00/em0027_vo_bind_wind_wrapped_up.vsrc.21
+  natives/STM/Sound/advibration/wav/2_00_00/em0027_vo_bind_wind_wrapped_up_fly.vsrc.21
+  natives/STM/Sound/advibration/wav/2_00_00/em0167_vo_bind.vsrc.21
+  natives/STM/Sound/advibration/wav/2_00_00/em0167_vo_bind_angry.vsrc.21
   natives/STM/Sound/advibration/wav/2_00_00/hm_prop_gauntlet_boost_start_alt01.vsrc.21
   natives/STM/Sound/advibration/wav/2_00_00/hm_prop_gauntlet_boost_strong_alt01.vsrc.21
   natives/STM/Sound/advibration/wav/2_00_00/hm_prop_gauntlet_boost_strong_combo.vsrc.21
@@ -16117,6 +17646,7 @@
   natives/STM/Sound/advibration/wav/2_00_00/wp_two_efx_p_charge_lv4_alt01.vsrc.21
   natives/STM/Sound/advibration/wav/2_00_00/wp_two_efx_p_spirit_slash_garigari_loop_alt01.vsrc.21
 * natives/STM/Sound/soundmanagerappsettingsdata.user.3
+  natives/STM/ace/data/btable/commonbtableorderlist_versioncontrol.user.3
 * natives/STM/boot/master/fieldscenes.scn.21
   natives/STM/gameflow/title/titlefield/st106/drawgrid.scn.21
   natives/STM/gameflow/title/titlefield/st106/environment.scn.21
@@ -16322,6 +17852,7 @@
   natives/STM/gui/ui_movie/mov600000/mov_guidance/ogum0145.mov.1
 * natives/STM/gui/ui_texture/tex000000/tex000201_1_IMLM4.tex.241106027
 * natives/STM/gui/ui_texture/tex000000/tex000201_2_IMLM4.tex.241106027
+  natives/STM/gui/ui_texture/tex000000/tex_emsketch_00/tex_emsketch_em0027_00_0_imlm4.tex.241106027
   natives/STM/gui/ui_texture/tex000000/texas0013_0_IMLM4.tex.241106027
   natives/STM/gui/ui_texture/tex000000/texas0019_0_IMLM4.tex.241106027
   natives/STM/gui/ui_texture/tex000000/texas0100_MM0_IMLM1.tex.241106027
@@ -17130,6 +18661,8 @@
   natives/STM/streaming/Art/Model/Character/ch80/514/0100/ch80_514_0100.mesh.241111606
   natives/STM/streaming/Art/Model/Character/ch80/515/0000/ch80_515_0000.mesh.241111606
   natives/STM/streaming/Art/Model/Character/ch80/600/0200/ch80_600_0200.mesh.241111606
+  natives/STM/streaming/Art/Model/Character/ch90/027/0000/ch90_027_0000.mesh.241111606
+  natives/STM/streaming/Art/Model/Character/ch90/027/0000/ch90_027_0001.mesh.241111606
   natives/STM/streaming/Art/Model/Character/ch91/167/0000/ch91_167_0000.mesh.241111606
   natives/STM/streaming/Art/Model/Item/it12/99/0011/it1299_0011_0.mesh.241111606
   natives/STM/streaming/Art/Model/Item/it12/99/0011/textures/it1299_0011_0_ALBD.tex.241106027
@@ -17867,6 +19400,13 @@
   natives/STM/streaming/Art/stage/st106/st106_a11/st106_a11_90.mesh.241111606
   natives/STM/streaming/Art/stage/st106/st106_a12/st106_a12_90.mesh.241111606
   natives/STM/streaming/Art/stage/st106/st106_a22/st106_a22_90.mesh.241111606
+  natives/STM/streaming/Art/vfx/mesh/enemy/em0027/11_em0027_00_005.mesh.241111606
+  natives/STM/streaming/Art/vfx/mesh/enemy/em0027/11_em0027_00_020.mesh.241111606
+  natives/STM/streaming/ascendance/quest/support/npc102/models/ch01_609_0000.mesh.241111606
+  natives/STM/streaming/ascendance/quest/support/npc102/models/ch03_140_0106.mesh.241111606
+  natives/STM/streaming/ascendance/quest/support/npc102/models/ch04_109_0000.mesh.241111606
+  natives/STM/streaming/ascendance/quest/support/otomo/ch04_210_0610.mesh.241111606
+  natives/STM/streaming/ascendance/quest/support/otomo/ch04_210_0620.mesh.241111606
 * natives/STM/streaming/gui/ui_movie/mov600000/mov_guidance/ogum0010.mov.1
 * natives/STM/streaming/gui/ui_movie/mov600000/mov_guidance/ogum0012.mov.1
 * natives/STM/streaming/gui/ui_movie/mov600000/mov_guidance/ogum0015.mov.1
@@ -17928,6 +19468,14 @@
   natives/STM/streaming/gui/ui_movie/mov600000/mov_guidance/ogum0143.mov.1
   natives/STM/streaming/gui/ui_movie/mov600000/mov_guidance/ogum0144.mov.1
   natives/STM/streaming/gui/ui_movie/mov600000/mov_guidance/ogum0145.mov.1
+  natives/STM/streaming/sound/advibration/wav/2_00_00/em0027_vo_bind.vsrc.21
+  natives/STM/streaming/sound/advibration/wav/2_00_00/em0027_vo_bind_angry.vsrc.21
+  natives/STM/streaming/sound/advibration/wav/2_00_00/em0027_vo_bind_fly2.vsrc.21
+  natives/STM/streaming/sound/advibration/wav/2_00_00/em0027_vo_bind_short.vsrc.21
+  natives/STM/streaming/sound/advibration/wav/2_00_00/em0027_vo_bind_wind_wrapped_up.vsrc.21
+  natives/STM/streaming/sound/advibration/wav/2_00_00/em0027_vo_bind_wind_wrapped_up_fly.vsrc.21
+  natives/STM/streaming/sound/advibration/wav/2_00_00/em0167_vo_bind.vsrc.21
+  natives/STM/streaming/sound/advibration/wav/2_00_00/em0167_vo_bind_angry.vsrc.21
   natives/STM/streaming/sound/advibration/wav/2_00_00/hm_prop_gauntlet_boost_start_alt01.vsrc.21
   natives/STM/streaming/sound/advibration/wav/2_00_00/hm_prop_gauntlet_boost_strong_alt01.vsrc.21
   natives/STM/streaming/sound/advibration/wav/2_00_00/hm_prop_gauntlet_boost_strong_combo.vsrc.21
@@ -17990,16 +19538,19 @@
   natives/STM/streaming/sound/advibration/wav/2_00_00/wp_swo_efx_p_iai_kijin_strong_success_mikiri.vsrc.21
   natives/STM/streaming/sound/advibration/wav/2_00_00/wp_two_efx_p_charge_lv4_alt01.vsrc.21
   natives/STM/streaming/sound/advibration/wav/2_00_00/wp_two_efx_p_spirit_slash_garigari_loop_alt01.vsrc.21
+  natives/STM/streaming/sound/wwise/ascendance_em0027_bgm_00_m.spck.1.x64
   natives/STM/streaming/sound/wwise/ascendance_evc2060_bgm_m.spck.1.x64
   natives/STM/streaming/sound/wwise/ascendance_evc2060_m.spck.1.x64
   natives/STM/streaming/sound/wwise/ascendance_st106_bgm_00_m.spck.1.x64
   natives/STM/streaming/sound/wwise/ascendance_st106_bgm_01_m.spck.1.x64
+  natives/STM/streaming/sound/wwise/envunique_em0027_elderdragonweathereffect.spck.1.x64
   natives/STM/streaming/sound/wwise/envunique_tornado.spck.1.x64
   natives/STM/streaming/sound/wwise/envunique_tornado_soundeffectev.spck.1.x64
   natives/STM/streaming/sound/wwise/st106_envbase.spck.1.x64
   natives/STM/streaming/sound/wwise/st106_envposition.spck.1.x64
   natives/STM/streaming/sound/wwise/st517_envbase.spck.1.x64
 * natives/STM/system/collision/definition/common.cdef.7
+  pak_mods/Ascendance_Araketa.sub_000.pak
   pak_mods/Ascendance_Eyrie_00.sub_000.pak
   pak_mods/Ascendance_Eyrie_01.sub_000.pak
   pak_mods/Ascendance_Eyrie_02.sub_000.pak
@@ -18015,6 +19566,8 @@
   pak_mods/Ascendance_Eyrie_12.sub_000.pak
   pak_mods/Ascendance_Eyrie_13.sub_000.pak
   pak_mods/Ascendance_Eyrie_14.sub_000.pak
+  pak_mods/Ascendance_Teostra_0.sub_000.pak
+  pak_mods/Ascendance_Teostra_1.sub_000.pak
   reframework/autorun/ascendance.lua
   reframework/autorun/ascendance/boost.lua
   reframework/autorun/ascendance/bowgun_custom.lua
@@ -18045,8 +19598,40 @@
   reframework/autorun/ascendance/data/wp13.lua
   reframework/autorun/ascendance/departure.lua
   reframework/autorun/ascendance/disconnect.lua
+  reframework/autorun/ascendance/enemy/actions.lua
+  reframework/autorun/ascendance/enemy/ai/dictionary.lua
+  reframework/autorun/ascendance/enemy/ai/host.lua
+  reframework/autorun/ascendance/enemy/arrays.lua
+  reframework/autorun/ascendance/enemy/camera.lua
+  reframework/autorun/ascendance/enemy/catalog.lua
+  reframework/autorun/ascendance/enemy/combat_range.lua
+  reframework/autorun/ascendance/enemy/components.lua
+  reframework/autorun/ascendance/enemy/creation.lua
+  reframework/autorun/ascendance/enemy/danger.lua
+  reframework/autorun/ascendance/enemy/extension.lua
+  reframework/autorun/ascendance/enemy/finish.lua
+  reframework/autorun/ascendance/enemy/identity.lua
+  reframework/autorun/ascendance/enemy/motion.lua
+  reframework/autorun/ascendance/enemy/moves.lua
+  reframework/autorun/ascendance/enemy/owners.lua
+  reframework/autorun/ascendance/enemy/part_reactions.lua
+  reframework/autorun/ascendance/enemy/partner_ai.lua
+  reframework/autorun/ascendance/enemy/partner_effect.lua
+  reframework/autorun/ascendance/enemy/partner_response.lua
+  reframework/autorun/ascendance/enemy/partners.lua
+  reframework/autorun/ascendance/enemy/party.lua
+  reframework/autorun/ascendance/enemy/presentation.lua
   reframework/autorun/ascendance/enemy/probe.lua
+  reframework/autorun/ascendance/enemy/records.lua
   reframework/autorun/ascendance/enemy/refs.lua
+  reframework/autorun/ascendance/enemy/residents.lua
+  reframework/autorun/ascendance/enemy/response.lua
+  reframework/autorun/ascendance/enemy/roster.lua
+  reframework/autorun/ascendance/enemy/shell_pool.lua
+  reframework/autorun/ascendance/enemy/size.lua
+  reframework/autorun/ascendance/enemy/statuses.lua
+  reframework/autorun/ascendance/enemy/warp.lua
+  reframework/autorun/ascendance/enemy/weakness.lua
   reframework/autorun/ascendance/equip_details.lua
   reframework/autorun/ascendance/equip_modes.lua
   reframework/autorun/ascendance/equip_skills.lua
@@ -18101,6 +19686,151 @@
   reframework/autorun/ascendance/menu_tables.lua
   reframework/autorun/ascendance/motions.lua
   reframework/autorun/ascendance/pouch_order.lua
+  reframework/autorun/ascendance/quest/araketa.lua
+  reframework/autorun/ascendance/quest/araketa/data/actions.lua
+  reframework/autorun/ascendance/quest/araketa/data/bindings.lua
+  reframework/autorun/ascendance/quest/araketa/data/decisions.lua
+  reframework/autorun/ascendance/quest/araketa/data/eyrie.lua
+  reframework/autorun/ascendance/quest/araketa/data/lottery.lua
+  reframework/autorun/ascendance/quest/araketa/data/npc.lua
+  reframework/autorun/ascendance/quest/araketa/data/resources.lua
+  reframework/autorun/ascendance/quest/araketa/data/tracks.lua
+  reframework/autorun/ascendance/quest/araketa/data/unique.lua
+  reframework/autorun/ascendance/quest/araketa/enemy/actor.lua
+  reframework/autorun/ascendance/quest/araketa/enemy/ai.lua
+  reframework/autorun/ascendance/quest/araketa/enemy/areas.lua
+  reframework/autorun/ascendance/quest/araketa/enemy/attack_flags.lua
+  reframework/autorun/ascendance/quest/araketa/enemy/behavior.lua
+  reframework/autorun/ascendance/quest/araketa/enemy/call_guard.lua
+  reframework/autorun/ascendance/quest/araketa/enemy/camera.lua
+  reframework/autorun/ascendance/quest/araketa/enemy/circling_camera.lua
+  reframework/autorun/ascendance/quest/araketa/enemy/combat.lua
+  reframework/autorun/ascendance/quest/araketa/enemy/continue.lua
+  reframework/autorun/ascendance/quest/araketa/enemy/corps.lua
+  reframework/autorun/ascendance/quest/araketa/enemy/damage.lua
+  reframework/autorun/ascendance/quest/araketa/enemy/decision.lua
+  reframework/autorun/ascendance/quest/araketa/enemy/destination.lua
+  reframework/autorun/ascendance/quest/araketa/enemy/ducking.lua
+  reframework/autorun/ascendance/quest/araketa/enemy/escape.lua
+  reframework/autorun/ascendance/quest/araketa/enemy/flight.lua
+  reframework/autorun/ascendance/quest/araketa/enemy/guard.lua
+  reframework/autorun/ascendance/quest/araketa/enemy/herd.lua
+  reframework/autorun/ascendance/quest/araketa/enemy/model.lua
+  reframework/autorun/ascendance/quest/araketa/enemy/movement.lua
+  reframework/autorun/ascendance/quest/araketa/enemy/nerscylla.lua
+  reframework/autorun/ascendance/quest/araketa/enemy/orders.lua
+  reframework/autorun/ascendance/quest/araketa/enemy/predation.lua
+  reframework/autorun/ascendance/quest/araketa/enemy/prey.lua
+  reframework/autorun/ascendance/quest/araketa/enemy/reaction.lua
+  reframework/autorun/ascendance/quest/araketa/enemy/rush.lua
+  reframework/autorun/ascendance/quest/araketa/enemy/signals.lua
+  reframework/autorun/ascendance/quest/araketa/enemy/special.lua
+  reframework/autorun/ascendance/quest/araketa/enemy/speed.lua
+  reframework/autorun/ascendance/quest/araketa/enemy/squad_nav.lua
+  reframework/autorun/ascendance/quest/araketa/enemy/tracks.lua
+  reframework/autorun/ascendance/quest/araketa/enemy/tracks_dive.lua
+  reframework/autorun/ascendance/quest/araketa/enemy/tracks_fx.lua
+  reframework/autorun/ascendance/quest/araketa/enemy/tracks_move.lua
+  reframework/autorun/ascendance/quest/araketa/enemy/transition.lua
+  reframework/autorun/ascendance/quest/araketa/enemy/voice.lua
+  reframework/autorun/ascendance/quest/araketa/mission.lua
+  reframework/autorun/ascendance/quest/araketa/mission/definition.lua
+  reframework/autorun/ascendance/quest/araketa/mission/session.lua
+  reframework/autorun/ascendance/quest/araketa/mission/stats.lua
+  reframework/autorun/ascendance/quest/araketa/mission/support.lua
+  reframework/autorun/ascendance/quest/araketa/mission/text.lua
+  reframework/autorun/ascendance/quest/araketa/npc.lua
+  reframework/autorun/ascendance/quest/araketa/npc/dive.lua
+  reframework/autorun/ascendance/quest/araketa/stage/encounter.lua
+  reframework/autorun/ascendance/quest/araketa/stage/field.lua
+  reframework/autorun/ascendance/quest/araketa/stage/lime.lua
+  reframework/autorun/ascendance/quest/araketa/stage/routes.lua
+  reframework/autorun/ascendance/quest/araketa/stage/terrain.lua
+  reframework/autorun/ascendance/quest/araketa/stage/traces.lua
+  reframework/autorun/ascendance/quest/common/assets.lua
+  reframework/autorun/ascendance/quest/common/badge.lua
+  reframework/autorun/ascendance/quest/common/catalog.lua
+  reframework/autorun/ascendance/quest/common/clear.lua
+  reframework/autorun/ascendance/quest/common/fixed.lua
+  reframework/autorun/ascendance/quest/common/guards.lua
+  reframework/autorun/ascendance/quest/common/idle.lua
+  reframework/autorun/ascendance/quest/common/labels.lua
+  reframework/autorun/ascendance/quest/common/lookup.lua
+  reframework/autorun/ascendance/quest/common/messages.lua
+  reframework/autorun/ascendance/quest/common/partner_otomo.lua
+  reframework/autorun/ascendance/quest/common/peq.lua
+  reframework/autorun/ascendance/quest/common/rank.lua
+  reframework/autorun/ascendance/quest/common/results.lua
+  reframework/autorun/ascendance/quest/common/rewards.lua
+  reframework/autorun/ascendance/quest/common/startup.lua
+  reframework/autorun/ascendance/quest/common/supplies.lua
+  reframework/autorun/ascendance/quest/common/support.lua
+  reframework/autorun/ascendance/quest/common/support/avoid.lua
+  reframework/autorun/ascendance/quest/common/support/bowgun.lua
+  reframework/autorun/ascendance/quest/common/support/charge.lua
+  reframework/autorun/ascendance/quest/common/support/conditions.lua
+  reframework/autorun/ascendance/quest/common/support/data/sign.lua
+  reframework/autorun/ascendance/quest/common/support/data/wp04.lua
+  reframework/autorun/ascendance/quest/common/support/data/wp06.lua
+  reframework/autorun/ascendance/quest/common/support/data/wp12.lua
+  reframework/autorun/ascendance/quest/common/support/effect.lua
+  reframework/autorun/ascendance/quest/common/support/hammer.lua
+  reframework/autorun/ascendance/quest/common/support/lance.lua
+  reframework/autorun/ascendance/quest/common/support/parry.lua
+  reframework/autorun/ascendance/quest/common/support/plan.lua
+  reframework/autorun/ascendance/quest/common/support/predict.lua
+  reframework/autorun/ascendance/quest/common/support/rush.lua
+  reframework/autorun/ascendance/quest/common/support/sign.lua
+  reframework/autorun/ascendance/quest/common/support/slinger.lua
+  reframework/autorun/ascendance/quest/common/support/switch.lua
+  reframework/autorun/ascendance/quest/common/support/traps.lua
+  reframework/autorun/ascendance/quest/common/support/weak.lua
+  reframework/autorun/ascendance/quest/teostra.lua
+  reframework/autorun/ascendance/quest/teostra/data/bindings.lua
+  reframework/autorun/ascendance/quest/teostra/data/common.lua
+  reframework/autorun/ascendance/quest/teostra/data/effects.lua
+  reframework/autorun/ascendance/quest/teostra/data/lottery.lua
+  reframework/autorun/ascendance/quest/teostra/data/moves.lua
+  reframework/autorun/ascendance/quest/teostra/data/npc.lua
+  reframework/autorun/ascendance/quest/teostra/data/profile.lua
+  reframework/autorun/ascendance/quest/teostra/data/root.lua
+  reframework/autorun/ascendance/quest/teostra/data/seals.lua
+  reframework/autorun/ascendance/quest/teostra/data/state.lua
+  reframework/autorun/ascendance/quest/teostra/data/users.lua
+  reframework/autorun/ascendance/quest/teostra/enemy/actor.lua
+  reframework/autorun/ascendance/quest/teostra/enemy/barrier.lua
+  reframework/autorun/ascendance/quest/teostra/enemy/camera.lua
+  reframework/autorun/ascendance/quest/teostra/enemy/damage.lua
+  reframework/autorun/ascendance/quest/teostra/enemy/dynamic.lua
+  reframework/autorun/ascendance/quest/teostra/enemy/effects.lua
+  reframework/autorun/ascendance/quest/teostra/enemy/grapple.lua
+  reframework/autorun/ascendance/quest/teostra/enemy/heat.lua
+  reframework/autorun/ascendance/quest/teostra/enemy/landing.lua
+  reframework/autorun/ascendance/quest/teostra/enemy/moves.lua
+  reframework/autorun/ascendance/quest/teostra/enemy/roar.lua
+  reframework/autorun/ascendance/quest/teostra/enemy/rock.lua
+  reframework/autorun/ascendance/quest/teostra/enemy/shell.lua
+  reframework/autorun/ascendance/quest/teostra/enemy/sight.lua
+  reframework/autorun/ascendance/quest/teostra/enemy/sound.lua
+  reframework/autorun/ascendance/quest/teostra/enemy/special.lua
+  reframework/autorun/ascendance/quest/teostra/enemy/terrain.lua
+  reframework/autorun/ascendance/quest/teostra/enemy/tracks.lua
+  reframework/autorun/ascendance/quest/teostra/enemy/tracks_data.lua
+  reframework/autorun/ascendance/quest/teostra/mission.lua
+  reframework/autorun/ascendance/quest/teostra/mission/adapter.lua
+  reframework/autorun/ascendance/quest/teostra/mission/guards.lua
+  reframework/autorun/ascendance/quest/teostra/mission/music.lua
+  reframework/autorun/ascendance/quest/teostra/mission/session.lua
+  reframework/autorun/ascendance/quest/teostra/mission/stats.lua
+  reframework/autorun/ascendance/quest/teostra/npc.lua
+  reframework/autorun/ascendance/quest/teostra/npc/nova.lua
+  reframework/autorun/ascendance/quest/teostra/stage/animals.lua
+  reframework/autorun/ascendance/quest/teostra/stage/decor.lua
+  reframework/autorun/ascendance/quest/teostra/stage/field.lua
+  reframework/autorun/ascendance/quest/teostra/stage/points.lua
+  reframework/autorun/ascendance/quest/teostra/stage/trace.lua
+  reframework/autorun/ascendance/quest/teostra/stage/weather.lua
+  reframework/autorun/ascendance/quest/teostra/stage/weather_host.lua
   reframework/autorun/ascendance/quest_timer.lua
   reframework/autorun/ascendance/radial.lua
   reframework/autorun/ascendance/ranged_shells.lua
@@ -18236,3 +19966,7 @@
   reframework/autorun/ascendance/wp_gun_mode.lua
   reframework/autorun/ascendance/wp_gun_spread.lua
   reframework/autorun/ascendance/wp_gun_support.lua
+  reframework/plugins/PermanentEventQuest/Ascendance_Araketa_Eyrie/19912.ext.json
+  reframework/plugins/PermanentEventQuest/Ascendance_Araketa_Eyrie/19912.raw.json
+  reframework/plugins/PermanentEventQuest/Ascendance_Teostra_Basin/11670.ext.json
+  reframework/plugins/PermanentEventQuest/Ascendance_Teostra_Basin/11670.raw.json
