@@ -1,6 +1,6 @@
 local core = require("ascendance.core")
-local menu_input = require("ascendance.menu_input")
-local tables = require("ascendance.menu_tables")
+local menu_input = require("ascendance.gui.menu.input")
+local tables = require("ascendance.gui.menu.tables")
 local spec = require("ascendance.data.facility")
 local facility = {}
 
@@ -196,8 +196,8 @@ local function markers(kind, rebuild, tick, path, name)
     end)
 end
 
-local equipment = require("ascendance.equip_slot")
-local item_modes = require("ascendance.item_modes")
+local equipment = require("ascendance.facility.equip.slot")
+local item_modes = require("ascendance.facility.item_modes")
 
 local function camp_rows(screen, open)
     local page = screen:get_field("_PageCtrl")
@@ -242,7 +242,7 @@ function facility.install()
     tables.install()
 
     core.guard("outdoor equipment", function()
-        require("ascendance.box_equipment").install()
+        require("ascendance.facility.box_equipment").install()
     end)
 
     markers("app.GUI090001", API.build_rows, API.facility_tick, "RootWindow/PNL_All/PNL_Group00/SCL_List00", "PNL_Hierarchy")
@@ -317,7 +317,7 @@ function facility.install()
 
     equipment.install()
     item_modes.install()
-    require("ascendance.radial").install()
+    require("ascendance.facility.radial").install()
 end
 
 return facility

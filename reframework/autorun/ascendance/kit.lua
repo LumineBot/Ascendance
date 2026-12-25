@@ -1,13 +1,13 @@
 local core = require("ascendance.core")
 local motions = require("ascendance.motions")
-local boost = require("ascendance.boost")
-local bracer = require("ascendance.bracer")
+local boost = require("ascendance.player.common.boost")
+local bracer = require("ascendance.player.common.bracer")
 local sound = require("ascendance.sound")
 
 local common = require("ascendance.data.common")
 local slider_delays = require("ascendance.data.settings").delays
-local controls = require("ascendance.settings_controls")
-local focus = require("ascendance.focus")
+local controls = require("ascendance.gui.settings.controls")
+local focus = require("ascendance.player.common.focus")
 
 -- current: the parts of the weapon in hand (kit.new), actions: how many actions the hunter has started, run: what is to
 -- run once this frame's commands are known

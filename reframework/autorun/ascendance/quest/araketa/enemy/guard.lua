@@ -6,9 +6,9 @@ local active, installed
 local patternType = "app.CameraMainAction.cWpGuardBlock.cSizePattern"
 
 local forbidden = {
-    [core.enum("app.WeaponDef.TYPE", "SHORT_SWORD")] = "ascendance.wp01",
-    [core.enum("app.WeaponDef.TYPE", "GUN_LANCE")] = "ascendance.wp07",
-    [core.enum("app.WeaponDef.TYPE", "CHARGE_AXE")] = "ascendance.wp09",
+    [core.enum("app.WeaponDef.TYPE", "SHORT_SWORD")] = "ascendance.player.wp01",
+    [core.enum("app.WeaponDef.TYPE", "GUN_LANCE")] = "ascendance.player.wp07",
+    [core.enum("app.WeaponDef.TYPE", "CHARGE_AXE")] = "ascendance.player.wp09",
 }
 
 local bindings = {

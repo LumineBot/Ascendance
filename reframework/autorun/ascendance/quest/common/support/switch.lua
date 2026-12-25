@@ -1,5 +1,5 @@
 local core = require("ascendance.core")
-local mode = require("ascendance.wp_gun_mode")
+local mode = require("ascendance.player.wpgun.mode")
 local data = require("ascendance.data.wp12")
 local slinger = require("ascendance.quest.common.support.slinger")
 local effectHook = require("ascendance.quest.common.support.effect")

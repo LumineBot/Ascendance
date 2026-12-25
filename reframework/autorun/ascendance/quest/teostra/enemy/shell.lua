@@ -1,5 +1,5 @@
 local core = require("ascendance.core")
-local common = require("ascendance.shell")
+local common = require("ascendance.player.wpcommon.shell")
 local shell = {}
 local HIT = "app.mcShellColHit"
 local active, installed, lifetime, none

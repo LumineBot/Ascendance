@@ -19569,14 +19569,7 @@
   pak_mods/Ascendance_Teostra_0.sub_000.pak
   pak_mods/Ascendance_Teostra_1.sub_000.pak
   reframework/autorun/ascendance.lua
-  reframework/autorun/ascendance/boost.lua
-  reframework/autorun/ascendance/bowgun_custom.lua
-  reframework/autorun/ascendance/box_equipment.lua
-  reframework/autorun/ascendance/bracer.lua
-  reframework/autorun/ascendance/camp_map.lua
-  reframework/autorun/ascendance/combo.lua
   reframework/autorun/ascendance/core.lua
-  reframework/autorun/ascendance/counter.lua
   reframework/autorun/ascendance/data/common.lua
   reframework/autorun/ascendance/data/facility.lua
   reframework/autorun/ascendance/data/fashion.lua
@@ -19596,8 +19589,6 @@
   reframework/autorun/ascendance/data/wp11.lua
   reframework/autorun/ascendance/data/wp12.lua
   reframework/autorun/ascendance/data/wp13.lua
-  reframework/autorun/ascendance/departure.lua
-  reframework/autorun/ascendance/disconnect.lua
   reframework/autorun/ascendance/enemy/actions.lua
   reframework/autorun/ascendance/enemy/ai/dictionary.lua
   reframework/autorun/ascendance/enemy/ai/host.lua
@@ -19632,10 +19623,6 @@
   reframework/autorun/ascendance/enemy/statuses.lua
   reframework/autorun/ascendance/enemy/warp.lua
   reframework/autorun/ascendance/enemy/weakness.lua
-  reframework/autorun/ascendance/equip_details.lua
-  reframework/autorun/ascendance/equip_modes.lua
-  reframework/autorun/ascendance/equip_skills.lua
-  reframework/autorun/ascendance/equip_slot.lua
   reframework/autorun/ascendance/eyrie.lua
   reframework/autorun/ascendance/eyrie/data/eyrie.lua
   reframework/autorun/ascendance/eyrie/enemy/camera.lua
@@ -19666,26 +19653,173 @@
   reframework/autorun/ascendance/eyrie/stage/title.lua
   reframework/autorun/ascendance/eyrie/stage/wind.lua
   reframework/autorun/ascendance/facility.lua
+  reframework/autorun/ascendance/facility/box_equipment.lua
+  reframework/autorun/ascendance/facility/counter.lua
+  reframework/autorun/ascendance/facility/departure.lua
+  reframework/autorun/ascendance/facility/equip/details.lua
+  reframework/autorun/ascendance/facility/equip/modes.lua
+  reframework/autorun/ascendance/facility/equip/skills.lua
+  reframework/autorun/ascendance/facility/equip/slot.lua
+  reframework/autorun/ascendance/facility/item_modes.lua
+  reframework/autorun/ascendance/facility/pouch_order.lua
+  reframework/autorun/ascendance/facility/radial.lua
+  reframework/autorun/ascendance/facility/recurring_scenes.lua
   reframework/autorun/ascendance/fashion.lua
-  reframework/autorun/ascendance/fashion_armor.lua
-  reframework/autorun/ascendance/fashion_editor.lua
-  reframework/autorun/ascendance/fashion_equipment.lua
-  reframework/autorun/ascendance/fashion_list.lua
-  reframework/autorun/ascendance/fashion_loaders.lua
-  reframework/autorun/ascendance/fashion_styles.lua
-  reframework/autorun/ascendance/focus.lua
+  reframework/autorun/ascendance/fashion/armor.lua
+  reframework/autorun/ascendance/fashion/editor.lua
+  reframework/autorun/ascendance/fashion/equipment.lua
+  reframework/autorun/ascendance/fashion/list.lua
+  reframework/autorun/ascendance/fashion/loaders.lua
+  reframework/autorun/ascendance/fashion/styles.lua
   reframework/autorun/ascendance/fx.lua
-  reframework/autorun/ascendance/guide.lua
-  reframework/autorun/ascendance/hints.lua
-  reframework/autorun/ascendance/hud.lua
-  reframework/autorun/ascendance/item_modes.lua
+  reframework/autorun/ascendance/gui/combo.lua
+  reframework/autorun/ascendance/gui/guide.lua
+  reframework/autorun/ascendance/gui/hints.lua
+  reframework/autorun/ascendance/gui/hud.lua
+  reframework/autorun/ascendance/gui/loading.lua
+  reframework/autorun/ascendance/gui/map/camp.lua
+  reframework/autorun/ascendance/gui/map/locale.lua
+  reframework/autorun/ascendance/gui/menu/disconnect.lua
+  reframework/autorun/ascendance/gui/menu/input.lua
+  reframework/autorun/ascendance/gui/menu/tables.lua
+  reframework/autorun/ascendance/gui/quest_timer.lua
+  reframework/autorun/ascendance/gui/settings.lua
+  reframework/autorun/ascendance/gui/settings/controls.lua
+  reframework/autorun/ascendance/gui/settings/effects.lua
+  reframework/autorun/ascendance/gui/skill_notice.lua
+  reframework/autorun/ascendance/gui/training.lua
   reframework/autorun/ascendance/kit.lua
-  reframework/autorun/ascendance/loading.lua
-  reframework/autorun/ascendance/locale_map.lua
-  reframework/autorun/ascendance/menu_input.lua
-  reframework/autorun/ascendance/menu_tables.lua
   reframework/autorun/ascendance/motions.lua
-  reframework/autorun/ascendance/pouch_order.lua
+  reframework/autorun/ascendance/player/common/boost.lua
+  reframework/autorun/ascendance/player/common/bracer.lua
+  reframework/autorun/ascendance/player/common/focus.lua
+  reframework/autorun/ascendance/player/wp00.lua
+  reframework/autorun/ascendance/player/wp00/actions.lua
+  reframework/autorun/ascendance/player/wp00/base.lua
+  reframework/autorun/ascendance/player/wp00/charge.lua
+  reframework/autorun/ascendance/player/wp00/commands.lua
+  reframework/autorun/ascendance/player/wp00/guard.lua
+  reframework/autorun/ascendance/player/wp00/guide.lua
+  reframework/autorun/ascendance/player/wp01.lua
+  reframework/autorun/ascendance/player/wp01/accessory.lua
+  reframework/autorun/ascendance/player/wp01/aim.lua
+  reframework/autorun/ascendance/player/wp01/air.lua
+  reframework/autorun/ascendance/player/wp01/item.lua
+  reframework/autorun/ascendance/player/wp01/sight.lua
+  reframework/autorun/ascendance/player/wp02.lua
+  reframework/autorun/ascendance/player/wp02/evade.lua
+  reframework/autorun/ascendance/player/wp02/gauge.lua
+  reframework/autorun/ascendance/player/wp03.lua
+  reframework/autorun/ascendance/player/wp03/actions.lua
+  reframework/autorun/ascendance/player/wp03/base.lua
+  reframework/autorun/ascendance/player/wp03/boost_moves.lua
+  reframework/autorun/ascendance/player/wp03/charge.lua
+  reframework/autorun/ascendance/player/wp03/commands.lua
+  reframework/autorun/ascendance/player/wp03/followups.lua
+  reframework/autorun/ascendance/player/wp03/guide.lua
+  reframework/autorun/ascendance/player/wp03/hits.lua
+  reframework/autorun/ascendance/player/wp03/movement.lua
+  reframework/autorun/ascendance/player/wp04.lua
+  reframework/autorun/ascendance/player/wp04/bang.lua
+  reframework/autorun/ascendance/player/wp04/charge.lua
+  reframework/autorun/ascendance/player/wp05.lua
+  reframework/autorun/ascendance/player/wp05/encore.lua
+  reframework/autorun/ascendance/player/wp05/hud.lua
+  reframework/autorun/ascendance/player/wp05/music.lua
+  reframework/autorun/ascendance/player/wp05/performance.lua
+  reframework/autorun/ascendance/player/wp05/special.lua
+  reframework/autorun/ascendance/player/wp05/trans.lua
+  reframework/autorun/ascendance/player/wp06.lua
+  reframework/autorun/ascendance/player/wp06/charge.lua
+  reframework/autorun/ascendance/player/wp06/counter.lua
+  reframework/autorun/ascendance/player/wp06/power.lua
+  reframework/autorun/ascendance/player/wp06/rush.lua
+  reframework/autorun/ascendance/player/wp06/shell.lua
+  reframework/autorun/ascendance/player/wp07.lua
+  reframework/autorun/ascendance/player/wp07/assault.lua
+  reframework/autorun/ascendance/player/wp07/charge.lua
+  reframework/autorun/ascendance/player/wp07/effects.lua
+  reframework/autorun/ascendance/player/wp07/shell.lua
+  reframework/autorun/ascendance/player/wp07/stake.lua
+  reframework/autorun/ascendance/player/wp08.lua
+  reframework/autorun/ascendance/player/wp08/axe.lua
+  reframework/autorun/ascendance/player/wp08/boost.lua
+  reframework/autorun/ascendance/player/wp08/discharge.lua
+  reframework/autorun/ascendance/player/wp08/guide.lua
+  reframework/autorun/ascendance/player/wp08/morph.lua
+  reframework/autorun/ascendance/player/wp08/shell.lua
+  reframework/autorun/ascendance/player/wp09.lua
+  reframework/autorun/ascendance/player/wp09/axe.lua
+  reframework/autorun/ascendance/player/wp09/driver.lua
+  reframework/autorun/ascendance/player/wp09/guard.lua
+  reframework/autorun/ascendance/player/wp09/guide.lua
+  reframework/autorun/ascendance/player/wp09/hud.lua
+  reframework/autorun/ascendance/player/wp09/shell.lua
+  reframework/autorun/ascendance/player/wp09/sword.lua
+  reframework/autorun/ascendance/player/wp10.lua
+  reframework/autorun/ascendance/player/wp10/actions.lua
+  reframework/autorun/ascendance/player/wp10/aim.lua
+  reframework/autorun/ascendance/player/wp10/air.lua
+  reframework/autorun/ascendance/player/wp10/charge.lua
+  reframework/autorun/ascendance/player/wp10/commands.lua
+  reframework/autorun/ascendance/player/wp10/evade.lua
+  reframework/autorun/ascendance/player/wp10/focus.lua
+  reframework/autorun/ascendance/player/wp10/guide.lua
+  reframework/autorun/ascendance/player/wp10/hud.lua
+  reframework/autorun/ascendance/player/wp10/insect.lua
+  reframework/autorun/ascendance/player/wp10/insect_orders.lua
+  reframework/autorun/ascendance/player/wp10/insect_shell.lua
+  reframework/autorun/ascendance/player/wp11.lua
+  reframework/autorun/ascendance/player/wp11/arrows.lua
+  reframework/autorun/ascendance/player/wp11/coating.lua
+  reframework/autorun/ascendance/player/wp11/hud.lua
+  reframework/autorun/ascendance/player/wp11/offset.lua
+  reframework/autorun/ascendance/player/wp11/shell.lua
+  reframework/autorun/ascendance/player/wp12.lua
+  reframework/autorun/ascendance/player/wp12/adhesive.lua
+  reframework/autorun/ascendance/player/wp12/ammo.lua
+  reframework/autorun/ascendance/player/wp12/cannon.lua
+  reframework/autorun/ascendance/player/wp12/guide.lua
+  reframework/autorun/ascendance/player/wp12/hud.lua
+  reframework/autorun/ascendance/player/wp12/ignition.lua
+  reframework/autorun/ascendance/player/wp12/rail.lua
+  reframework/autorun/ascendance/player/wp12/shots.lua
+  reframework/autorun/ascendance/player/wp13.lua
+  reframework/autorun/ascendance/player/wp13/chaser.lua
+  reframework/autorun/ascendance/player/wp13/counter.lua
+  reframework/autorun/ascendance/player/wp13/counter_shot.lua
+  reframework/autorun/ascendance/player/wp13/dash.lua
+  reframework/autorun/ascendance/player/wp13/dodge.lua
+  reframework/autorun/ascendance/player/wp13/dragon.lua
+  reframework/autorun/ascendance/player/wp13/guide.lua
+  reframework/autorun/ascendance/player/wp13/hud.lua
+  reframework/autorun/ascendance/player/wp13/kick.lua
+  reframework/autorun/ascendance/player/wp13/rates.lua
+  reframework/autorun/ascendance/player/wp13/shots.lua
+  reframework/autorun/ascendance/player/wpcommon/attachment.lua
+  reframework/autorun/ascendance/player/wpcommon/ranged_shells.lua
+  reframework/autorun/ascendance/player/wpcommon/shell.lua
+  reframework/autorun/ascendance/player/wpcommon/shield.lua
+  reframework/autorun/ascendance/player/wpcommon/status.lua
+  reframework/autorun/ascendance/player/wpcommon/weapon.lua
+  reframework/autorun/ascendance/player/wpgun.lua
+  reframework/autorun/ascendance/player/wpgun/compress.lua
+  reframework/autorun/ascendance/player/wpgun/custom.lua
+  reframework/autorun/ascendance/player/wpgun/gauge.lua
+  reframework/autorun/ascendance/player/wpgun/mode.lua
+  reframework/autorun/ascendance/player/wpgun/spread.lua
+  reframework/autorun/ascendance/player/wpgun/support.lua
+  reframework/autorun/ascendance/porter.lua
+  reframework/autorun/ascendance/porter/air.lua
+  reframework/autorun/ascendance/porter/air_motion.lua
+  reframework/autorun/ascendance/porter/input.lua
+  reframework/autorun/ascendance/porter/motion.lua
+  reframework/autorun/ascendance/porter/moves.lua
+  reframework/autorun/ascendance/porter/notice.lua
+  reframework/autorun/ascendance/porter/supplies.lua
+  reframework/autorun/ascendance/porter/terrain.lua
+  reframework/autorun/ascendance/porter/wall.lua
+  reframework/autorun/ascendance/porter/wind.lua
   reframework/autorun/ascendance/quest/araketa.lua
   reframework/autorun/ascendance/quest/araketa/data/actions.lua
   reframework/autorun/ascendance/quest/araketa/data/bindings.lua
@@ -19831,141 +19965,7 @@
   reframework/autorun/ascendance/quest/teostra/stage/trace.lua
   reframework/autorun/ascendance/quest/teostra/stage/weather.lua
   reframework/autorun/ascendance/quest/teostra/stage/weather_host.lua
-  reframework/autorun/ascendance/quest_timer.lua
-  reframework/autorun/ascendance/radial.lua
-  reframework/autorun/ascendance/ranged_shells.lua
-  reframework/autorun/ascendance/recurring_scenes.lua
-  reframework/autorun/ascendance/seikret.lua
-  reframework/autorun/ascendance/seikret_air.lua
-  reframework/autorun/ascendance/seikret_air_motion.lua
-  reframework/autorun/ascendance/seikret_input.lua
-  reframework/autorun/ascendance/seikret_motion.lua
-  reframework/autorun/ascendance/seikret_moves.lua
-  reframework/autorun/ascendance/seikret_notice.lua
-  reframework/autorun/ascendance/seikret_supplies.lua
-  reframework/autorun/ascendance/seikret_terrain.lua
-  reframework/autorun/ascendance/seikret_wall.lua
-  reframework/autorun/ascendance/seikret_wind.lua
-  reframework/autorun/ascendance/settings.lua
-  reframework/autorun/ascendance/settings_controls.lua
-  reframework/autorun/ascendance/settings_effects.lua
-  reframework/autorun/ascendance/shell.lua
-  reframework/autorun/ascendance/shield.lua
-  reframework/autorun/ascendance/skill_notice.lua
   reframework/autorun/ascendance/sound.lua
-  reframework/autorun/ascendance/status.lua
-  reframework/autorun/ascendance/training.lua
-  reframework/autorun/ascendance/weapon.lua
-  reframework/autorun/ascendance/wp00.lua
-  reframework/autorun/ascendance/wp00_actions.lua
-  reframework/autorun/ascendance/wp00_base.lua
-  reframework/autorun/ascendance/wp00_charge.lua
-  reframework/autorun/ascendance/wp00_commands.lua
-  reframework/autorun/ascendance/wp00_guard.lua
-  reframework/autorun/ascendance/wp00_guide.lua
-  reframework/autorun/ascendance/wp01.lua
-  reframework/autorun/ascendance/wp01_accessory.lua
-  reframework/autorun/ascendance/wp01_aim.lua
-  reframework/autorun/ascendance/wp01_air.lua
-  reframework/autorun/ascendance/wp01_item.lua
-  reframework/autorun/ascendance/wp01_sight.lua
-  reframework/autorun/ascendance/wp02.lua
-  reframework/autorun/ascendance/wp02_evade.lua
-  reframework/autorun/ascendance/wp02_gauge.lua
-  reframework/autorun/ascendance/wp03.lua
-  reframework/autorun/ascendance/wp03_actions.lua
-  reframework/autorun/ascendance/wp03_base.lua
-  reframework/autorun/ascendance/wp03_boost_moves.lua
-  reframework/autorun/ascendance/wp03_charge.lua
-  reframework/autorun/ascendance/wp03_commands.lua
-  reframework/autorun/ascendance/wp03_followups.lua
-  reframework/autorun/ascendance/wp03_guide.lua
-  reframework/autorun/ascendance/wp03_hits.lua
-  reframework/autorun/ascendance/wp03_movement.lua
-  reframework/autorun/ascendance/wp04.lua
-  reframework/autorun/ascendance/wp04_bang.lua
-  reframework/autorun/ascendance/wp04_charge.lua
-  reframework/autorun/ascendance/wp05.lua
-  reframework/autorun/ascendance/wp05_encore.lua
-  reframework/autorun/ascendance/wp05_music.lua
-  reframework/autorun/ascendance/wp05_performance.lua
-  reframework/autorun/ascendance/wp05_special.lua
-  reframework/autorun/ascendance/wp05_stock_hud.lua
-  reframework/autorun/ascendance/wp05_trans.lua
-  reframework/autorun/ascendance/wp06.lua
-  reframework/autorun/ascendance/wp06_charge.lua
-  reframework/autorun/ascendance/wp06_counter.lua
-  reframework/autorun/ascendance/wp06_power.lua
-  reframework/autorun/ascendance/wp06_rush.lua
-  reframework/autorun/ascendance/wp06_shell.lua
-  reframework/autorun/ascendance/wp07.lua
-  reframework/autorun/ascendance/wp07_assault.lua
-  reframework/autorun/ascendance/wp07_charge.lua
-  reframework/autorun/ascendance/wp07_effects.lua
-  reframework/autorun/ascendance/wp07_shells.lua
-  reframework/autorun/ascendance/wp07_stake.lua
-  reframework/autorun/ascendance/wp08.lua
-  reframework/autorun/ascendance/wp08_axe.lua
-  reframework/autorun/ascendance/wp08_boost.lua
-  reframework/autorun/ascendance/wp08_discharge.lua
-  reframework/autorun/ascendance/wp08_guide.lua
-  reframework/autorun/ascendance/wp08_morph.lua
-  reframework/autorun/ascendance/wp08_shell.lua
-  reframework/autorun/ascendance/wp09.lua
-  reframework/autorun/ascendance/wp09_axe.lua
-  reframework/autorun/ascendance/wp09_driver.lua
-  reframework/autorun/ascendance/wp09_guard.lua
-  reframework/autorun/ascendance/wp09_guide.lua
-  reframework/autorun/ascendance/wp09_hud.lua
-  reframework/autorun/ascendance/wp09_shell.lua
-  reframework/autorun/ascendance/wp09_sword.lua
-  reframework/autorun/ascendance/wp10.lua
-  reframework/autorun/ascendance/wp10_actions.lua
-  reframework/autorun/ascendance/wp10_aim.lua
-  reframework/autorun/ascendance/wp10_air.lua
-  reframework/autorun/ascendance/wp10_charge.lua
-  reframework/autorun/ascendance/wp10_commands.lua
-  reframework/autorun/ascendance/wp10_evade.lua
-  reframework/autorun/ascendance/wp10_extract_hud.lua
-  reframework/autorun/ascendance/wp10_focus.lua
-  reframework/autorun/ascendance/wp10_guide.lua
-  reframework/autorun/ascendance/wp10_kinsect.lua
-  reframework/autorun/ascendance/wp10_orders.lua
-  reframework/autorun/ascendance/wp10_powder.lua
-  reframework/autorun/ascendance/wp11.lua
-  reframework/autorun/ascendance/wp11_arrows.lua
-  reframework/autorun/ascendance/wp11_coating.lua
-  reframework/autorun/ascendance/wp11_hud.lua
-  reframework/autorun/ascendance/wp11_offset.lua
-  reframework/autorun/ascendance/wp11_shells.lua
-  reframework/autorun/ascendance/wp12.lua
-  reframework/autorun/ascendance/wp12_adhesive.lua
-  reframework/autorun/ascendance/wp12_ammo.lua
-  reframework/autorun/ascendance/wp12_cannon.lua
-  reframework/autorun/ascendance/wp12_guide.lua
-  reframework/autorun/ascendance/wp12_hud.lua
-  reframework/autorun/ascendance/wp12_ignition.lua
-  reframework/autorun/ascendance/wp12_rail.lua
-  reframework/autorun/ascendance/wp12_shots.lua
-  reframework/autorun/ascendance/wp13.lua
-  reframework/autorun/ascendance/wp13_chaser.lua
-  reframework/autorun/ascendance/wp13_counter.lua
-  reframework/autorun/ascendance/wp13_counter_shot.lua
-  reframework/autorun/ascendance/wp13_dash.lua
-  reframework/autorun/ascendance/wp13_dodge.lua
-  reframework/autorun/ascendance/wp13_dragon.lua
-  reframework/autorun/ascendance/wp13_guide.lua
-  reframework/autorun/ascendance/wp13_hud.lua
-  reframework/autorun/ascendance/wp13_kick.lua
-  reframework/autorun/ascendance/wp13_rates.lua
-  reframework/autorun/ascendance/wp13_shots.lua
-  reframework/autorun/ascendance/wp_attachment.lua
-  reframework/autorun/ascendance/wp_gun.lua
-  reframework/autorun/ascendance/wp_gun_compress.lua
-  reframework/autorun/ascendance/wp_gun_gauge.lua
-  reframework/autorun/ascendance/wp_gun_mode.lua
-  reframework/autorun/ascendance/wp_gun_spread.lua
-  reframework/autorun/ascendance/wp_gun_support.lua
   reframework/plugins/PermanentEventQuest/Ascendance_Araketa_Eyrie/19912.ext.json
   reframework/plugins/PermanentEventQuest/Ascendance_Araketa_Eyrie/19912.raw.json
   reframework/plugins/PermanentEventQuest/Ascendance_Teostra_Basin/11670.ext.json

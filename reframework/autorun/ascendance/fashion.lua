@@ -181,10 +181,10 @@ end
 
 function fashion.install()
     thread_id = sdk.find_type_definition("System.Environment"):get_method("get_CurrentManagedThreadId()")
-    require("ascendance.fashion_editor")(fashion)
-    require("ascendance.fashion_equipment")(fashion)
-    require("ascendance.fashion_loaders")(fashion)
-    require("ascendance.fashion_armor")(fashion)
+    require("ascendance.fashion.editor")(fashion)
+    require("ascendance.fashion.equipment")(fashion)
+    require("ascendance.fashion.loaders")(fashion)
+    require("ascendance.fashion.armor")(fashion)
 
     re.on_script_reset(function()
         core.guard("fashion reset", fashion.reset)
