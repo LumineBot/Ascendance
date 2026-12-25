@@ -144,12 +144,14 @@ local function use_sharpness(p, info)
 end
 
 local function remember(info)
-    local damage, joint = info:call(BURST.damage_data), info:call(BURST.near_joint)
+    local damage = info:call(BURST.damage_data)
     if not damage or not damage:get_type_definition():is_a("app.cDamageParamEm")
         or struck_flags(info) & 0x440000 ~= 0x40000 then
         return
     end
 
+    -- getNearJoint (0x3b5728d) reads the damage data without a null check.
+    local joint = info:call(BURST.near_joint)
     if not joint or joint:call(BURST.joint_valid) ~= true then
         return
     end
